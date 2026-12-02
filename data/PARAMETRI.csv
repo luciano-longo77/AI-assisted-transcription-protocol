@@ -10,7 +10,7 @@ Decodifica,deterministica ove possibile (temperatura minima),Da interfaccia chat
 K applicato,2 ripetizioni (pilota BCP 2 Qq A 31),"Numero di passate effettivamente eseguite, se diverso dal K dichiarato. A K = 2 la maggioranza non esiste: le due passate coincidono (esecuzione deterministica) oppure divergono, e il caso torna all'editore come non_delegabile. Scostamento operativo tracciato, dichiarato in docs/PARAMETRI.md."
 Applicazione,"nuova — pilota BCP 2 Qq A 31; A 2026-11-16, B 2026-11-17",Prima applicazione (ago–set 2026) archiviata; contatori a zero.
 Modello Claude (versione),claude-opus-4-8 (Opus 4.8),Passate A e B in contesti indipendenti (sub-agenti).
-Modello Gemini (versione),DA DICHIARARE,Nome e versione esatta (garanzia V1).
+Modello Gemini (versione),Hydrogen Thinking,Nome e versione esatta (garanzia V1).
 Nota al testo,v1.0,Norma editoriale del livello B.
 Sessioni,A: frontespizio–c.3r (2026-11-16); B: frontespizio–c.3r (2026-11-17),Livelli A e B completati su 4 unità.
 Skill (correnti nel repo),Prompt A v1.5; Prompt B v2.2,Versioni pubblicate nel repository dopo le correzioni emerse dal pilota: R6 confine di carta (A v1.5) e trattamento del richiamo al livello B (B v2.2). Si applicano dalle unita' successive.
