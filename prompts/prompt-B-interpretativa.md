@@ -1,19 +1,9 @@
-# Prompt B - Trascrizione interpretativa (v2.2)
+# Prompt B — Trascrizione interpretativa (v2.2)
 
 **Scopo:** trasformare una trascrizione diplomatica validata in trascrizione interpretativa leggibile,
 applicando il regime editoriale della *Nota al testo* **1.0**.
 
-**Versione:** 2.2 (2026-12-02). Corregge il **trattamento del richiamo al confine di carta** (§ 0 e § 6°). La v2.1 prescriveva di eliminare il richiamo «perché la parola è già ripetuta per intero all'inizio della carta seguente»: il pilota su BCP 2 Qq A 31 ha mostrato, costante su tutte le carte, che la parola **non** si ripete e che il richiamo ne porta il compimento. La ricomposizione spetta a questo livello, come stabilisce il **Prompt A v1.5**. Nessuna classe di normalizzazione è cambiata, e il regime resta quello della *Nota al testo* 1.0.
-
-**Versione precedente:** 2.1 (2026-11-14). Riconosceva i segni che il Prompt A introduce per i fenomeni materiali e per la segnatura di carta (§ 0), ma sul richiamo di fine carta muoveva da una premessa che il testimone ha smentito.
-
-**Versione 2.0** (2026-09-27). **Non è un aggiornamento della v1.2: è un altro regime.** La v1.2
-trasmetteva solo la normalizzazione grafica minima e non conosceva le classi N3 (h etimologica), N4
-(nessi latinizzanti) e N5 (`et`), vietava le integrazioni congetturali che la Nota prevede, ometteva
-l'apparato e contraddiceva la Nota sui marcatori di carta. I testi prodotti sotto la v1.2 non sono
-confrontabili con quelli prodotti sotto la v2.0, e i contatori di densità delle classi nuove ripartono
-da zero. Le regole valgono per **entrambi i modelli** (Gemini e Claude): la versione del prompt è tenuta
-costante, così che l'unica differenza fra le esecuzioni confrontate sia il modello.
+**Versione:** 2.2 (2026-12-02). La storia delle versioni è nel `CHANGELOG.md` del repository.
 
 **Riferimento normativo:** `docs/Nota_al_testo.md`, versione **1.0**. Dove questo prompt e la Nota
 divergano, **prevale la Nota**: questo prompt è la sua forma eseguibile, non una fonte autonoma.
