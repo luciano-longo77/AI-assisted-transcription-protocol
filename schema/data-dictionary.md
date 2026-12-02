@@ -42,7 +42,10 @@ TESTIMONE · UNITA · CARTE · PAROLE · DATA · MODELLO · NOTE — una riga pe
 - **Unità** = immagine (coppia di facciate affacciate); misura per facciata
 - **K (loop)** = 3 ripetizioni per modello — valore dichiarato del protocollo
 - **K applicato** = passate effettivamente eseguite, se diverse dal K dichiarato; lo scostamento è motivato in [`docs/PARAMETRI.md`](../docs/PARAMETRI.md)
-- Modelli = Gemini; Claude · Skill = Prompt A v1.4; Prompt B v2.1 · Protocollo = v1.2 · Decodifica = deterministica ove possibile
+- Modelli = Gemini; Claude · Protocollo = v1.2 · Decodifica = deterministica ove possibile
+- **Skill** = versioni dei prompt con cui l'applicazione corrente è stata eseguita (pilota di novembre: Prompt A v1.4; Prompt B v2.1)
+- **Skill (correnti nel repo)** = versioni pubblicate dopo le correzioni emerse dal pilota: Prompt A v1.5; Prompt B v2.2
+- **Applicazione**, **Modello Claude (versione)**, **Modello Gemini (versione)**, **Nota al testo**, **Sessioni** = dichiarazione d'ambiente prescritta dalla garanzia V1, da compilare all'avvio dell'applicazione
 
 ## Foglio `NORME_EMERGENTI`
 AREA · NORMA (impersonale, generale) · DERIVATA_DA_ERRORI (ID esistenti nel log) · STATO.
