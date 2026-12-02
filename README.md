@@ -40,7 +40,8 @@ An operational editorial model to make **interpretive transcription scalable** f
 ├── tei/             edizione TEI della nuova applicazione: diplomatica (A) e
 │                    interpretativa (B), frontespizio–c. 3r
 ├── data/            log della nuova applicazione (xlsx popolato) + template vuoto,
-│                    vocabolari e parametri (csv); trascrizioni/ (testi di lettura md)
+│                    vocabolari e parametri (csv); trascrizioni/ (testi di lettura
+│                    e note editoriali, md)
 ├── examples/        log di esempio con righe reali del pilota
 ├── Archive/         prima applicazione su A 31 (ago–set 2026): log popolato,
 │                    trascrizioni TEI, viste CSV, automazione, metadati di deposito
@@ -64,7 +65,7 @@ Unità di lavorazione: l'immagine, cioè la coppia di facciate affacciate. Unit�
 
 ## Dati
 
-Il log della prima applicazione è in `Archive/`, con le sue viste CSV. In `data/` stanno ora il **log della nuova applicazione** (`LOG_editoriale_AI.xlsx`, popolato: livelli A e B del frontespizio–c. 3r) accanto al **template vuoto**, ai vocabolari e ai parametri (csv); l'edizione TEI è in `tei/` e i testi di lettura in `data/trascrizioni/`. Le immagini dei manoscritti non sono versionate (diritti della biblioteca; vedi `.gitignore`).
+Il log della prima applicazione è in `Archive/`, con le sue viste CSV. In `data/` stanno ora il **log della nuova applicazione** (`LOG_editoriale_AI.xlsx`, popolato: livelli A e B del frontespizio–c. 3r) accanto al **template vuoto**, ai vocabolari e ai parametri (csv); l'edizione TEI è in `tei/`; in `data/trascrizioni/` stanno i testi di lettura ai due livelli e il file `A31_note-editoriali.md`, che raccoglie provenienza, esiti validati, regime applicato, registro delle decisioni interpretative e confronto fra i modelli — tutto ciò che non appartiene al testo. Le immagini dei manoscritti non sono versionate (diritti della biblioteca; vedi `.gitignore`).
 
 ## Licenza / License
 
