@@ -1,11 +1,13 @@
-# Prompt B — Trascrizione interpretativa (v2.1)
+# Prompt B - Trascrizione interpretativa (v2.2)
 
 **Scopo:** trasformare una trascrizione diplomatica validata in trascrizione interpretativa leggibile,
 applicando il regime editoriale della *Nota al testo* **1.0**.
 
-**Versione:** 2.1 (2026-11-14). Aggiorna la v2.0 riconoscendo i segni che il **Prompt A v1.4** introduce per i fenomeni materiali e per la segnatura di carta (§ 0). Nessuna classe di normalizzazione è cambiata, e il regime resta quello della *Nota al testo* 1.0.
+**Versione:** 2.2 (2026-12-02). Corregge il **trattamento del richiamo al confine di carta** (§ 0 e § 6°). La v2.1 prescriveva di eliminare il richiamo «perché la parola è già ripetuta per intero all'inizio della carta seguente»: il pilota su BCP 2 Qq A 31 ha mostrato, costante su tutte le carte, che la parola **non** si ripete e che il richiamo ne porta il compimento. La ricomposizione spetta a questo livello, come stabilisce il **Prompt A v1.5**. Nessuna classe di normalizzazione è cambiata, e il regime resta quello della *Nota al testo* 1.0.
 
-**Versione precedente:** 2.0 (2026-09-27). **Non è un aggiornamento della v1.2: è un altro regime.** La v1.2
+**Versione precedente:** 2.1 (2026-11-14). Riconosceva i segni che il Prompt A introduce per i fenomeni materiali e per la segnatura di carta (§ 0), ma sul richiamo di fine carta muoveva da una premessa che il testimone ha smentito.
+
+**Versione 2.0** (2026-09-27). **Non è un aggiornamento della v1.2: è un altro regime.** La v1.2
 trasmetteva solo la normalizzazione grafica minima e non conosceva le classi N3 (h etimologica), N4
 (nessi latinizzanti) e N5 (`et`), vietava le integrazioni congetturali che la Nota prevede, ometteva
 l'apparato e contraddiceva la Nota sui marcatori di carta. I testi prodotti sotto la v1.2 non sono
@@ -58,7 +60,7 @@ italiano regionale di scrivente semicolta, con forte stratificazione latinizzant
 
 ## 0. Che cosa ricevi
 
-Il segmento in ingresso è testo diplomatico prodotto dal **Prompt A v1.4** e già validato da un editore
+Il segmento in ingresso è testo diplomatico prodotto dal **Prompt A v1.5** e già validato da un editore
 umano. Contiene i marcatori seguenti, e tu devi sapere cosa farne:
 
 | marcatore | significato nel diplomatico | che cosa ne fai |
@@ -73,7 +75,7 @@ umano. Contiene i marcatori seguenti, e tu devi sapere cosa farne:
 | `‹canc. X›Y` | sostituzione: X cassato, Y accolto | **caso non delegabile**: § 6 |
 | `‹canc. X›` | cassatura senza sostituzione | **caso non delegabile**: § 6 |
 | `‹agg. X›` | aggiunta interlineare o marginale | **caso non delegabile**: § 6 |
-| `<richiamo: X>` | richiamo di fine carta (*custos*) | **si elimina**: la parola è già ripetuta per intero all'inizio della carta seguente |
+| `<richiamo: X>` | richiamo di fine carta (*custos*): anticipa il **compimento** della parola spezzata | **ricomponi la parola** unendo troncone e compimento, poi **elimina** il richiamo — § 6° |
 
 Non torni mai sul manoscritto. Ogni dubbio di lettura è **già** risolto o **già** segnalato nel
 diplomatico, e tu non lo riapri.
@@ -162,8 +164,14 @@ corrente.**
 `inalto` → in alto · `nonsapeva` → non sapeva · `inquestitempi` → in questi tempi ·
 `nelei` → né lei · `per che` → perché · `egli` (= *e gli*) → e gli
 
-L'ordine delle parole non si altera **mai**. A fine carta la parola spezzata è restituita **per intero**
-nella carta in cui comincia, e il richiamo si elimina.
+L'ordine delle parole non si altera **mai**.
+
+**Confine di carta.** La parola spezzata a fine carta **non** è ripetuta per intero sulla carta seguente:
+il richiamo (*custos*) ne porta il compimento e la carta seguente **riprende dal compimento**. Ricomponi
+la parola unendo troncone e compimento, collocala **per intero nella carta in cui comincia**, ed elimina
+il richiamo. Esempio: «…il 3(z)o Vin» / `<richiamo: cenzo>` / `// (c. 2r)` / «cenzo…» → *…il terzo
+**Vincenzo***, e la c. 2r riprende dalla parola seguente. Vale anche quando la spezzatura cade dentro un
+nome composto: «Francesco la» / `<richiamo: Croce.>` / «Croce» → *Francesco La Croce*.
 
 **Questa classe è contestabile**: la separazione di `egli` in *e gli* è un intervento di lettura, non di
 grafia. Registrala (§ 7) e, se entrambe le segmentazioni danno un senso, **fermati** (§ 6).
@@ -364,4 +372,4 @@ editoriale presa da te in silenzio è un danno all'edizione.
 - Ogni output è **PROVVISORIO** e soggetto a revisione umana.
 - **ATTENDI** sempre conferma o correzione umana prima di procedere al segmento successivo.
 - Dichiari sempre, su richiesta, sotto quale versione della Nota e del prompt hai lavorato:
-  *Nota al testo 1.0 · Prompt B 2.1*.
+  *Nota al testo 1.0 · Prompt B 2.2*.
