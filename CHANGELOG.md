@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.9.1-correzioni-post-pilota · 2026-12-02](#091-correzioni-post-pilota--2026-12-02)
 - [0.9.0-applicazione-A-B · 2026-11-17](#090-applicazione-a-b--2026-11-17)
 - [0.8.2-preparazione-run · 2026-11-14](#082-preparazione-run--2026-11-14)
 - [0.8.1-chiarimenti · 2026-11-14](#081-chiarimenti--2026-11-14)
@@ -15,6 +16,29 @@
 - [0.1.0-setup · 2026-08](#010-setup--2026-08)
 
 ---
+## [0.9.1-correzioni-post-pilota] — 2026-12-02
+### Corretto
+- **Prompt B → v2.2**: il **trattamento del richiamo al confine di carta**. La v2.1 prescriveva di eliminare il richiamo «perché la parola è già ripetuta per intero all'inizio della carta seguente» — premessa che il testimone smentisce e che il **Prompt A v1.5** aveva già rovesciato il 17 novembre, lasciando però il livello B a contraddirlo. Il prompt ora ricompone la parola unendo troncone e compimento, la colloca nella carta in cui comincia ed elimina il richiamo. L'errore era già materializzato nel log (`B-006`, *Francesco La Croce*): dalla prossima unità non si ripete.
+- **Intestazioni dei prompt alleggerite.** Il Prompt B portava in testa tre paragrafi di storia delle versioni, che il modello legge a ogni esecuzione senza ricavarne nulla. Restano scopo, numero di versione e rinvio normativo; la storia è qui, dove si cerca.
+- **`data/PARAMETRI.csv`** rigenerato dal foglio PARAMETRI del log: ne riportava nove righe su quattordici e ometteva proprio la dichiarazione d'ambiente V1 (`Applicazione`, versioni dei modelli, `Nota al testo`, `Sessioni`).
+- **Versioni delle skill distinte** nel foglio PARAMETRI, in `data/PARAMETRI.csv` e in `schema/data-dictionary.md`: `Skill` registra le versioni **con cui il pilota è stato eseguito** (A v1.4, B v2.1), `Skill (correnti nel repo)` quelle **pubblicate dopo le correzioni** (A v1.5, B v2.2). Il campo unico schiacciava due fatti diversi e si leggeva come obsoleto.
+- **`NORME_EMERGENTI`**: la norma sul confine di carta passa da «proposta» a **«recepita»**: il Prompt A v1.5 la applica e il Prompt B v2.2 ne trae la conseguenza al livello B.
+- **`COPERTURA`**: la stessa unità era registrata come «frontespizio (carta prelim.)» al livello A e «frontespizio» al livello B; due nomi per la stessa riga impediscono il confronto fra i livelli.
+- **`README.md`**: badge e albero del Prompt B a v2.2; *Struttura* e *Dati* aggiornate con il file di note editoriali.
+### Aggiunto
+- **`data/LOG_editoriale_AI_template.xlsx` ripristinato.** Era stato cancellato con il commit `0b0d337`, mentre README e CHANGELOG continuavano a dichiararlo: senza lo strumento vuoto il protocollo non è trasferibile, perché un altro ricercatore dovrebbe svuotare a mano un log popolato. Ripreso dalla storia e reso davvero vuoto: `K applicato` senza valore, `Skill` alle versioni correnti, e le righe della dichiarazione V1 presenti come caselle da compilare — così chi riparte trova uno strumento che gli chiede ciò che V1 pretende.
+- **`data/trascrizioni/A31_note-editoriali.md`**, documento di supporto alle due trascrizioni. Raccoglie provenienza e versioni, esiti validati unità per unità con il motivo della scelta, regime editoriale del livello B, registro delle decisioni interpretative `N7` e `N8`, confronto fra i modelli e misura del non-determinismo.
+- **`ESITO = non_delegabile`** su **A-002** (rivergatura di lettera in situ). Il protocollo lo prescrive al passo 6 e la garanzia V6 lo chiama «risultato positivo che mappa il confine del metodo»: il campo che registra dove il metodo si ferma era vuoto proprio dove il metodo si era fermato. Gli altri 31 eventi restano senza esito, correttamente: *stabilizzato* e *ricorrente* sono verdetti di finestra, e la finestra N non è chiusa.
+- **Indice** ai file di `data/trascrizioni/`, le ultime eccezioni alla regola del repository.
+### Deciso
+- **Le trascrizioni contengono il testo, e nient'altro.** `A31_diplomatica.md` e `A31_interpretativa.md` portavano, sezione per sezione, quale modello fosse stato accolto e perché, e l'interpretativa chiudeva con un confronto fra le passate: contabilità dell'esperimento dentro un'edizione. Tutto questo è passato nelle note editoriali. Nella diplomatica restano le convenzioni di trascrizione, che servono a leggerla, e l'apparato dei fenomeni materiali — la rivergatura di «da» sul frontespizio, la «4» che corregge una «9» in «1534».
+- Il **registro delle classi contestabili** esce dal testo di lettura: resta codificato in `tei/A31_interpretativa.xml` come `<div type="registro">`, dove è più esteso, ed è ripreso nelle note editoriali.
+### Nota
+- **I contatori di densità non si azzerano.** Le correzioni A v1.5 e B v2.2 non toccano la *Nota al testo* 1.0 né alcuna delle nove classi: descrivono meglio il testimone, non cambiano ciò che si misura. Gli eventi del pilota restano comparabili con quelli delle unità successive. La regola dell'azzeramento vale per un cambio di norma, non per una correzione di prompt, ed è ora scritta in `docs/PARAMETRI.md` invece di essere dedotta.
+- **Misura del non-determinismo (V7), livello B, K = 2**: le due passate Claude coincidono al 100%, le due Gemini coincidono salvo una parola; fra Claude validato e Gemini, testo di fondo concorde e 16 differenze, di cui una decina di sola punteggiatura. È il dato che mancava dal rodaggio di agosto; viveva in fondo all'interpretativa e ora ha una sede propria nelle note editoriali.
+- **Resta aperta la garanzia V1**: `Modello Gemini (versione)` è `DA DICHIARARE`. Finché manca, l'ambiente è dichiarato per un modello su due e il confronto non è interamente riproducibile.
+- Il log popolato è stato cancellato per errore durante il caricamento del template (`b5bc1e2`) e ripristinato subito dopo dalla stessa versione, con le correzioni di questa voce. Nessun dato perduto.
+
 ## [0.9.0-applicazione-A-B] — 2026-11-17
 ### Aggiunto
 - **Nuova applicazione (protocollo v1.2) avviata**: frontespizio e cc. 1r–3r di **BCP 2 Qq A 31**, ai due livelli, pilota a **K = 2**, modelli Claude e Gemini a confronto.
