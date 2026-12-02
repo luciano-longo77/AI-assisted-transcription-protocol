@@ -1,4 +1,4 @@
-# Prompt B — Trascrizione interpretativa (v2.2)
+# Prompt B. Trascrizione interpretativa (v2.2)
 
 **Scopo:** trasformare una trascrizione diplomatica validata in trascrizione interpretativa leggibile,
 applicando il regime editoriale della *Nota al testo* **1.0**.
