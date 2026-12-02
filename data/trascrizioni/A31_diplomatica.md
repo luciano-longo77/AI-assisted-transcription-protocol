@@ -2,18 +2,25 @@
 
 **Vita della venerabil madre suor Benedetta Riggio** (suor Francesca Benedetta Corvino)
 
-Nuova applicazione · protocollo **v1.2** · Prompt A **v1.4** · pilota **K = 2** · livello A (diplomatico).
-Contatori ripartiti da zero (prima applicazione in `Archive/`). Sessione del 2026-11-16: frontespizio–c. 3r.
+Livello A (diplomatico), frontespizio–c. 3r. Testo validato dall'editore.
+Il regime di trascrizione e la sua provenienza sono dichiarati nell'`editorialDecl` di `tei/A31_diplomatica.xml`.
 
 Convenzioni: abbreviazioni sciolte fra tonde `( )` (ordinali compresi: `2(ond)o`, `3(z)o`, `4(t)o`); `/` = cambio riga; `// (c. Nr)` = cambio carta; u/v, grafia storica, accenti, maiuscole/minuscole e punteggiatura conservati; `‹canc. X›`, `‹canc. X›Y`, `‹agg. X›` = fenomeni materiali; `<richiamo: X>` = custos; `[...]` lacuna, `[?]` lettera dubbia.
 
-**Confine di carta (norma del testimone, costante):** la parola è spezzata e il richiamo porta il compimento; la carta successiva **riprende dal compimento del richiamo**, non ripete la parola piena (es. «…il 3(z)o Vin» / `<richiamo: cenzo>` / c. 2r «cenzo…» = *Vincenzo*). ⚠️ Questo **rovescia la R6 del Prompt A v1.4**: da correggere in v1.5.
+**Confine di carta (norma del testimone, costante su tutte le carte):** la parola spezzata a fine carta non è ripetuta sulla carta seguente; il richiamo (*custos*) ne porta il compimento e la carta seguente riprende da lì — «…il 3(z)o Vin» / `<richiamo: cenzo>` / c. 2r «cenzo…» = *Vincenzo*. La ricomposizione è compito del livello B.
+
+---
+
+## Indice
+
+- [frontespizio (carta preliminare, non numerata)](#frontespizio-carta-preliminare-non-numerata)
+- [c. 1r](#c-1r)
+- [cc. 1v-2r](#cc-1v-2r)
+- [cc. 2v-3r](#cc-2v-3r)
 
 ---
 
 ## frontespizio (carta preliminare, non numerata)
-
-*Passata Claude A validata (2026-11-16).*
 
 ```
 La Vita della /
@@ -42,8 +49,6 @@ di Giesù:
 
 ## c. 1r
 
-*Passata Claude A validata (2026-11-16).*
-
 ```
 Vita /
 Della Madre Suoro Bene/
@@ -68,9 +73,7 @@ ua Giouanna d'Afflitto, nel Battesimo
 
 ---
 
-## c. 1v  ·  c. 2r   (unità cc. 1v-2r)
-
-*Esito validato: **versione Gemini** (su questa unità Gemini non ha richiesto correzioni; Claude aveva più errori di maiuscola/accento).*
+## cc. 1v-2r
 
 ```
 // (c. 1v)
@@ -115,9 +118,7 @@ mo par suo chiamato Francesco la
 
 ---
 
-## c. 2v  ·  c. 3r   (unità cc. 2v-3r)
-
-*Esito validato: **versione Gemini** (scelta come più fedele su maiuscole/accenti, coerente con cc. 1v-2r), con le due letture dove Claude aveva ragione: `Gio(uan)` (non Gio(vanni)) e `di` nei due «di/dà».*
+## cc. 2v-3r
 
 ```
 // (c. 2v)
@@ -159,3 +160,4 @@ del detto Monasterio di tutte le /
 Monache, e fù La prima Abbadessa
 <richiamo: trien>
 ```
+
