@@ -4,7 +4,7 @@ N (finestra),10 facciate consecutive,Ampiezza su cui la densità deve restare �
 Unità,immagine = coppia di facciate affacciate (es. cc. 9v-10r); misura per facciata,"Unità di lavorazione data al modello e registrata in COPERTURA; l'unità di misura è la facciata, perché il conteggio per carta si sovrapporrebbe fra immagini contigue."
 K (loop),3 ripetizioni,"Numero di esecuzioni della stessa unità per modello, per misurare il non-determinismo e prendere la forma di consenso."
 Modelli,Gemini; Claude,"I due modelli confrontati, ai livelli A e B."
-Skill,Prompt A v1.4; Prompt B v2.1,Versioni dei prompt incapsulati come skill/Gem con cui QUESTA applicazione e' stata eseguita; restano invariate per tutta l'applicazione.
+Skill,unità 1-4: Prompt A v1.4; Prompt B v2.1 — dall'unità 5: Prompt A v1.5; Prompt B v2.2,Versioni dei prompt con cui ciascun tratto dell'applicazione e' stato eseguito. Le correzioni di v1.5 e v2.2 non cambiano il regime editoriale (Nota al testo 1.0 invariata): i contatori di densita' non si azzerano e le unita' restano comparabili.
 Protocollo,v1.2,Versione normativa di riferimento dichiarata.
 Decodifica,deterministica ove possibile (temperatura minima),Da interfaccia chat spesso non impostabile: in quel caso il controllo è affidato al loop K.
 K applicato,2 ripetizioni (pilota BCP 2 Qq A 31),"Numero di passate effettivamente eseguite, se diverso dal K dichiarato. A K = 2 la maggioranza non esiste: le due passate coincidono (esecuzione deterministica) oppure divergono, e il caso torna all'editore come non_delegabile. Scostamento operativo tracciato, dichiarato in docs/PARAMETRI.md."
