@@ -1,4 +1,4 @@
-# Note editoriali — BCP 2 Qq A 31, frontespizio–c. 3r
+# Note editoriali - BCP 2 Qq A 31
 
 Documento di supporto alle trascrizioni `A31_diplomatica.md` (livello A) e `A31_interpretativa.md` (livello B). Raccoglie ciò che non appartiene al testo: provenienza, esiti validati unità per unità, regime applicato, decisioni interpretative, confronto fra i modelli.
 
@@ -22,7 +22,7 @@ Nuova applicazione del protocollo **v1.2**, contatori di densità ripartiti da z
 |---|---|
 | Livello A (diplomatico) | **Prompt A v1.4**, sessione del 2026-11-16 |
 | Livello B (interpretativo) | **Prompt B v2.1**, regime della *Nota al testo* **1.0**, sessione del 2026-11-17 |
-| Modelli a confronto | Claude e Gemini |
+| Modelli a confronto | **Claude** `claude-opus-4-8` (Opus 4.8) e **Gemini** Hydrogen Thinking |
 | Loop | **K = 2** (pilota), scostamento tracciato dal K = 3 dichiarato |
 
 Le versioni dei prompt qui indicate sono quelle **con cui le trascrizioni sono state prodotte**. Le correzioni emerse da questo pilota — R6 sul confine di carta (**Prompt A v1.5**) e trattamento del richiamo al livello B (**Prompt B v2.2**) — si applicano dalle unità successive. La dichiarazione d'ambiente completa, prescritta dalla garanzia V1, è nel foglio PARAMETRI di `../LOG_editoriale_AI.xlsx`.
