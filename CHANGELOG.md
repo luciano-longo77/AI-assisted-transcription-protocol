@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.10.1-unita-5-livello-B · 2026-12-04](#0101-unita-5-livello-b--2026-12-04)
 - [0.10.0-unita-5 · 2026-12-04](#0100-unita-5--2026-12-04)
 - [0.9.1-correzioni-post-pilota · 2026-12-02](#091-correzioni-post-pilota--2026-12-02)
 - [0.9.0-applicazione-A-B · 2026-11-17](#090-applicazione-a-b--2026-11-17)
@@ -17,6 +18,20 @@
 - [0.1.0-setup · 2026-08](#010-setup--2026-08)
 
 ---
+## [0.10.1-unita-5-livello-B] — 2026-12-04
+### Aggiunto
+- **Unità 5, `cc. 3v-4r`, livello B.** Quattro passate sotto **Prompt B v2.2** dalla diplomatica validata, in conversazioni separate. Il testo di lettura in `data/trascrizioni/A31_interpretativa.md` arriva ora alla c. 4r, 760 parole dal frontespizio. Due righe in `COPERTURA`: 206 parole, contro le 209 del livello A. Anche il livello B è a **8 facciate su 10**.
+- **Cinque eventi**, `B-007`–`B-011`. Nessuno è un errore di normalizzazione: le nove classi hanno retto in tutte e quattro le passate. Tre riguardano il trattamento dei richiami, uno è `duplicazione_testo` — Gemini ha scritto `Monas:` dentro il testo, dove in un'edizione verrebbe stampato — e l'ultimo è un confine di periodo (sotto).
+### Deciso
+- **Il richiamo cade sempre; si ricompone solo se la carta seguente riprende da un compimento.** `Vin` + `cenzo` → *Vincenzo* si ricompone; `Rigl:` → *Riglione*, dove la carta seguente porta la parola intera, non ha nulla da ricomporre e il richiamo si elimina e basta. Il Prompt B v2.2 descrive solo il primo caso: **tutte e quattro le passate si sono fermate sul secondo**, marcandolo non delegabile. Non è un errore dei modelli ma una lacuna del prompt, da chiudere nella v2.3 a finestra conclusa.
+- **`e fu la prima abbadessa` → `e fu la prima abbadessa / (c. 3v) triennale.`** Il punto, messo a novembre, chiudeva una frase che proseguiva sulla carta seguente con il suo aggettivo: la prima abbadessa *triennale*. Registrato come `B-011` sull'unità 4, in deroga alla convenzione che al livello B non registra la punteggiatura — qui il segno non ritocca, decide il senso.
+### Nota
+- **Al livello B la variabilità non misura il modello: misura i buchi del prompt.** Tolti i tre punti in cui il Prompt B non prescrive, le quattro passate producono un testo **identico parola per parola**. La coppia più divergente sono le due passate dello stesso modello (Claude, 98,6%), la più convergente le due di Gemini (99,8%): **Claude concorda con Gemini più di quanto concordi con sé stesso**. Le tre divergenze cadono tutte dove la norma tace — una virgola facoltativa e il trattamento dei due richiami.
+- **Il confronto fra i due livelli, sulla stessa unità, è il risultato della giornata.** Al livello A, leggendo dall'immagine, Claude diverge da sé in 16 righe su 36 e Gemini in 9. Al livello B, applicando una norma scritta, la divergenza è di 1-3 punti su 216 parole. Il non-determinismo non è una proprietà del modello: è concentrato nella lettura, e quasi sparisce dove la norma è esplicita. È la distinzione del §7 del protocollo — *che cosa è scritto* contro *come deve essere scritto* — diventata un numero.
+- **Nessuna modernizzazione silenziosa.** `segne`, `mesa`, `tenino`, `doppo`, `monasterio` (non *monastero*), `avea` (non *aveva*), `etiam`, `infancia`, `obediente`, `giuochi`, `nelli`, `venerabil` sono arrivati intatti al testo di lettura in tutte e quattro le passate. È il controllo che più contava e che la v1.2 del Prompt B aveva fallito.
+- **Una norma emergente di procedura, non di prompt**: al livello B l'ultima frase di ogni segmento si giudica senza il suo seguito, e il confine va riletto alla giunzione di due unità. È così che `B-011` è emerso.
+- Manca l'unità 6, `cc. 4v-5r`, per chiudere la finestra di dieci facciate e calcolare la densità per tipo di errore e per modello. Il TEI sarà esteso allora, in una volta sola.
+
 ## [0.10.0-unita-5] — 2026-12-04
 ### Aggiunto
 - **Unità digitale 5, `cc. 3v-4r`, livello A.** Quattro passate — Claude ×2 e Gemini ×2, in conversazioni separate — sotto **Prompt A v1.5**, validate sull'originale. Il testo entra in `data/trascrizioni/A31_diplomatica.md` con il suo apparato; il livello A passa da 6 a **8 facciate su 10**, e la finestra N si chiude con l'unità successiva.
