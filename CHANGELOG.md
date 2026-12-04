@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.10.0-unita-5 · 2026-12-04](#0100-unita-5--2026-12-04)
 - [0.9.1-correzioni-post-pilota · 2026-12-02](#091-correzioni-post-pilota--2026-12-02)
 - [0.9.0-applicazione-A-B · 2026-11-17](#090-applicazione-a-b--2026-11-17)
 - [0.8.2-preparazione-run · 2026-11-14](#082-preparazione-run--2026-11-14)
@@ -16,6 +17,22 @@
 - [0.1.0-setup · 2026-08](#010-setup--2026-08)
 
 ---
+## [0.10.0-unita-5] — 2026-12-04
+### Aggiunto
+- **Unità digitale 5, `cc. 3v-4r`, livello A.** Quattro passate — Claude ×2 e Gemini ×2, in conversazioni separate — sotto **Prompt A v1.5**, validate sull'originale. Il testo entra in `data/trascrizioni/A31_diplomatica.md` con il suo apparato; il livello A passa da 6 a **8 facciate su 10**, e la finestra N si chiude con l'unità successiva.
+- **Quindici eventi nel log**, `A-027`–`A-041`, sette per Claude e otto per Gemini, ciascuno con l'indicazione della passata che ha sbagliato (`solo K1`, `solo K2`, `K1+K2`). Due righe in `COPERTURA`: 209 parole per due facciate. Quattro eventi portano `ESITO = non_delegabile` — il toponimo e il titulus, per entrambi i modelli: sono i due punti che si risolvono solo sull'originale.
+- **Prima misura di variabilità al livello A.** Su 36 righe, Claude diverge da sé in **16**, Gemini in **9**; gli scostamenti dall'esito validato sono 13 e 11 per Claude, 11 e 12 per Gemini. Gemini è quasi il doppio più stabile nella lettura dall'immagine, ma in accuratezza i due si equivalgono: **stabilità e accuratezza non si implicano**, e la stessa unità lo mostra in un colpo solo. Al livello B, sulle unità 1-4, il rapporto era rovesciato.
+### Deciso
+- **Letture fissate sull'originale**: `osserua(n)za` — lo svolazzo sulla vocale è un **titulus**, non un segno di fine riga; `segne` — forma medio-dialettale, non errore per *segno*; `mesa` — scempia per geminata, oscillazione meridionale; `fu` senza accento accanto a `fù` accentato nella stessa facciata, oscillazione che si conserva; `Secolo` maiuscolo; `Santa Zia.` col punto; richiami `Rigl:` e `Monas:` nella forma vergata.
+- **Il richiamo non si scioglie.** È nota di servizio del copista, non testo, e si trascrive com'è vergato. In questo testimone anticipa ciò che apre la carta seguente, che può essere parola intera (`Riglione`) o compimento di parola spezzata (`cenzo`): la regola di ricomposizione del Prompt B v2.2 vale solo nel secondo caso.
+- **Convenzione di conteggio confermata per tutta la finestra**: al livello A la punteggiatura non si registra e le maiuscole si raggruppano, come nelle unità 1-4. Cambiarla a finestra aperta renderebbe le unità non confrontabili.
+- **I contatori non si azzerano** passando da Prompt A v1.4 a v1.5: la *Nota al testo* 1.0 e le nove classi non cambiano, quindi le unità restano comparabili dentro la stessa finestra. Le versioni per tratto sono distinte nel foglio PARAMETRI e nelle note editoriali.
+### Nota
+- **Il consenso a maggioranza avrebbe prodotto un testo sbagliato in almeno otto punti.** In 16 righe su 36 la lezione di maggioranza era errata; in **3 righe nessuna** delle quattro passate aveva ragione — il richiamo, `segne` con `Santità`, e `fu` senza accento; in 5 righe aveva ragione **una sola passata, ogni volta una diversa**. È la verifica sul campo della scelta di un **K pari**, in cui nessuna lezione viene accolta per voto.
+- **Due meccanismi d'errore distinti.** L'oscillazione paleografica si denuncia da sé: l'iniziale del toponimo cambia a ogni passata, ed è la sesta variante registrata. La **regolarizzazione verso il previsto** no: `fù` per `fu` lo fanno tutte e quattro le passate dei due modelli, `segno` per `segne` lo fa Gemini stabilmente. Il modello non è incerto, è sicuro e completa la forma attesa — e nessun controllo di coerenza può intercettarlo, perché l'errore è esattamente ciò su cui i modelli concordano. `A-037` è il primo `normalizzazione_indebita` registrato al livello A, dove non si normalizza nulla.
+- **Due norme emergenti**, con gli ID che le fondano: il **titulus** (`A-027`, `A-039`) e il **richiamo** (`A-029`, `A-041`). Entrambe proposte per una futura revisione dei prompt, da eseguire **dopo** la chiusura della finestra.
+- Il TEI non è stato esteso alle carte 3v-4r: `tei/A31_diplomatica.xml` sarà aggiornato una volta sola, a finestra chiusa, insieme all'unità 6.
+
 ## [0.9.1-correzioni-post-pilota] — 2026-12-02
 ### Corretto
 - **Prompt B → v2.2**: il **trattamento del richiamo al confine di carta**. La v2.1 prescriveva di eliminare il richiamo «perché la parola è già ripetuta per intero all'inizio della carta seguente» — premessa che il testimone smentisce e che il **Prompt A v1.5** aveva già rovesciato il 17 novembre, lasciando però il livello B a contraddirlo. Il prompt ora ricompone la parola unendo troncone e compimento, la colloca nella carta in cui comincia ed elimina il richiamo. L'errore era già materializzato nel log (`B-006`, *Francesco La Croce*): dalla prossima unità non si ripete.
