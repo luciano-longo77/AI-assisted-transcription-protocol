@@ -17,6 +17,7 @@ Convenzioni: abbreviazioni sciolte fra tonde `( )` (ordinali compresi: `2(ond)o`
 - [c. 1r](#c-1r)
 - [cc. 1v-2r](#cc-1v-2r)
 - [cc. 2v-3r](#cc-2v-3r)
+- [cc. 3v-4r](#cc-3v-4r)
 
 ---
 
@@ -161,3 +162,51 @@ Monache, e fù La prima Abbadessa
 <richiamo: trien>
 ```
 
+---
+
+## cc. 3v-4r
+
+```
+// (c. 3v)
+triennale gouernò con grandissima /
+prudenza, dando à tutte buonissimo /
+esempio di ogni uirtù, e mantenne /
+il Monasterio in grandissima osserua(n)/
+za. Passò di questa uita un anno et /
+un mese in circa doppo di essere stata /
+fatta Abbadessa, con grandissimo sen/
+timento, e pianto di tutte le monache, /
+hauendo perso in sì breue tempo una /
+Superiora di tante buone qualità, che /
+hauea sempre imitato tutte le uirtù /
+della sua buona, e Santa Zia. /
+Ma tornamo à seguire la uita della /
+nostra Veneranda Madre, quello che /
+della sua fanciullezza, e giouentù, /
+e della uita, che fece nel Secolo, e come /
+entrò à fondare il monasterio del
+<richiamo: Rigl:>
+// (c. 4r)
+Riglione. Si hà hauuto notitia da /
+un sommario della uita e morte di /
+essa Venerabil Madre scritto à mano /
+in lingua latina dal Reuerendo P(ad)re /
+francesco Riata della Compagnia /
+di Gesù, quale tenino nelli scritti /
+della Casa professa di essa Compagnia /
+nella Città di Palermo; dice come /
+nelli primi anni della sua infancia /
+diede segne della futura Santità /
+che Dio ci hauea di dare. essendo etiam /
+in quella età molto deuota humile, /
+modesta, obediente, tutti li suoi giuochi /
+erano in fare Alterine, e fare altre /
+cose di deuotione, fu sempre diuotis/
+sima della Beata Vergine. di anni /
+dieci fù mesa di suo Padre nel
+<richiamo: Monas:>
+```
+
+**Apparato.** «osserua(n)za» — abbreviazione per titulus, svolazzo sopra la vocale. · «segne» — forma medio-dialettale, non errore per *segno*. · «mesa» — scempia per geminata, oscillazione meridionale. · «fu sempre diuotissima» senza accento, accanto a «fù mesa» accentato nella stessa facciata: l'oscillazione si conserva. · L'iniziale del toponimo è **R** (verificata sull'originale).
+
+---
