@@ -23,6 +23,7 @@ Nuova applicazione del protocollo **v1.2**, contatori di densità ripartiti da z
 | Livello A, unità 1-4 | **Prompt A v1.4**, sessione del 2026-11-16 |
 | Livello A, unità 5 | **Prompt A v1.5**, sessione del 2026-12-04 |
 | Livello B, unità 1-4 | **Prompt B v2.1**, regime della *Nota al testo* **1.0**, sessione del 2026-11-17 |
+| Livello B, unità 5 | **Prompt B v2.2**, stesso regime, sessione del 2026-12-04 |
 | Modelli a confronto | **Claude** `claude-opus-4-8` (Opus 4.8) e **Gemini** Hydrogen Thinking |
 | Loop | **K = 2** (pilota), scostamento tracciato dal K = 3 dichiarato |
 
@@ -40,6 +41,7 @@ Quale lezione l'editore ha accolto, e perché.
 | cc. 2v-3r | **Gemini** | più fedele su maiuscole e accenti, coerente con cc. 1v-2r, con due letture riprese da Claude: `Gio(uan)` (non `Gio(vanni)`) e `di` nei due «di/dà» |
 | cc. 3v-4r | **nessun modello** | l'esito non coincide con nessuna delle quattro passate: in tre righe su trentasei nessuna era corretta, e la lezione giusta, dove c'era, stava ogni volta in una passata diversa |
 | livello B, unità 1-4 | **Claude** | passata Gemini tenuta a confronto |
+| livello B, cc. 3v-4r | **consenso delle quattro passate** | il testo coincide parola per parola nei due modelli; all'editore sono rimasti soltanto i tre punti in cui il prompt non prescrive |
 
 Letture fissate in validazione, unità 1-4: **Riata**, **Riglione**, «13 di maggio», «1534» (la cifra 4 corregge una 9 precedente), `Gio(uan)`, *fratre*, *faceua*.
 
@@ -51,7 +53,7 @@ Normalizzata la sola veste grafica, secondo le nove classi `N1`–`N9` della [*N
 
 Conservati morfologia, lessico e le oscillazioni del testimone: `Immaculata`, l'alternanza `Giesù`/`Gesù`, `delli`, `dui`, `de' principali`, `avea`, `Giovan`, `suoro`, `doppo`, `fratre`, `monasterio`, `offizio` (non *ufficio*).
 
-Al confine di carta la parola spezzata è ricomposta e collocata nella carta in cui comincia; il richiamo cade.
+Al confine di carta **il richiamo cade sempre**. Quando la carta seguente riprende dal compimento di una parola spezzata, la parola si ricompone e si colloca nella carta in cui comincia (`Vin` + `cenzo` → *Vincenzo*). Quando invece il richiamo anticipa una parola che la carta seguente riporta intera (`Rigl:` → *Riglione*), non c'è nulla da ricomporre: il richiamo si elimina e basta. Il Prompt B v2.2 descrive solo il primo caso, e tutte e quattro le passate dell'unità 5 si sono fermate sul secondo.
 
 ## Registro delle decisioni interpretative (N7, N8)
 
@@ -65,6 +67,10 @@ Delle nove classi, sette sono verificabili contro la Nota da chiunque. Due no: `
 - **N8 · più luoghi** — **Compagnia di Giesù / di Gesù**: istituzione individuata, maiuscola uniforme.
 - **N8 · più luoghi** — **Immaculata Concezione**: specificazione individuante maiuscola; *monasterio* minuscolo.
 - **N8 · frontespizio** — **Casa Professa**: nome proprio dell'istituzione gesuitica, maiuscola introdotta.
+- **N7 · cc. 3v–4r** — `del` + richiamo `Rigl:` + c. 4r `Riglione` → **del Riglione**: il richiamo anticipa una parola intera, cade senza ricomposizione.
+- **N8 · c. 4r** — **del Riglione**: toponimo che individua il monastero, maiuscola mantenuta.
+- **N8 · c. 4r** — `Città di Palermo` → **città di Palermo**: il nome comune va minuscolo anche davanti al toponimo, per prescrizione esplicita della Nota.
+- **N9 · cc. 3r–3v** — `e fu la prima abbadessa.` → **`e fu la prima abbadessa` / (c. 3v) `triennale.`**: il punto chiudeva una frase che proseguiva sulla carta seguente con il suo aggettivo.
 
 ## Confronto dei modelli e non-determinismo (V7)
 
@@ -98,3 +104,31 @@ L'oscillazione paleografica si segnala da sé: l'iniziale del toponimo cambia a 
 La **regolarizzazione verso il previsto** no. `fù` per `fu` lo fanno tutte e quattro le passate dei due modelli; `segno` per `segne` lo fa Gemini stabilmente, due volte su due. In entrambi i casi il modello non è incerto: è sicuro, e completa la forma attesa. Nessun controllo di coerenza può intercettarli, perché l'errore è esattamente ciò su cui i modelli concordano.
 
 È il senso preciso di **stabilità non è accuratezza**, già visibile nelle unità 1-4 con «Biata» per *Riata* e con l'iniziale di *Riglione*, che sopravvivono alla ripetizione e all'accordo fra i due modelli.
+
+### Livello B, unità cc. 3v-4r
+
+Quattro passate, 216 parole ciascuna.
+
+| | divergenze | coincidenza |
+|---|---|---|
+| Gemini K1 vs Gemini K2 | 1 | 99,8% |
+| Claude K1 vs Gemini K1 | 1 | 99,5% |
+| Claude K1 vs Gemini K2 | 2 | 99,3% |
+| Claude K2 vs Gemini K1 | 2 | 99,1% |
+| Claude K2 vs Gemini K2 | 3 | 98,8% |
+| Claude K1 vs Claude K2 | 3 | 98,6% |
+
+**Tolti i tre punti in cui il prompt tace, le quattro passate producono un testo identico parola per parola.** E la coppia più divergente sono le due passate dello stesso modello: Claude concorda con Gemini più di quanto concordi con sé stesso.
+
+Il confronto fra i due livelli sulla stessa unità è netto:
+
+| | divergenza interna |
+|---|---|
+| livello A, lettura dall'immagine | Claude 16 righe su 36 · Gemini 9 su 36 |
+| livello B, applicazione della norma | da 1 a 3 punti su 216 parole |
+
+Le tre divergenze cadono tutte dove il Prompt B non prescrive: la virgola facoltativa di `molto devota, umile` (N9 la consente), il richiamo `Rigl:` — fermarsi o risolvere — e che fare del richiamo `Monas:` non risolto, su cui i quattro comportamenti sono quattro. Zero divergenze su tutto il resto: nove classi, ordine di applicazione, eccezione di lingua, criterio-limite.
+
+**La variabilità al livello B non misura il modello: misura i buchi del prompt.** Dove la norma è scritta i modelli convergono al punto di essere indistinguibili; dove tace divergono anche da sé stessi.
+
+Il controllo che più contava è passato quattro volte su quattro: `segne`, `mesa`, `tenino`, `doppo`, `monasterio` (non *monastero*), `avea` (non *aveva*), `etiam`, `infancia`, `obediente`, `giuochi`, `nelli`, `venerabil` sono arrivati intatti al testo di lettura. Nessuna modernizzazione silenziosa.
