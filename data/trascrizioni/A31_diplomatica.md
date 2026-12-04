@@ -2,7 +2,7 @@
 
 **Vita della venerabil madre suor Benedetta Riggio** (suor Francesca Benedetta Corvino)
 
-Livello A (diplomatico), frontespizio–c. 3r. Testo validato dall'editore.
+Livello A (diplomatico), frontespizio–c. 5r. Testo validato dall'editore.
 Il regime di trascrizione e la sua provenienza sono dichiarati nell'`editorialDecl` di `tei/A31_diplomatica.xml`.
 
 Convenzioni: abbreviazioni sciolte fra tonde `( )` (ordinali compresi: `2(ond)o`, `3(z)o`, `4(t)o`); `/` = cambio riga; `// (c. Nr)` = cambio carta; u/v, grafia storica, accenti, maiuscole/minuscole e punteggiatura conservati; `‹canc. X›`, `‹canc. X›Y`, `‹agg. X›` = fenomeni materiali; `<richiamo: X>` = custos; `[...]` lacuna, `[?]` lettera dubbia.
@@ -18,6 +18,7 @@ Convenzioni: abbreviazioni sciolte fra tonde `( )` (ordinali compresi: `2(ond)o`
 - [cc. 1v-2r](#cc-1v-2r)
 - [cc. 2v-3r](#cc-2v-3r)
 - [cc. 3v-4r](#cc-3v-4r)
+- [cc. 4v-5r](#cc-4v-5r)
 
 ---
 
@@ -208,5 +209,52 @@ dieci fù mesa di suo Padre nel
 ```
 
 **Apparato.** «osserua(n)za» — abbreviazione per titulus, svolazzo sopra la vocale. · «segne» — forma medio-dialettale, non errore per *segno*. · «mesa» — scempia per geminata, oscillazione meridionale. · «fu sempre diuotissima» senza accento, accanto a «fù mesa» accentato nella stessa facciata: l'oscillazione si conserva. · L'iniziale del toponimo è **R** (verificata sull'originale).
+
+---
+
+## cc. 4v-5r
+
+```
+// (c. 4v)
+Monasterio di Santa Caterina Vergi /
+ne e Martire dell'ordine del Padre /
+San Domenico nella Città di Palermo /
+doue stette anni cinque, uiuendo con /
+dare esempio di rare uirtù, e deuotio /
+ne uerso Dio, la Beata Vergine, et /
+il P(ad)re S(an) Domenico, e S(an) Vincenzo fer /
+rero confessore, dell'ordine dei Padri /
+Predicatori. Essendo di anni quindici /
+suo Padre la uscì dal Monasterio /
+portandola alla sua casa ad effetto di /
+maritarla in compagnia di un'altra /
+sua sorella chiamata Lauria. In /
+questo tempo uennero in Palermo i /
+Padri della Compagnia di Gesù, man /
+dati dal Padre Santo Ignatio Capo /
+e fondatore di essa compagnia di
+<richiamo: Gesù>
+// (c. 5r)
+Gesù, à fondare, Colleggio e Casa /
+conforme il loro instituto in questa /
+Città, per aggiutare l'anime indriz /
+zandoli all'acquisto delle uirtù, e /
+perficione Christiana e frequenza /
+de' Santi Sacramenti della confessio /
+ne e Communione dando esempio con /
+la uita, e con l'efficaci exortattioni /
+che in commune, et in particolare /
+facciano, tirando l'anime tanto /
+dell'huomini come delle donne all' /
+acquisto delle uirtù e frequenza de' /
+Santi Sacramenti doue con grandis /
+simo concurso andauano sotto il go /
+uerno di essi Padri. infra di queste /
+con grandissimo profitto fuor delli /
+primi le parenti della Venerabile
+<richiamo: Madre>
+```
+
+**Apparato.** **Richiamo di parola intera.** Il *custos* di c. 4v porta «Gesù», parola non spezzata, e c. 5r riprende con «Gesù,». La carta precedente chiude su «di» e il nesso è dunque «di Gesù»: il richiamo anticipa l'intera parola seguente, non il compimento di un troncone, e la parola risulta scritta due volte. È un comportamento distinto dal richiamo di c. 1v (`<richiamo: cenzo>`, compimento di «Vin») e da quello di c. 3v (`<richiamo: Rigl:>`, abbreviazione del compimento). A livello A si conservano entrambe le occorrenze; a livello B il richiamo cade e «Gesù» resta una sola volta. · «fer / rero» — il cognome di san Vincenzo Ferrer è spezzato a fine riga e la prima sillaba è minuscola. · «à fondare, Colleggio e Casa» — virgola fra verbo e oggetto, anomala e conservata. · «essa compagnia» minuscolo a c. 5r accanto a «Compagnia di Gesù» maiuscolo a c. 4v: oscillazione nella medesima unità, conservata come «fu»/«fù» a cc. 3v-4r. · «Ignatio» con *I*, non «Ygnatio» (verificato sull'originale). · «Colleggio» con geminata; «perficione» con ‑ci‑, non «perfetione» né «perfezione» (verificati sull'originale): forma del testimone, come «segne». · «fuor delli primi», non «furo»; «le parenti» con articolo femminile. · Latinismi grafici conservati: «instituto», «concurso», «commune», «exortattioni», «aggiutare».
 
 ---
