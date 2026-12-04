@@ -21,10 +21,12 @@ Nuova applicazione del protocollo **v1.2**, contatori di densità ripartiti da z
 | | |
 |---|---|
 | Livello A, unità 1-4 | **Prompt A v1.4**, sessione del 2026-11-16 |
-| Livello A, unità 5 | **Prompt A v1.5**, sessione del 2026-12-04 |
+| Livello A, unità 5-6 | **Prompt A v1.5**, sessioni del 2026-12-04 |
 | Livello B, unità 1-4 | **Prompt B v2.1**, regime della *Nota al testo* **1.0**, sessione del 2026-11-17 |
 | Livello B, unità 5 | **Prompt B v2.2**, stesso regime, sessione del 2026-12-04 |
-| Modelli a confronto | **Claude** `claude-opus-4-8` (Opus 4.8) e **Gemini** Hydrogen Thinking |
+| Modelli, unità 1-4 | **Claude** `claude-opus-4-8` (Opus 4.8), passate in contesti indipendenti (sub-agenti), e **Gemini** Hydrogen Thinking |
+| Modelli, unità 5-6 | **Claude** Opus 5 e **Gemini** Hydrogen Thinking, passate in chat indipendenti |
+| Fonti, unità 6 | tre: Claude cieco (K = 2), Gemini cieco (K = 2), sessione primaria a contesto esteso |
 | Loop | **K = 2** (pilota), scostamento tracciato dal K = 3 dichiarato |
 
 Le versioni qui indicate sono quelle **con cui ciascun tratto è stato prodotto**. Le correzioni emerse dalle prime quattro unità — R6 sul confine di carta (**Prompt A v1.5**) e trattamento del richiamo al livello B (**Prompt B v2.2**) — valgono dall'unità 5. Non azzerano i contatori: la *Nota al testo* 1.0 e le nove classi non sono cambiate, quindi le unità restano comparabili dentro la stessa finestra di misura. La dichiarazione d'ambiente completa, prescritta dalla garanzia V1, è nel foglio PARAMETRI di `../LOG_editoriale_AI.xlsx`.
@@ -40,12 +42,15 @@ Quale lezione l'editore ha accolto, e perché.
 | cc. 1v-2r | **Gemini** | su questa unità Gemini non ha richiesto correzioni; Claude aveva più errori di maiuscola e accento |
 | cc. 2v-3r | **Gemini** | più fedele su maiuscole e accenti, coerente con cc. 1v-2r, con due letture riprese da Claude: `Gio(uan)` (non `Gio(vanni)`) e `di` nei due «di/dà» |
 | cc. 3v-4r | **nessun modello** | l'esito non coincide con nessuna delle quattro passate: in tre righe su trentasei nessuna era corretta, e la lezione giusta, dove c'era, stava ogni volta in una passata diversa |
+| cc. 4v-5r | **nessuna fonte** | di nuovo l'esito non coincide con nessuna passata: in due righe su trentasei nessuna delle cinque aveva ragione, e in una la lezione giusta stava solo nella sessione primaria |
 | livello B, unità 1-4 | **Claude** | passata Gemini tenuta a confronto |
 | livello B, cc. 3v-4r | **consenso delle quattro passate** | il testo coincide parola per parola nei due modelli; all'editore sono rimasti soltanto i tre punti in cui il prompt non prescrive |
 
 Letture fissate in validazione, unità 1-4: **Riata**, **Riglione**, «13 di maggio», «1534» (la cifra 4 corregge una 9 precedente), `Gio(uan)`, *fratre*, *faceua*.
 
 Unità 5, fissate sull'originale: **`osserua(n)za`** (titulus sopra la vocale, non fine riga) · **`segne`** (forma medio-dialettale, non errore per *segno*) · **`mesa`** (scempia per geminata, oscillazione meridionale) · **`fu`** senza accento accanto a **`fù`** accentato nella stessa facciata, oscillazione che si conserva · **`Secolo`** maiuscolo · **`Santa Zia.`** col punto · richiami nella forma vergata, **`Rigl:`** e **`Monas:`**, non sciolti.
+
+Unità 6, fissate sull'originale: **`Ignatio`** con *I*, non `Ygnatio` · **`Colleggio`** con geminata · **`perficione`** con ‑ci‑, non `perfetione` né `perfezione`: forma del testimone, come `segne` · **`fuor delli primi`**, non `furo` · **`le parenti`** con articolo femminile · **`à fondare, Colleggio`** con la virgola fra verbo e oggetto, anomala e conservata · **`la Beata Vergine`** e **`la uita`** minuscoli dopo virgola · **`un'altra`** con l'elisione vergata · **`essa compagnia`** minuscolo accanto a `Compagnia di Gesù` maiuscolo nella stessa unità.
 
 ## Regime editoriale del livello B
 
@@ -132,3 +137,36 @@ Le tre divergenze cadono tutte dove il Prompt B non prescrive: la virgola facolt
 **La variabilità al livello B non misura il modello: misura i buchi del prompt.** Dove la norma è scritta i modelli convergono al punto di essere indistinguibili; dove tace divergono anche da sé stessi.
 
 Il controllo che più contava è passato quattro volte su quattro: `segne`, `mesa`, `tenino`, `doppo`, `monasterio` (non *monastero*), `avea` (non *aveva*), `etiam`, `infancia`, `obediente`, `giuochi`, `nelli`, `venerabil` sono arrivati intatti al testo di lettura. Nessuna modernizzazione silenziosa.
+
+### Livello A, unità cc. 4v-5r
+
+Cinque passate da **tre fonti**: Claude cieco (K = 2), Gemini cieco (K = 2) e la sessione primaria a contesto esteso. 36 righe, 194 parole.
+
+| | righe divergenti fra le proprie passate | scostamenti dall'esito validato |
+|---|---|---|
+| **Claude** | **0** | K1: 6 · K2: 6 |
+| **Gemini** | 3 | K1: 6 · K2: 5 |
+| **sessione primaria** | — (passata unica) | 4, di cui uno è il solo marcatore di dubbio |
+
+**Claude ha ripetuto identico, carattere per carattere, in due chat indipendenti**, e Gemini è scesa a 3 righe su 36 contro le 9 dell'unità 5. Entrambi i modelli, su questa unità, si sono comportati quasi deterministicamente. Il risultato non è rassicurante: le due passate coincidenti di Claude concordano anche su `Collegio`, `un altra` e `La` maiuscolo, cioè su tre dei suoi sei errori. **La coincidenza fra passate non è un indizio di correttezza, e il ramo "deterministico" del loop è quello in cui l'errore stabile passa in silenzio.**
+
+Delle 11 righe non unanimi:
+
+- in **2** nessuna delle cinque passate aveva ragione — i due punti sottodeterminati `fuor delli` e `le parenti`;
+- in **1** la lezione giusta stava in una sola passata, la primaria: `à fondare, Colleggio`, dove la virgola era in Claude e la geminata in Gemini, ma nessuna delle due le aveva entrambe;
+- in **2** la sessione primaria era l'unica in errore: `Ygnatio` per `Ignatio` e `essa Compagnia` per `essa compagnia`.
+
+### L'inversione del bias e l'indipendenza delle fonti
+
+I due errori esclusivi della sessione primaria hanno la stessa forma: **hanno prodotto più irregolarità di quanta ce ne sia sulla pagina.** È l'immagine speculare della regolarizzazione registrata nell'unità 5.
+
+| | attesa | esito |
+|---|---|---|
+| sessione cieca | la lingua standard | `Collegio` per `Colleggio`, `un altra`, `perfezione` per `perficione` |
+| sessione a contesto esteso | l'idioletto del testimone | `Ygnatio` per `Ignatio`, `Compagnia` per `compagnia` |
+
+Il meccanismo è uno: **l'attesa che prevale sull'immagine.** Il contesto non lo elimina, ne inverte il verso. Ne segue che la sessione di addestramento primario non è un correttore delle passate cieche: è una terza fonte con un bias proprio e opposto, da dichiarare come parte in causa. Ha il minor numero di errori ed è la sola che abbia segnalato con `[?]` i due punti sottodeterminati; ed è anche la sola che le passate cieche abbiano dovuto correggere in due righe.
+
+Questo cambia la lettura del consenso rispetto all'unità 5, e va detto con precisione. Su 11 righe non unanimi la maggioranza semplice delle cinque passate sarebbe stata **giusta in 8** e in **3 non si sarebbe formata affatto** (2 contro 2): nessuna lezione falsa, a differenza dell'unità 5, dove la maggioranza sbagliava in 16 righe su 36. La ragione non è il numero delle passate, è la direzione dei bias. Nell'unità 5 le due fonti regolarizzavano entrambe verso lo standard, i loro errori si allineavano e il voto li ratificava; nell'unità 6 la terza fonte sbaglia nel verso opposto, gli errori non si sommano più e il voto o risolve o si blocca.
+
+**La variabile decisiva non è K, è l'indipendenza dei bias fra le fonti.** Ripetere lo stesso modello non aggiunge informazione — Claude K1 e K2 sono una sola osservazione ripetuta — mentre aggiungere una fonte che sbaglia in un'altra direzione ne aggiunge molta. E resta vero che il voto non ha prodotto il testo: le tre righe in cui si è bloccato sono esattamente quelle che hanno richiesto l'originale, e un pareggio non è un esito.
