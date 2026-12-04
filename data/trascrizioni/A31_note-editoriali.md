@@ -20,12 +20,13 @@ Nuova applicazione del protocollo **v1.2**, contatori di densità ripartiti da z
 
 | | |
 |---|---|
-| Livello A (diplomatico) | **Prompt A v1.4**, sessione del 2026-11-16 |
-| Livello B (interpretativo) | **Prompt B v2.1**, regime della *Nota al testo* **1.0**, sessione del 2026-11-17 |
+| Livello A, unità 1-4 | **Prompt A v1.4**, sessione del 2026-11-16 |
+| Livello A, unità 5 | **Prompt A v1.5**, sessione del 2026-12-04 |
+| Livello B, unità 1-4 | **Prompt B v2.1**, regime della *Nota al testo* **1.0**, sessione del 2026-11-17 |
 | Modelli a confronto | **Claude** `claude-opus-4-8` (Opus 4.8) e **Gemini** Hydrogen Thinking |
 | Loop | **K = 2** (pilota), scostamento tracciato dal K = 3 dichiarato |
 
-Le versioni dei prompt qui indicate sono quelle **con cui le trascrizioni sono state prodotte**. Le correzioni emerse da questo pilota — R6 sul confine di carta (**Prompt A v1.5**) e trattamento del richiamo al livello B (**Prompt B v2.2**) — si applicano dalle unità successive. La dichiarazione d'ambiente completa, prescritta dalla garanzia V1, è nel foglio PARAMETRI di `../LOG_editoriale_AI.xlsx`.
+Le versioni qui indicate sono quelle **con cui ciascun tratto è stato prodotto**. Le correzioni emerse dalle prime quattro unità — R6 sul confine di carta (**Prompt A v1.5**) e trattamento del richiamo al livello B (**Prompt B v2.2**) — valgono dall'unità 5. Non azzerano i contatori: la *Nota al testo* 1.0 e le nove classi non sono cambiate, quindi le unità restano comparabili dentro la stessa finestra di misura. La dichiarazione d'ambiente completa, prescritta dalla garanzia V1, è nel foglio PARAMETRI di `../LOG_editoriale_AI.xlsx`.
 
 ## Esiti validati, unità per unità
 
@@ -37,9 +38,12 @@ Quale lezione l'editore ha accolto, e perché.
 | c. 1r | **Claude** | passata A validata senza correzioni di fondo |
 | cc. 1v-2r | **Gemini** | su questa unità Gemini non ha richiesto correzioni; Claude aveva più errori di maiuscola e accento |
 | cc. 2v-3r | **Gemini** | più fedele su maiuscole e accenti, coerente con cc. 1v-2r, con due letture riprese da Claude: `Gio(uan)` (non `Gio(vanni)`) e `di` nei due «di/dà» |
-| livello B, tutte le unità | **Claude** | passata Gemini tenuta a confronto |
+| cc. 3v-4r | **nessun modello** | l'esito non coincide con nessuna delle quattro passate: in tre righe su trentasei nessuna era corretta, e la lezione giusta, dove c'era, stava ogni volta in una passata diversa |
+| livello B, unità 1-4 | **Claude** | passata Gemini tenuta a confronto |
 
-Letture fissate in validazione: **Riata**, **Riglione**, «13 di maggio», «1534» (la cifra 4 corregge una 9 precedente), `Gio(uan)`, *fratre*, *faceua*.
+Letture fissate in validazione, unità 1-4: **Riata**, **Riglione**, «13 di maggio», «1534» (la cifra 4 corregge una 9 precedente), `Gio(uan)`, *fratre*, *faceua*.
+
+Unità 5, fissate sull'originale: **`osserua(n)za`** (titulus sopra la vocale, non fine riga) · **`segne`** (forma medio-dialettale, non errore per *segno*) · **`mesa`** (scempia per geminata, oscillazione meridionale) · **`fu`** senza accento accanto a **`fù`** accentato nella stessa facciata, oscillazione che si conserva · **`Secolo`** maiuscolo · **`Santa Zia.`** col punto · richiami nella forma vergata, **`Rigl:`** e **`Monas:`**, non sciolti.
 
 ## Regime editoriale del livello B
 
@@ -68,4 +72,29 @@ Misura della variabilità a **K = 2**, livello B: le due passate **Claude** coin
 
 Fra **Claude validato** e **Gemini**: testo di fondo concorde, **16 differenze**, di cui circa dieci di sola punteggiatura (Gemini preferisce il punto e virgola). Scostamenti sostanziali di Gemini rispetto all'esito: `o vero` non univerbato, `gentiluomo` univerbato, `san Giovanni` minuscolo, `Francesco la / Croce` con la ricomposizione mancata al confine di carta. Tutti corretti nell'esito validato e registrati nel log (`B-001`–`B-006`).
 
-Il risultato da tenere presente è che **stabilità non è accuratezza**: al livello A errori stabili — «Biata» per *Riata*, l'iniziale di *Riglione* — sopravvivono alla ripetizione e perfino all'accordo fra i due modelli, e li intercetta solo la validazione umana.
+### Livello A, unità cc. 3v-4r
+
+Prima misura di variabilità al **livello A**, su 36 righe di testo.
+
+| | righe divergenti fra le proprie due passate | scostamenti dall'esito validato |
+|---|---|---|
+| **Claude** | 16 | K1: 13 · K2: 11 |
+| **Gemini** | 9 | K1: 11 · K2: 12 |
+
+**Gemini è quasi il doppio più stabile di Claude nella lettura dall'immagine, ma in accuratezza i due si equivalgono.** Stabilità e accuratezza non si implicano, e la stessa unità lo mostra in un colpo solo. Al livello B, sulle unità 1-4, il rapporto era rovesciato: Claude ripeteva identico al 100%.
+
+Il dato che pesa di più riguarda il consenso:
+
+- in **16 righe su 36** la lezione di maggioranza era sbagliata;
+- in **3 righe nessuna** delle quattro passate aveva ragione — il richiamo, `segne` con `Santità`, e `fu` senza accento;
+- in **5 righe** aveva ragione una sola passata, e ogni volta una diversa: `Santa Zia.` e `Riglione.` solo Claude K1, `Secolo` e `mesa` solo Claude K2, `Monas:` solo Gemini K2.
+
+Una forma di consenso a maggioranza avrebbe prodotto un testo sbagliato in almeno otto punti. È la verifica sul campo della scelta di un **K pari**, in cui nessuna lezione viene accolta per voto.
+
+### Due meccanismi d'errore distinti
+
+L'oscillazione paleografica si segnala da sé: l'iniziale del toponimo cambia a ogni passata — sesta variante registrata — e chiunque si insospettisce.
+
+La **regolarizzazione verso il previsto** no. `fù` per `fu` lo fanno tutte e quattro le passate dei due modelli; `segno` per `segne` lo fa Gemini stabilmente, due volte su due. In entrambi i casi il modello non è incerto: è sicuro, e completa la forma attesa. Nessun controllo di coerenza può intercettarli, perché l'errore è esattamente ciò su cui i modelli concordano.
+
+È il senso preciso di **stabilità non è accuratezza**, già visibile nelle unità 1-4 con «Biata» per *Riata* e con l'iniziale di *Riglione*, che sopravvivono alla ripetizione e all'accordo fra i due modelli.
