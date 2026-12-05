@@ -1,4 +1,4 @@
-# Trascrizione interpretativa — BCP 2 Qq A 31
+# Trascrizione interpretativa - BCP 2 Qq A 31
 
 **Vita della venerabil madre suor Benedetta Riggio** (suor Francesca Benedetta Corvino)
 
