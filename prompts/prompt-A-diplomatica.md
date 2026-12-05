@@ -1,8 +1,8 @@
-# Prompt A. Trascrizione diplomatica (v1.6)
+# Prompt A. Trascrizione diplomatica (v1.7)
 
 **Scopo:** guidare l'AI nella trascrizione diplomatica pura, livello di base e verificabile su cui si fonda la successiva trascrizione interpretativa (Prompt B).
 
-**Versione:** 1.6 (2026-12-05). La storia delle versioni è nel `CHANGELOG.md` del repository.
+**Versione:** 1.7 (2026-12-05). La storia delle versioni è nel `CHANGELOG.md` del repository.
 
 Le regole valgono per **entrambi i modelli** (Gemini e Claude): la versione del prompt è tenuta costante, così che l'unica differenza fra le esecuzioni confrontate sia il modello.
 
@@ -90,6 +90,10 @@ Il richiamo di questo tipo di manoscritto si comporta in **tre modi diversi**, e
 | anticipazione piena di parola intera | «…di essa compagnia di» | `<richiamo: Gesù>` | «Gesù, à fondare…» |
 
 Nel primo caso la parola **non** è ripetuta: il richiamo ne porta il compimento. Nel secondo e nel terzo la parola **è scritta due volte**, nel richiamo e nel corpo della carta seguente, e **tutte e due le occorrenze si conservano**. Non eliminare la ripetizione, non completare l'abbreviazione del richiamo, non spostare nulla da una carta all'altra.
+
+**Come si riconosce il caso, e perché non devi riconoscerlo.** Il caso non si riconosce dalla forma del richiamo, ma dal **confronto con l'inizio della carta seguente**: se quella riprende da un troncone è il primo caso, se porta la parola intera è il secondo o il terzo. Ne segue che **l'ultimo richiamo del tratto che stai trascrivendo non è classificabile**, perché la carta seguente non ce l'hai: non classificarlo per analogia con i precedenti.
+
+E non ti serve classificarlo: **la trascrizione è identica in tutti e tre i casi** — la parte scritta, poi il richiamo nella forma vergata. La distinzione serve all'editore e al livello B, non a te. Se ti accorgi di star decidendo di che caso si tratti, stai facendo un lavoro che non è tuo.
 
 **R7. Lettere dubbie: segnala, non indovinare.** In caso di iniziale o lettera incerta, non risolvere e non normalizzare: segnala il punto come dubbio con [?] subito dopo il carattere o la parola incerta (es. l[?]ttera, parola[?]), oppure con [lettera incerta] quando il segno non è risolvibile; lascia il punto alla validazione umana. Nessuna identificazione storica, onomastica o toponomastica va introdotta a testo: resta all'apparato.
 
