@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.11.1-unita-6-livello-B · 2026-12-05](#0111-unita-6-livello-b--2026-12-05)
 - [0.11.0-unita-6 · 2026-12-04](#0110-unita-6--2026-12-04)
 - [0.10.1-unita-5-livello-B · 2026-12-04](#0101-unita-5-livello-b--2026-12-04)
 - [0.10.0-unita-5 · 2026-12-04](#0100-unita-5--2026-12-04)
@@ -19,6 +20,26 @@
 - [0.1.0-setup · 2026-08](#010-setup--2026-08)
 
 ---
+## [0.11.1-unita-6-livello-B] — 2026-12-05
+### Aggiunto
+- **Unità 6, `cc. 4v-5r`, livello B.** Quattro passate sotto **Prompt B v2.2** dalla diplomatica validata, in conversazioni separate, 191 parole. Il testo di lettura in `data/trascrizioni/A31_interpretativa.md` arriva alla c. 5r, **945 parole** dal frontespizio. Due righe in `COPERTURA`. **Anche il livello B è a 10 facciate su 10: le due finestre N sono chiuse.**
+- **Dieci eventi**, `B-012`–`B-021`, quattro per Claude e sei per Gemini. Uno, `B-015`, registra un comportamento corretto e non un errore: la passata che si è fermata sul conflitto interno alla norma.
+- **Sei voci nuove nel registro delle decisioni interpretative** (`A31_note-editoriali.md`): i due richiami dell'unità, `Santa Caterina` con *vergine e martire* minuscoli, `padri Predicatori`, `colleggio e casa`, e la virgola di *santo Ignazio* come N9 introdotta.
+- **La giunzione fra unità 5 e 6 chiude un punto rimasto aperto.** Il testo di lettura si era fermato a «Di anni dieci fu mesa di suo padre nel», perché il richiamo `Monas:` apriva il caso registrato come `B-008`/`B-010`. Il compimento arriva con c. 4v: «nel monasterio di Santa Caterina», con il richiamo caduto e la parola scritta una volta sola.
+### Deciso
+- **`perficione` si conserva, e la tabella N4 ha un difetto.** Il § 1 del Prompt B vieta l'emendamento che cambia la qualità di una vocale e «prevale su tutte le classi»; la riga `ci` per `zi` della tabella N4 prescrive `perficione` → *perfezione*, che cambia `i` in `e`. I due enunciati sono incompatibili e la gerarchia dice quale vince: la forma del testimone resta, come `segne` e `mesa`. L'esempio della tabella va sostituito nella **v2.3** con uno che non cambi vocale.
+- **`padri Predicatori`**: nome comune minuscolo, specificazione individuante maiuscola, come *monasterio della Concezione*. Lo risolve il criterio di N8 — «è la specificazione a individuare» — non i suoi due elenchi.
+- **`vergine e martire` minuscoli**: appellativi che qualificano la santa, non la denominazione dell'istituzione, che è individuata da `Santa Caterina`.
+- **La virgola di `santo Ignazio, capo e fondatore` è accolta**, pur assente nel testimone: N9 la consente davanti all'apposizione. Introdotta da entrambe le passate Gemini contro entrambe le Claude.
+- **Il marcatore di carta precede la parola che resta.** Quando il richiamo anticipa una parola che la carta seguente riscrive, la parola è scritta due volte e la norma deve dire quale delle due è testo: è quella del corpo scritto, sulla carta seguente. «essa Compagnia di **/ (c. 5r)** Gesù», non «essa Compagnia di Gesù, **/ (c. 5r)**». Lacuna del Prompt B v2.2, da chiudere nella v2.3.
+### Nota
+- **La variabilità del livello B si precisa.** All'unità 5 le tre divergenze cadevano tutte dove il prompt **tace**; all'unità 6 cadono tutte dove il prompt **si contraddice o è ambiguo**. Non è la stessa cosa: una norma silenziosa lascia il modello senza risposta, una norma contraddittoria gliene offre due entrambe legittime. Una lacuna si colma aggiungendo una regola, una contraddizione si chiude togliendo uno dei due enunciati — e la seconda è peggio, perché nasconde il difetto dietro un'apparenza di completezza.
+- **La garanzia V6 ha falsi positivi.** Claude K1 si è fermata su `perficione`, dove la norma si contraddice davvero, e Claude K2 su `Padri Predicatori`, dove la norma decide. Il primo arresto ha fatto emergere un difetto; il secondo ha consumato tempo dell'editore senza aggiungere nulla. **Fermarsi non è gratis**: l'arresto è esito valido *dove la norma non decide*, non ogni volta che il modello è incerto. La formulazione di V6 va corretta di conseguenza.
+- **La stessa attesa agisce ai due livelli.** Lo stesso modello ha ridotto la geminata di `Colleggio` due volte nella stessa unità: leggendo dall'immagine (`A-044`) e applicando la norma (`B-012`), con due prompt diversi e in sessioni separate. Non è un errore di lettura né un errore di norma: è la medesima regolarizzazione verso la forma standard, su due compiti distinti.
+- **Nessuna graduatoria di stabilità regge.** Divergenza interna al livello B: Claude 2, Gemini 5. All'unità 5 era Claude 3 e Gemini 1; al livello A di questa stessa unità Claude 0 e Gemini 3. La stabilità non è una proprietà del modello e va misurata unità per unità, non attribuita una volta per tutte.
+- **Per la quarta volta di fila l'esito non coincide con nessuna passata**, e per la prima volta nasce da sei fonti diverse per sei punti contesi: marcatore iniziale, virgole del testimone, `vergine e martire` e confine di carta da Claude; `padri Predicatori` e la virgola di `santo Ignazio` da Gemini; `colleggio e casa` da Claude K2 e Gemini K2; `perficione` dalla sola Claude K1. Scostamenti dal testo validato: ClaudeB1 3, ClaudeB2 3, GeminiB2 11, GeminiB1 16.
+- **Cosa resta, ora che le due finestre sono chiuse:** il calcolo della densità **D** per `TIPO_ERRORE` e per modello sulle 10 facciate, con l'applicazione di **M4** e la compilazione della colonna `ESITO`; l'estensione del TEI a `cc. 3v-5r` in una volta sola, compresi i fenomeni materiali che la codifica interpretativa non ha (`fw type="catch"`, `subst`); le norme emergenti da assorbire in **Prompt A v1.6** e **Prompt B v2.3**; la riga `Modello Claude (versione)` del foglio PARAMETRI da spezzare per tratto. Solo allora si decidono K e ampiezza dei lotti per il tratto lungo.
+
 ## [0.11.0-unita-6] — 2026-12-04
 ### Aggiunto
 - **Unità digitale 6, `cc. 4v-5r`, livello A.** **Cinque passate da tre fonti** sotto **Prompt A v1.5**: Claude cieco (K = 2), Gemini cieco (K = 2) e una **sessione primaria a contesto esteso**, validate sull'originale. Il testo entra in `data/trascrizioni/A31_diplomatica.md` con il suo apparato e arriva alla c. 5r. Tre righe in `COPERTURA`, 194 parole per due facciate. **Il livello A è a 10 facciate su 10: la finestra N si chiude.**
