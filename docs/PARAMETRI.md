@@ -73,7 +73,7 @@ l'idioletto del testimone — e il contesto non elimina il meccanismo, ne cambia
 
 ## Modelli confrontati
 
-Gemini e Claude, ai livelli A (diplomatico) e B (interpretativo), con gli stessi prompt incapsulati come skill/Gem versionate, identiche a ogni esecuzione. Versioni correnti: **Prompt A v1.6, Prompt B v2.3**. Il pilota di novembre è stato eseguito sotto **Prompt A v1.4 e Prompt B v2.1**, superate dalle correzioni che il pilota stesso ha prodotto; le due coppie sono registrate distintamente nel foglio PARAMETRI del log (`Skill` e `Skill (correnti nel repo)`). La versione del prompt è **tenuta costante** dentro una stessa applicazione, così che l'unica differenza fra le esecuzioni confrontate sia il modello: il prompt è la variabile controllata dell'esperimento, il modello la variabile indipendente.
+Gemini e Claude, ai livelli A (diplomatico) e B (interpretativo), con gli stessi prompt incapsulati come skill/Gem versionate, identiche a ogni esecuzione. Versioni correnti: **Prompt A v1.7, Prompt B v2.3**. Il pilota di novembre è stato eseguito sotto **Prompt A v1.4 e Prompt B v2.1**, superate dalle correzioni che il pilota stesso ha prodotto; le due coppie sono registrate distintamente nel foglio PARAMETRI del log (`Skill` e `Skill (correnti nel repo)`). La versione del prompt è **tenuta costante** dentro una stessa applicazione, così che l'unica differenza fra le esecuzioni confrontate sia il modello: il prompt è la variabile controllata dell'esperimento, il modello la variabile indipendente.
 
 **Dal lotto 2 le fonti sono tre al livello A e due al livello B.** Alle due sessioni cieche per modello
 si aggiunge la **sessione primaria a contesto esteso**, che ha in memoria il protocollo, le norme
@@ -87,7 +87,7 @@ Il livello B è governato dalla **[*Nota al testo*](Nota_al_testo.md) v1.0**, ch
 
 **Un cambio di regime editoriale è un cambio di strumento.** Comporta una nuova versione del prompt e l'azzeramento dei contatori di densità: una stabilizzazione acquisita sotto un regime precedente non è trasferibile al nuovo, perché non misurava gli stessi fenomeni.
 
-**Non ogni nuova versione di un prompt è un cambio di regime.** Le correzioni del 17 novembre, del 2 dicembre e del 5 dicembre — R6 sul confine di carta (A v1.5), trattamento del richiamo al livello B (B v2.2), e poi i tre comportamenti del richiamo, il titulus, il divieto di normalizzazione del livello B al livello A, la prevalenza della prova del § 1 sugli esempi delle classi e la verifica della gerarchia prima dell'arresto (A v1.6, B v2.3) — non toccano la *Nota al testo* 1.0 né alcuna delle nove classi: descrivono meglio il testimone e rendono visibile una norma che c'era già, non cambiano ciò che si misura. I contatori **non** si azzerano e gli eventi del pilota restano comparabili con quelli delle unità successive. Resta vero il contrario per un cambio di norma, come quello che separa la prima applicazione dalla seconda. È la ragione per cui gli eventi della prima applicazione, prodotti sotto il Prompt B v1.2 che non conosceva le classi N3, N4 e N5 della Nota, restano in `Archive/` e non alimentano la misura della ripartenza.
+**Non ogni nuova versione di un prompt è un cambio di regime.** Le correzioni del 17 novembre, del 2 dicembre e del 5 dicembre — R6 sul confine di carta (A v1.5), trattamento del richiamo al livello B (B v2.2), e poi i tre comportamenti del richiamo, il titulus, il divieto di normalizzazione del livello B al livello A, la prevalenza della prova del § 1 sugli esempi delle classi e la verifica della gerarchia prima dell'arresto (A v1.6, B v2.3), e il riconoscimento del comportamento del richiamo solo dal confronto con la carta seguente (A v1.7) — non toccano la *Nota al testo* 1.0 né alcuna delle nove classi: descrivono meglio il testimone e rendono visibile una norma che c'era già, non cambiano ciò che si misura. I contatori **non** si azzerano e gli eventi del pilota restano comparabili con quelli delle unità successive. Resta vero il contrario per un cambio di norma, come quello che separa la prima applicazione dalla seconda. È la ragione per cui gli eventi della prima applicazione, prodotti sotto il Prompt B v1.2 che non conosceva le classi N3, N4 e N5 della Nota, restano in `Archive/` e non alimentano la misura della ripartenza.
 
 ## Dove sono registrati anche
 
@@ -168,5 +168,6 @@ in sei righe su trentasei.
   lavoro successivo più rapido del precedente. **Ipotesi da verificare sul lotto 2:** il profilo abbassa D
   nelle classi che copre — `maiuscola_minuscola_errata` e `accentazione_errata` in primo luogo, che sono
   le due peggiori del lotto 1 e le due le cui abitudini sono elencabili in anticipo.
-- **Il lotto 2 è la ri-validazione prescritta da V3** sotto Prompt A v1.6 e Prompt B v2.3: è la sola prova
+- **Il lotto 2 è la ri-validazione prescritta da V3** sotto Prompt A v1.7 e Prompt B v2.3: è la sola prova
   che le correzioni emerse dal lotto 1 abbiano prodotto l'effetto.
+
