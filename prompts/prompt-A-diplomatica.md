@@ -1,8 +1,10 @@
-# Prompt A — Trascrizione diplomatica (v1.5)
+# Prompt A. Trascrizione diplomatica (v1.6)
 
 **Scopo:** guidare l'AI nella trascrizione diplomatica pura, livello di base e verificabile su cui si fonda la successiva trascrizione interpretativa (Prompt B).
 
-**Versione:** 1.5 (2026-11-17). Corregge la **regola 6 (confine di carta)**. Il pilota sul testimone BCP 2 Qq A 31 ha mostrato — in modo costante su tutte le carte — che la parola spezzata a fine carta **non** è ripetuta per intero sulla carta successiva: il richiamo (custos) ne porta il compimento e la carta seguente riprende dal compimento. La v1.4 prescriveva l'opposto. La v1.4 (2026-11-14) aveva chiuso i due punti aperti del passaggio al livello B: la **notazione dei fenomeni materiali** (regola 6) e il **numero di carta** (regola 7). La v1.3 (2026-08-25) aveva aggiunto il blocco «Regole rafforzate (anti-errori ricorrenti)», derivato dalle norme emerse dal log editoriale del rodaggio (BCP 2 Qq A 31, frontespizio–c. 16r). Le regole valgono per **entrambi i modelli** (Gemini e Claude): la versione del prompt è tenuta costante, così che l'unica differenza fra le esecuzioni confrontate sia il modello.
+**Versione:** 1.6 (2026-12-05). La storia delle versioni è nel `CHANGELOG.md` del repository.
+
+Le regole valgono per **entrambi i modelli** (Gemini e Claude): la versione del prompt è tenuta costante, così che l'unica differenza fra le esecuzioni confrontate sia il modello.
 
 Stai assistendo una TRASCRIZIONE DIPLOMATICA PURA di un manoscritto italiano di età moderna.
 
@@ -18,7 +20,7 @@ Questa trascrizione diplomatica costituisce il livello di base e verificabile pe
 ## Indice
 
 - [Regole della trascrizione diplomatica](#regole-della-trascrizione-diplomatica)
-- [Regole rafforzate (anti-errori ricorrenti) — dalla v1.3](#regole-rafforzate-anti-errori-ricorrenti--dalla-v13)
+- [Regole rafforzate (anti-errori ricorrenti)](#regole-rafforzate-anti-errori-ricorrenti)
 - [Istruzioni di output](#istruzioni-di-output)
 - [Procedura](#procedura)
 
@@ -33,7 +35,8 @@ Questa trascrizione diplomatica costituisce il livello di base e verificabile pe
 **2. Abbreviazioni**
 - NON sciogliere silenziosamente le abbreviazioni.
 - Sciogli le abbreviazioni ESCLUSIVAMENTE inserendo l'espansione tra parentesi tonde. Esempio: total.te → total(men)te.
-- Segnala SEMPRE lo scioglimento con questo sistema, anche quando è ovvio o ricorrente.
+- Segnala SEMPRE lo scioglimento con questo sistema, anche quando è ovvio o ricorrente, e **applicalo a ogni abbreviazione della pagina**: `S.` → `S(an)` allo stesso modo di `P(ad)re`. Non applicare la regola a intermittenza dentro la stessa riga.
+- Lo svolazzo, il tratto o il ricciolo **sopra una vocale** è un **titulus**: è un'abbreviazione, non un segno di a-capo e non un ornamento. Si scioglie fra tonde come le altre: `osserua(n)za`, `co(n)forme`. Se sei incerto se un tratto sopra la vocale sia un titulus, trattalo come dubbio con la regola 7, non come fine riga.
 - Le parentesi tonde hanno funzione diplomatica: rendono reversibile la trasformazione interpretativa e potranno essere eliminate nella fase successiva.
 
 **3. Punteggiatura e maiuscole**
@@ -60,8 +63,9 @@ Questa trascrizione diplomatica costituisce il livello di base e verificabile pe
 - Il passaggio da una riga alla successiva va segnalato con una barra obliqua: /
 - Il passaggio da una carta manoscritta all'altra va segnalato con una doppia barra seguita dalla segnatura fra parentesi tonde: `// (c. 1r)`. La segnatura ti è comunicata dall'editore insieme all'immagine: riportala, non dedurla e non inventarla. Se non ti è stata data, scrivi `// (c. ?)`.
 - Il richiamo di fine carta (custos) si segnala con `<richiamo: X>`, dove X è la parola o la sillaba del richiamo.
+- X si trascrive **nella forma vergata**, due punti e troncamenti compresi, e **non si scioglie**: `<richiamo: Rigl:>`, `<richiamo: Monas:>`, non `<richiamo: Rigl(ione)>`. Il richiamo è nota di servizio del copista, non testo: la regola 2 non lo riguarda.
 
-## Regole rafforzate (anti-errori ricorrenti) — dalla v1.3
+## Regole rafforzate (anti-errori ricorrenti)
 
 Derivate dalle classi d'errore registrate nel log durante il rodaggio. Hanno la stessa forza delle regole precedenti.
 
@@ -75,9 +79,23 @@ Derivate dalle classi d'errore registrate nel log durante il rodaggio. Hanno la 
 
 **R5. Cambio riga = «/» soltanto.** Non riprodurre come marcatori i segni materiali di a-capo del manoscritto (due punti «:», uguale «=», trattini).
 
-**R6. Confine di carta.** La parola spezzata a fine carta **non** viene ripetuta per intero sulla carta successiva: il richiamo (custos) ne porta il compimento e la carta seguente **riprende dal compimento del richiamo**. Trascrivi fedelmente ciò che è vergato su ciascuna carta — a fine carta la parte scritta più il richiamo (segno della regola 7), a inizio carta il solo compimento — **senza ricomporre la parola piena**: la ricomposizione è compito del livello B. Esempio: «…il 3(z)o Vin» / `<richiamo: cenzo>` / `// (c. 2r)` / «cenzo…» (la parola *Vincenzo* si ricompone solo in B).
+**R6. Confine di carta: trascrivi ciò che è vergato, non ciò che la parola dovrebbe essere.** La regola è una e vale per tutti i casi: **a fine carta la parte scritta più il richiamo, a inizio carta ciò che la carta porta, senza ricomporre nulla.** La ricomposizione, e la scelta di quale occorrenza sia testo, sono compito del livello B.
+
+Il richiamo di questo tipo di manoscritto si comporta in **tre modi diversi**, e devi riconoscerli senza cambiare la trascrizione:
+
+| | fine carta | richiamo | inizio carta seguente |
+|---|---|---|---|
+| compimento di parola spezzata | «…il 3(z)o Vin» | `<richiamo: cenzo>` | «cenzo…» (= *Vincenzo*) |
+| anticipazione abbreviata di parola intera | «…il monasterio del» | `<richiamo: Rigl:>` | «Riglione…» |
+| anticipazione piena di parola intera | «…di essa compagnia di» | `<richiamo: Gesù>` | «Gesù, à fondare…» |
+
+Nel primo caso la parola **non** è ripetuta: il richiamo ne porta il compimento. Nel secondo e nel terzo la parola **è scritta due volte**, nel richiamo e nel corpo della carta seguente, e **tutte e due le occorrenze si conservano**. Non eliminare la ripetizione, non completare l'abbreviazione del richiamo, non spostare nulla da una carta all'altra.
 
 **R7. Lettere dubbie: segnala, non indovinare.** In caso di iniziale o lettera incerta, non risolvere e non normalizzare: segnala il punto come dubbio con [?] subito dopo il carattere o la parola incerta (es. l[?]ttera, parola[?]), oppure con [lettera incerta] quando il segno non è risolvibile; lascia il punto alla validazione umana. Nessuna identificazione storica, onomastica o toponomastica va introdotta a testo: resta all'apparato.
+
+**R8. Nessuna normalizzazione del livello B.** Qui non si applica **nessuna** delle nove classi della *Nota al testo*: non `u`/`v`, non `i`/`j`, non la caduta della `h` etimologica, non i nessi latinizzanti (`‑tione` → `‑zione`, `ci` → `zi`, `x` → `s`, `ch` → `c`), non `et` → `e`/`ed`, non accenti, non unione e separazione, non punteggiatura, non maiuscole. Se conosci la norma del livello B, il modo di applicarla bene è **non applicarla adesso**: `perficione` resta `perficione`, `Christiana` resta `Christiana`, `oratione` resta `oratione`. Normalizzare qui distrugge il livello su cui la normalizzazione dovrà essere verificata.
+
+**R9. La forma attesa non è la forma scritta.** Quando una forma sulla pagina ti pare irregolare, strana o sbagliata, **questo è un motivo per conservarla, non per correggerla**. Il testimone scrive `fu` senza accento in una riga e `fù` con accento tre righe dopo; scrive `segne` dove l'italiano atteso ha *segno*, `mesa` per *messa*, `Colleggio` per *collegio*, `perficione` per *perfezione*. Sono tratti del testimone, non errori da sanare — e non sono nemmeno punti dubbi: la regola 7 serve per ciò che **non si legge**, non per ciò che si legge bene e suona inatteso. Non uniformare la stessa parola alle sue altre occorrenze nella stessa pagina.
 
 ## Istruzioni di output
 - Trascrivi SOLO il segmento fornito tramite immagine (jpg o png).
