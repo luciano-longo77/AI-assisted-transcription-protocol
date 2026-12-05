@@ -98,11 +98,14 @@ Questa mano pone un richiamo **a ogni fine carta**, e si comporta in **tre modi 
 |---|---|---|
 | compimento di parola spezzata | c. 1v `…il 3(z)o Vin` + `<richiamo: cenzo>` + c. 2r `cenzo…` | `cenzo`, `trien`, `dell'`, `si` |
 | anticipazione **abbreviata** di parola intera | c. 3v `…il monasterio del` + `<richiamo: Rigl:>` + c. 4r `Riglione…` | `Rigl:`, `Monas:` |
-| anticipazione **piena** di parola intera | c. 4v `…di essa compagnia di` + `<richiamo: Gesù>` + c. 5r `Gesù,…` | `Gesù`, `Madre` |
+| anticipazione **piena** di parola intera | c. 4v `…di essa compagnia di` + `<richiamo: Gesù>` + c. 5r `Gesù,…` | `Gesù` |
+| **non ancora classificabile** | c. 5r `…le parenti della Venerabile` + `<richiamo: Madre>` + c. 5v non trascritta | `Madre` |
 
 Nei casi due e tre la parola è **vergata due volte**. Al livello A si conservano entrambe le occorrenze; al livello B il richiamo cade e resta la parola del corpo scritto, sulla carta seguente, con il marcatore di carta che la precede.
 
-Il richiamo si trascrive **nella forma vergata**, due punti compresi, e non si scioglie.
+Il richiamo si trascrive **nella forma vergata**, due punti compresi, e non si scioglie. È vergato al piede della carta: la posizione è convenzione del testimone e nella codifica TEI si dichiara una volta, senza `@place` sui singoli `fw`.
+
+**Il comportamento di un richiamo si determina solo confrontandolo con l'inizio della carta seguente.** Ne segue che **l'ultimo richiamo di ogni tratto trascritto resta non classificato**, e si chiude con l'unità successiva: oggi è il caso di `Madre`, a fine c. 5r. È una regola generale, non un fatto di questo testimone: si ripresenta alla chiusura di ogni lotto. Classificarlo per analogia con i richiami precedenti è inferenza, e il Prompt A la vieta.
 
 ## Maiuscole del testimone
 
