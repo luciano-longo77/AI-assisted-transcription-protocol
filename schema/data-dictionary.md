@@ -1,4 +1,4 @@
-# Data dictionary — LOG_editoriale_AI
+# Data dictionary - LOG_editoriale_AI
 
 Il log registra **ogni intervento** dell'editore sull'output di un modello; il foglio COPERTURA fornisce i **denominatori**; PARAMETRI dichiara le soglie; NORME_EMERGENTI astrae le regole; LISTE contiene i vocabolari controllati.
 
@@ -6,32 +6,41 @@ Il log registra **ogni intervento** dell'editore sull'output di un modello; il f
 
 ## Indice
 
-- [Foglio `LOG_ERRORI` (una riga per evento, 12 campi)](#foglio-log_errori-una-riga-per-evento-12-campi)
+- [Foglio `LOG_ERRORI` (una riga per evento, 14 campi)](#foglio-log_errori-una-riga-per-evento-14-campi)
 - [Foglio `COPERTURA` (denominatore)](#foglio-copertura-denominatore)
 - [Foglio `PARAMETRI` (dichiarati a priori)](#foglio-parametri-dichiarati-a-priori)
 - [Foglio `NORME_EMERGENTI`](#foglio-norme_emergenti)
 - [Vocabolari controllati (`LISTE`)](#vocabolari-controllati-liste)
 - [Metrica](#metrica)
 - [Nota sul nome del campo `TIPO_ERRORE`](#nota-sul-nome-del-campo-tipo_errore)
+- [Limitazioni dichiarate dei dati](#limitazioni-dichiarate-dei-dati)
 
 ---
 
-## Foglio `LOG_ERRORI` (una riga per evento, 12 campi)
+## Foglio `LOG_ERRORI` (una riga per evento, 14 campi)
 
 | # | Campo | Descrizione | Vincolo |
 |---|-------|-------------|---------|
 | 1 | ID_ERRORE | Identificatore univoco (A-001…, B-001…) per livello | manuale, progressivo |
 | 2 | LIVELLO | Fase: A (diplomatica) / B (interpretativa) | menu: A, B |
 | 3 | TESTIMONE | Manoscritto (segnatura) | testo stabile |
-| 4 | SEGMENTO | Localizzazione (carta, riga) | testo |
-| 5 | TIPO_ERRORE | Natura del problema | menu (vocabolario) |
-| 6 | FORMA_AI | Output grezzo del modello | testo |
-| 7 | CORREZIONE_UMANA | Forma accolta dall'editore | testo |
-| 8 | AZIONE_UMANA | Tipo di intervento | menu |
-| 9 | DECISIONE_EDITORIALE | Norma generale che emerge | testo |
-| 10 | ESITO | stabilizzato / ricorrente / non_delegabile | menu |
-| 11 | MODELLO | Modello che ha prodotto FORMA_AI | menu: Gemini, Claude |
-| 12 | NOTE | Annotazioni libere | testo |
+| 4 | SEGMENTO | Unità di lavorazione in cui l'evento è stato registrato (l'immagine: `cc. 4v-5r`) | testo |
+| 5 | LUOGO | Luogo preciso dell'intervento, per la deduplica e per il calcolo di D | testo, formato fissato sotto |
+| 6 | N_INTERVENTI | Quanti interventi editoriali distinti la riga aggrega | intero ≥ 1 |
+| 7 | TIPO_ERRORE | Natura del problema | menu (vocabolario) |
+| 8 | FORMA_AI | Output grezzo del modello | testo |
+| 9 | CORREZIONE_UMANA | Forma accolta dall'editore | testo |
+| 10 | AZIONE_UMANA | Tipo di intervento | menu |
+| 11 | DECISIONE_EDITORIALE | Norma generale che emerge | testo |
+| 12 | ESITO | stabilizzato / ricorrente / non_delegabile | menu |
+| 13 | MODELLO | Modello che ha prodotto FORMA_AI | menu: Gemini, Claude |
+| 14 | NOTE | Annotazioni libere | testo |
+
+**`SEGMENTO` e `LUOGO` non sono la stessa cosa.** `SEGMENTO` dice *quale unità* si stava lavorando; `LUOGO` dice *dove*, dentro l'unità, cade l'intervento. Senza il secondo la deduplica fra modelli è impossibile, perché due righe che correggono lo stesso punto non si distinguono da due righe che correggono punti diversi con la stessa forma.
+
+**Formato di `LUOGO`.** Al livello A, carta e riga della diplomatica validata, contate dalla prima riga di testo di ciascuna carta e includendo la riga del richiamo: `c. 5r, r. 16`. Al livello B, la sola carta — il testo di lettura non ha righe: `c. 4v`. Più luoghi separati da ` · `. Quando una riga aggrega forme che non sono localizzabili in modo univoco, l'unità seguita da `(più luoghi)`, e `N_INTERVENTI` porta il conto: `cc. 2v-3r (più luoghi)`.
+
+**`N_INTERVENTI`.** Vale 1 nella grande maggioranza dei casi. Vale più di 1 quando una riga raccoglie correzioni distinte della stessa classe nella stessa unità, per non moltiplicare gli identificativi: `A-026` ne contiene sette, `B-018` sei virgole restituite. **Non** conta le passate: se due passate dello stesso modello sbagliano nello stesso punto, l'intervento editoriale è uno e il campo vale 1 (la ripetizione si annota in `NOTE`).
 
 ## Foglio `COPERTURA` (denominatore)
 TESTIMONE · UNITA · CARTE · PAROLE · DATA · MODELLO · NOTE — una riga per ogni unità processata.
@@ -64,7 +73,18 @@ abbreviazione_non_riconosciuta, abbreviazione_espansione_errata, grafia_errata, 
 **MODELLO:** Gemini, Claude
 
 ## Metrica
-Densità di intervento **D = interventi ÷ (parole/1000)**, calcolata sul totale, per classe TIPO_ERRORE e per modello. Una classe è **stabilizzata** quando D ≤ θ per N facciate consecutive senza intervento sistematico; altrimenti è ricorrente. È **sistematico** l'intervento che ricorre nella finestra su più unità con la stessa causa e la stessa correzione; un'occorrenza isolata non lo è. Le due condizioni sono congiuntive: finché un intervento sistematico persiste, la classe resta ricorrente anche con D sotto soglia.
+Densità di intervento **D = interventi ÷ (parole/1000)**, calcolata sul totale, per classe TIPO_ERRORE e per modello.
+
+**Il numeratore è l'intervento editoriale distinto, non l'evento registrato.** Il log registra un evento per modello: quando Claude e Gemini sbagliano nello stesso punto ci sono due righe e un solo intervento. Si deduplica per `LUOGO` + `TIPO_ERRORE` + `CORREZIONE_UMANA` e si somma `N_INTERVENTI` sulle righe superstiti. Sul pilota BCP 2 Qq A 31 le due letture divergono sensibilmente: al livello A 54 eventi, 75 interventi, 68 interventi su punti distinti; al livello B 21 eventi, 26 interventi, 22 su punti distinti. Contare gli eventi sottostima D dove i modelli concordano nell'errore e la sovrastima dove una riga aggrega più correzioni. Una classe è **stabilizzata** quando D ≤ θ per N facciate consecutive senza intervento sistematico; altrimenti è ricorrente. È **sistematico** l'intervento che ricorre nella finestra su più unità con la stessa causa e la stessa correzione; un'occorrenza isolata non lo è. Le due condizioni sono congiuntive: finché un intervento sistematico persiste, la classe resta ricorrente anche con D sotto soglia.
 
 ## Nota sul nome del campo `TIPO_ERRORE`
 `TIPO_ERRORE` è un nome **convenzionale**, conservato per continuità dello strumento e dei dati già registrati. Al livello A designa effettivamente un errore di lettura, verificabile sull'immagine. Al livello B designa invece uno **scostamento dall'esito atteso secondo la norma editoriale vigente**, non un errore filologico oggettivo: la garanzia V5 del protocollo stabilisce che al livello interpretativo si registra un intervento dell'editore, non il fallimento di una verità. Il campo dice dunque in che modo l'output del modello ha mancato l'esito atteso, e la sua classificazione è subordinata alla norma dichiarata per il testimone.
+
+## Limitazioni dichiarate dei dati
+
+Vanno lette prima di usare D per un giudizio di stabilizzazione.
+
+- **Punteggiatura al livello B, unità 1-5: sotto-registrata.** Le note editoriali dell'unità 5 riferiscono «circa dieci» differenze di sola punteggiatura corrette in validazione; nel log le righe di `punteggiatura_errata` al livello B sono due. La classe è dunque **esclusa dal giudizio di stabilizzazione** finché non è rimisurata, e il suo D va letto come limite inferiore. La rimisurazione rientra nella ri-validazione prescritta dalla garanzia V3.
+- **`A-013`: `SEGMENTO` errato.** La riga indica `c. 1v`, ma la forma corretta (`uare` → `rare`, «rare uirtù») è a `c. 2r, r. 11`. `LUOGO` porta il dato giusto; `SEGMENTO` è conservato come fu annotato.
+- **Due righe-cluster di sole maiuscole** (`A-026`, `A-028`) portano `(più luoghi)`: le sette e le sei forme che aggregano non sono localizzabili una per una con i dati registrati. `N_INTERVENTI` ne conserva il numero, non la posizione.
+- **I campi `LUOGO` e `N_INTERVENTI` sono stati introdotti a finestra conclusa** e compilati a posteriori su tutte e 75 le righe: 63 luoghi per ricerca automatica della forma nella diplomatica validata, 12 per decisione editoriale dai contesti già registrati nel log. Dall'unità 7 si compilano in presa diretta.
