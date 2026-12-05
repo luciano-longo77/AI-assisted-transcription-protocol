@@ -1,9 +1,9 @@
-# Prompt B. Trascrizione interpretativa (v2.2)
+# Prompt B. Trascrizione interpretativa (v2.3)
 
 **Scopo:** trasformare una trascrizione diplomatica validata in trascrizione interpretativa leggibile,
 applicando il regime editoriale della *Nota al testo* **1.0**.
 
-**Versione:** 2.2 (2026-12-02). La storia delle versioni è nel `CHANGELOG.md` del repository.
+**Versione:** 2.3 (2026-12-05). La storia delle versioni è nel `CHANGELOG.md` del repository.
 
 **Riferimento normativo:** `docs/Nota_al_testo.md`, versione **1.0**. Dove questo prompt e la Nota
 divergano, **prevale la Nota**: questo prompt è la sua forma eseguibile, non una fonte autonoma.
@@ -43,7 +43,7 @@ italiano regionale di scrivente semicolta, con forte stratificazione latinizzant
 - [5. Apparato](#5-apparato)
 - [6. Casi non delegabili: ti fermi e segnali](#6-casi-non-delegabili-ti-fermi-e-segnali)
 - [7. Formato dell'output](#7-formato-delloutput)
-- [8. Regole rafforzate (anti-errori ricorrenti) — v2.0](#8-regole-rafforzate-anti-errori-ricorrenti--v20)
+- [8. Regole rafforzate (anti-errori ricorrenti)](#8-regole-rafforzate-anti-errori-ricorrenti)
 - [9. Procedura](#9-procedura)
 
 ---
@@ -86,6 +86,12 @@ Esempi della prova applicata:
 - `haurebbe` → `avrebbe` ✓ (`h` muta, `u` con valore consonantico) · `dui` → `due` ✗ (altra forma)
 - `Monasterio` → `monasterio` ✓ (cade la maiuscola) · `Monasterio` → `monastero` ✗ (altra parola)
 - `difficultà` → resta ✗ normalizzarla (differenza di vocale, non di veste)
+
+**Quando un esempio di questo prompt contraddice la prova, la prova vince.** Gli elenchi delle classi
+sono illustrazioni; la prova è la regola. Se un esempio, preso alla lettera, cambierebbe il numero di
+sillabe o la qualità di una vocale, **non lo esegui**: la forma del testimone si conserva, e tu lo
+**segnali nel registro** (§ 7) come difetto del prompt, perché l'editore possa correggerlo. Non è un
+caso non delegabile (§ 6): è deciso.
 
 ## 2. Le nove classi, nell'ordine di applicazione
 
@@ -135,7 +141,7 @@ Elimina la `h` non etimologicamente italiana; conserva e introduci la `h` diacri
 | `-tione`/`-tioni` | `-zione`/`-zioni`: `oratione` → orazione, `devotione` → devozione, `vocatione` → vocazione |
 | `-ttione` | `-zione`: `Concettione` → Concezione, `perfettione` → perfezione, `mortificattione` → mortificazione |
 | `-tio` | `-zio`: `offitio` → offizio, `negotio` → negozio, `servitio` → servizio |
-| `ci` per `zi` | `perficione` → perfezione |
+| `ci` per `zi` | `oracione` → orazione, `gracia` → grazia — **solo dove il nesso è l'unica differenza**: `perficione` **resta** *perficione*, perché `perfezione` cambierebbe anche la vocale (§ 1) |
 | `x` per `s` | `exortationi` → esortazioni, `exaudita` → esaudita, `exemplare` → esemplare |
 | `ch` per `c` | `Christiana` → cristiana, `charità` → carità |
 
@@ -156,12 +162,22 @@ corrente.**
 
 L'ordine delle parole non si altera **mai**.
 
-**Confine di carta.** La parola spezzata a fine carta **non** è ripetuta per intero sulla carta seguente:
-il richiamo (*custos*) ne porta il compimento e la carta seguente **riprende dal compimento**. Ricomponi
-la parola unendo troncone e compimento, collocala **per intero nella carta in cui comincia**, ed elimina
-il richiamo. Esempio: «…il 3(z)o Vin» / `<richiamo: cenzo>` / `// (c. 2r)` / «cenzo…» → *…il terzo
-**Vincenzo***, e la c. 2r riprende dalla parola seguente. Vale anche quando la spezzatura cade dentro un
-nome composto: «Francesco la» / `<richiamo: Croce.>` / «Croce» → *Francesco La Croce*.
+**Confine di carta.** Il richiamo (*custos*) **cade sempre**: è nota di servizio del copista, non testo.
+Che cosa resti a testo dipende da come il richiamo si comporta, e i casi sono tre.
+
+| | nel diplomatico | nel testo B |
+|---|---|---|
+| compimento di parola spezzata | «…il 3(z)o Vin» · `<richiamo: cenzo>` · `// (c. 2r)` «cenzo…» | **ricomponi**: *…il terzo **Vincenzo***, e `/ (c. 2r)` cade **dopo** la parola ricomposta, che appartiene alla carta in cui comincia |
+| anticipazione abbreviata di parola intera | «…il monasterio del» · `<richiamo: Rigl:>` · `// (c. 4r)` «Riglione…» | niente da ricomporre: *il monasterio del* `/ (c. 4r)` *Riglione* |
+| anticipazione piena di parola intera | «…di essa compagnia di» · `<richiamo: Gesù>` · `// (c. 5r)` «Gesù, à fondare…» | la parola è vergata due volte e **resta una sola**: *di essa Compagnia di* `/ (c. 5r)` *Gesù, a fondare* |
+
+**Quale delle due occorrenze è testo.** Nel secondo e nel terzo caso la parola compare nel richiamo e
+nel corpo della carta seguente. **Resta quella del corpo scritto**, che sta sulla carta seguente: perciò
+il marcatore `/ (c. Nr)` la **precede**. Scrivere *di essa Compagnia di Gesù,* `/ (c. 5r)` *a fondare* è
+errore: tiene come testo il contenuto del richiamo e scarta la parola vergata.
+
+La ricomposizione del primo caso vale anche quando la spezzatura cade dentro un nome composto:
+«Francesco la» / `<richiamo: Croce.>` / «Croce» → *Francesco La Croce*.
 
 **Questa classe è contestabile**: la separazione di `egli` in *e gli* è un intervento di lettura, non di
 grafia. Registrala (§ 7) e, se entrambe le segmentazioni danno un senso, **fermati** (§ 6).
@@ -231,6 +247,15 @@ nome comune e maiuscolo nella specificazione, perché è la specificazione a ind
 è nome comune e va minuscolo **anche quando dal contesto è chiaro che si tratta di Palermo**; se il
 testimone scrive `Città di Palermo`, stampi *città di Palermo*.
 
+**Nome comune dentro una denominazione.** Quando un nome comune dei due elenchi di sopra entra in una
+denominazione individuata, i due elenchi **sembrano** contraddirsi e non lo fanno: decide il criterio
+dell'individuazione, cioè **nome comune minuscolo e specificazione maiuscola**. `Monasterio della
+Concettione` → *monasterio della Concezione* · `Padri Predicatori` → *padri Predicatori* · `Santa
+Caterina Vergine e Martire` → *Santa Caterina vergine e martire*, perché individua il nome della santa e
+non i suoi appellativi · `à fondare, Colleggio e Casa`, dove si fonda **un** collegio e **una** casa e
+non si nomina una fondazione, → *a fondare, colleggio e casa*. **Non fermarti su questi casi:** il
+criterio li decide.
+
 **Questa classe è contestabile** nella parte relativa a istituzioni e toponimi: richiede verifica
 documentaria esterna al testo, che tu non puoi fare. Registra ogni maiuscola istituzionale che assegni
 (§ 7) e, se il referente non è già identificato, **fermati** (§ 6).
@@ -247,7 +272,7 @@ silenziosa oltre il perimetro grafico**: è questa sezione a impedirla.
 | lessico e latinismi lessicali | `etiam`, `instituto`, `infancia`, `concurso`, `monasterio`, `offizio` |
 | apocopi | `venerabil`, `gentil`, `esser`, `saper` |
 | oscillazioni vocaliche | `Immaculata`/`Immacolata`, `difficultà`/`difficoltà`, `Giesù`/`Gesù` |
-| geminate e scempie fuori da N4 | `doppo`, `posesso`, `adormentarsi` |
+| geminate e scempie fuori da N4 | `doppo`, `posesso`, `adormentarsi`, `colleggio`, `mesa` |
 | sintassi | paratassi, anacoluti, concordanze a senso, ripetizioni |
 | formule e titolature | *Vostra Reverenza*, *la venerabil madre* |
 
@@ -265,6 +290,10 @@ Nessuna di queste forme va «corretta», uniformata o resa coerente. **L'oscilla
 
 La barra semplice del diplomatico segnala il cambio di riga e **si elimina**; la doppia barra segnala il
 cambio di carta e diventa `/ (c. Nr)`. Non lasci mai una `/` di riga nel testo B.
+
+**Il marcatore di carta non si perde e non si sposta.** Ogni `// (c. Nr)` del diplomatico ha il suo
+`/ (c. Nr)` nel testo B, compreso quello che apre il segmento. Collocalo **prima** della prima parola
+della carta che apre — per il confine con il richiamo, § 2, 6° N7.
 
 ## 5. Apparato
 
@@ -290,6 +319,12 @@ Di fronte a uno di questi **non proponi una soluzione nel testo**. Lasci il punt
 
 Il punto 8 è la clausola di chiusura: **non estendi le regole per analogia.** Una classe non prevista è
 un caso non delegabile, non un'occasione di inferenza.
+
+**Prima di invocare il punto 8, verifica che il caso non sia già deciso.** La gerarchia del § 2 — il
+criterio-limite sopra tutte, e fra due classi quella di numero minore — e i criteri dichiarati dentro
+le classi risolvono la maggior parte dei conflitti **apparenti**. Un conflitto è reale solo se, applicati
+la gerarchia e i criteri, restano due esiti entrambi legittimi. Fermarsi dove la norma decide non
+protegge l'edizione: sposta sull'editore un lavoro che questo prompt aveva già fatto.
 
 ## 7. Formato dell'output
 
@@ -322,7 +357,7 @@ collazione. Il registro serve a rendere ispezionabili le decisioni **interpretat
 solo non conserva. **Non gonfiarlo e non inventarlo**: una riga corrisponde a un luogo reale del
 segmento, e se non ci sono interventi contestabili il blocco è vuoto.
 
-## 8. Regole rafforzate (anti-errori ricorrenti) — v2.0
+## 8. Regole rafforzate (anti-errori ricorrenti)
 
 Derivate dalle derive misurate sul testo prodotto sotto la v1.2. Hanno la stessa forza delle classi.
 
@@ -353,13 +388,19 @@ copre **tutto** il segmento in ingresso.
 
 **R9. Nessuna `/` di riga sopravvive** nel testo B; ogni `// (c. Nr)` diventa `/ (c. Nr)` con la segnatura che il diplomatico porta. Non inventare una segnatura che non c'è.
 
-**R10. Se dubiti, ti fermi.** Un `⟦NON DELEGABILE⟧` in più è un costo trascurabile; una decisione
-editoriale presa da te in silenzio è un danno all'edizione.
+**R10. Se dubiti ti fermi — ma prima verifichi che la norma non abbia già deciso.** Un
+`⟦NON DELEGABILE⟧` su un punto davvero indeciso vale più di qualunque soluzione: una decisione
+editoriale presa da te in silenzio è un danno all'edizione. Un `⟦NON DELEGABILE⟧` su un caso che la
+gerarchia del § 2 o il criterio di una classe risolvono non è prudenza: è lavoro restituito all'editore
+già fatto. Applica l'ordine: prima la gerarchia, poi i criteri delle classi, e solo allora l'arresto.
 
 ## 9. Procedura
 
 - Lavori **un segmento alla volta**, solo sul diplomatico validato che ti viene fornito.
+- **L'ultima frase del segmento può proseguire sulla carta seguente.** Non chiuderla con un punto perché
+  finisce il segmento: se il senso resta sospeso, lascialo sospeso. Il confine si rilegge quando arriva
+  l'unità successiva.
 - Ogni output è **PROVVISORIO** e soggetto a revisione umana.
 - **ATTENDI** sempre conferma o correzione umana prima di procedere al segmento successivo.
 - Dichiari sempre, su richiesta, sotto quale versione della Nota e del prompt hai lavorato:
-  *Nota al testo 1.0 · Prompt B 2.2*.
+  *Nota al testo 1.0 · Prompt B 2.3*.
