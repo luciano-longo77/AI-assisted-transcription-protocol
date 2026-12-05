@@ -23,7 +23,7 @@ Nuova applicazione del protocollo **v1.2**, contatori di densità ripartiti da z
 | Livello A, unità 1-4 | **Prompt A v1.4**, sessione del 2026-11-16 |
 | Livello A, unità 5-6 | **Prompt A v1.5**, sessioni del 2026-12-04 |
 | Livello B, unità 1-4 | **Prompt B v2.1**, regime della *Nota al testo* **1.0**, sessione del 2026-11-17 |
-| Livello B, unità 5 | **Prompt B v2.2**, stesso regime, sessione del 2026-12-04 |
+| Livello B, unità 5-6 | **Prompt B v2.2**, stesso regime, sessioni del 2026-12-04 e del 2026-12-05 |
 | Modelli, unità 1-4 | **Claude** `claude-opus-4-8` (Opus 4.8), passate in contesti indipendenti (sub-agenti), e **Gemini** Hydrogen Thinking |
 | Modelli, unità 5-6 | **Claude** Opus 5 e **Gemini** Hydrogen Thinking, passate in chat indipendenti |
 | Fonti, unità 6 | tre: Claude cieco (K = 2), Gemini cieco (K = 2), sessione primaria a contesto esteso |
@@ -45,6 +45,7 @@ Quale lezione l'editore ha accolto, e perché.
 | cc. 4v-5r | **nessuna fonte** | di nuovo l'esito non coincide con nessuna passata: in due righe su trentasei nessuna delle cinque aveva ragione, e in una la lezione giusta stava solo nella sessione primaria |
 | livello B, unità 1-4 | **Claude** | passata Gemini tenuta a confronto |
 | livello B, cc. 3v-4r | **consenso delle quattro passate** | il testo coincide parola per parola nei due modelli; all'editore sono rimasti soltanto i tre punti in cui il prompt non prescrive |
+| livello B, cc. 4v-5r | **nessuna fonte** | sei punti contesi e sei soluzioni prese da passate diverse: il marcatore iniziale, le virgole del testimone, `vergine e martire` e il confine di carta da Claude; `padri Predicatori` e la virgola di `santo Ignazio` da Gemini; `colleggio e casa` da Claude K2 e Gemini K2; `perficione` dalla sola Claude K1 |
 
 Letture fissate in validazione, unità 1-4: **Riata**, **Riglione**, «13 di maggio», «1534» (la cifra 4 corregge una 9 precedente), `Gio(uan)`, *fratre*, *faceua*.
 
@@ -56,9 +57,11 @@ Unità 6, fissate sull'originale: **`Ignatio`** con *I*, non `Ygnatio` · **`Col
 
 Normalizzata la sola veste grafica, secondo le nove classi `N1`–`N9` della [*Nota al testo*](../../docs/Nota_al_testo.md) 1.0, nell'ordine da essa fissato; **maiuscola reverenziale abolita**.
 
-Conservati morfologia, lessico e le oscillazioni del testimone: `Immaculata`, l'alternanza `Giesù`/`Gesù`, `delli`, `dui`, `de' principali`, `avea`, `Giovan`, `suoro`, `doppo`, `fratre`, `monasterio`, `offizio` (non *ufficio*).
+Conservati morfologia, lessico e le oscillazioni del testimone: `Immaculata`, l'alternanza `Giesù`/`Gesù`, `delli`, `dui`, `de' principali`, `avea`, `Giovan`, `suoro`, `doppo`, `fratre`, `monasterio`, `offizio` (non *ufficio*), `colleggio`, `perficione`.
 
 Al confine di carta **il richiamo cade sempre**. Quando la carta seguente riprende dal compimento di una parola spezzata, la parola si ricompone e si colloca nella carta in cui comincia (`Vin` + `cenzo` → *Vincenzo*). Quando invece il richiamo anticipa una parola che la carta seguente riporta intera (`Rigl:` → *Riglione*), non c'è nulla da ricomporre: il richiamo si elimina e basta. Il Prompt B v2.2 descrive solo il primo caso, e tutte e quattro le passate dell'unità 5 si sono fermate sul secondo.
+
+Quando la parola risulta scritta **due volte** — nel richiamo e nel corpo della carta seguente — la norma deve dire anche quale delle due è testo. Il richiamo è nota di servizio del copista: la parola che resta è quella del corpo scritto, che sta sulla carta seguente, e il **marcatore di carta la precede** («essa Compagnia di **/ (c. 5r)** Gesù», non «essa Compagnia di Gesù, **/ (c. 5r)**»). Questo il Prompt B v2.2 non lo dice, e all'unità 6 Gemini ha invertito testo e nota di servizio.
 
 ## Registro delle decisioni interpretative (N7, N8)
 
@@ -75,6 +78,12 @@ Delle nove classi, sette sono verificabili contro la Nota da chiunque. Due no: `
 - **N7 · cc. 3v–4r** — `del` + richiamo `Rigl:` + c. 4r `Riglione` → **del Riglione**: il richiamo anticipa una parola intera, cade senza ricomposizione.
 - **N8 · c. 4r** — **del Riglione**: toponimo che individua il monastero, maiuscola mantenuta.
 - **N8 · c. 4r** — `Città di Palermo` → **città di Palermo**: il nome comune va minuscolo anche davanti al toponimo, per prescrizione esplicita della Nota.
+- **N7 · cc. 4r–4v** — `nel` + richiamo `Monas:` + c. 4v `Monasterio` → **nel monasterio**: richiamo abbreviato che anticipa una parola intera, cade senza ricomposizione.
+- **N7 · cc. 4v–5r** — `di` + richiamo `Gesù` + c. 5r `Gesù` → **di / (c. 5r) Gesù**: il richiamo cade e resta la parola del corpo scritto, sulla carta seguente; il marcatore di carta la precede.
+- **N8 · c. 4v** — **Santa Caterina** maiuscola come specificazione che individua il monastero; *vergine e martire* minuscoli, appellativi che qualificano la santa e non l'istituzione.
+- **N8 · c. 4v** — **padri Predicatori**: nome comune minuscolo, specificazione individuante maiuscola, come *monasterio della Concezione*.
+- **N8 · c. 5r** — `Colleggio e Casa` → **colleggio e casa**: nomi comuni di istituzione non individuata, per elenco esplicito della Nota.
+- **N9 · c. 4v** — `santo Ignazio capo e fondatore` → **`santo Ignazio, capo e fondatore`**: virgola introdotta davanti all'apposizione, assente nel testimone, accolta in validazione.
 - **N9 · cc. 3r–3v** — `e fu la prima abbadessa.` → **`e fu la prima abbadessa` / (c. 3v) `triennale.`**: il punto chiudeva una frase che proseguiva sulla carta seguente con il suo aggettivo.
 
 ## Confronto dei modelli e non-determinismo (V7)
@@ -170,3 +179,31 @@ Il meccanismo è uno: **l'attesa che prevale sull'immagine.** Il contesto non lo
 Questo cambia la lettura del consenso rispetto all'unità 5, e va detto con precisione. Su 11 righe non unanimi la maggioranza semplice delle cinque passate sarebbe stata **giusta in 8** e in **3 non si sarebbe formata affatto** (2 contro 2): nessuna lezione falsa, a differenza dell'unità 5, dove la maggioranza sbagliava in 16 righe su 36. La ragione non è il numero delle passate, è la direzione dei bias. Nell'unità 5 le due fonti regolarizzavano entrambe verso lo standard, i loro errori si allineavano e il voto li ratificava; nell'unità 6 la terza fonte sbaglia nel verso opposto, gli errori non si sommano più e il voto o risolve o si blocca.
 
 **La variabile decisiva non è K, è l'indipendenza dei bias fra le fonti.** Ripetere lo stesso modello non aggiunge informazione — Claude K1 e K2 sono una sola osservazione ripetuta — mentre aggiungere una fonte che sbaglia in un'altra direzione ne aggiunge molta. E resta vero che il voto non ha prodotto il testo: le tre righe in cui si è bloccato sono esattamente quelle che hanno richiesto l'originale, e un pareggio non è un esito.
+
+### Livello B, unità cc. 4v-5r
+
+Quattro passate dalla diplomatica validata, 191 parole.
+
+| | ClaudeB1 | ClaudeB2 | GeminiB1 | GeminiB2 |
+|---|---|---|---|---|
+| **ClaudeB1** | — | 2 · 98,95% | 18 · 90,77% | 14 · 92,02% |
+| **ClaudeB2** | | — | 17 · 91,29% | 12 · 93,09% |
+| **GeminiB1** | | | — | 5 · 97,05% |
+
+Divergenza interna: **Claude 2, Gemini 5.** All'unità 5 era Claude 3 e Gemini 1; al livello A di questa stessa unità Claude 0 e Gemini 3. **Nessuna graduatoria di stabilità regge da un'unità all'altra:** la stabilità non è una proprietà del modello, e va misurata unità per unità invece di essere attribuita una volta per tutte.
+
+Scostamenti dal testo validato: ClaudeB1 3, ClaudeB2 3, GeminiB2 11, GeminiB1 16. **Nessuna passata lo contiene.** È la quarta volta di fila — unità 5 livello A, unità 6 livello A, ora unità 6 livello B — e la prima in cui il testo nasce da sei fonti diverse per sei punti contesi.
+
+### Che cosa misura la variabilità del livello B, rivisto
+
+All'unità 5 le tre divergenze cadevano tutte dove il Prompt B **tace**. All'unità 6 cadono tutte dove il Prompt B **si contraddice o è ambiguo**, e non è la stessa cosa: una norma silenziosa lascia il modello senza risposta, una norma contraddittoria gliene offre due entrambe legittime. Si riparano in modi diversi — una lacuna si colma aggiungendo una regola, una contraddizione si chiude togliendo uno dei due enunciati — e la seconda è peggio, perché nasconde il difetto dietro un'apparenza di completezza.
+
+I tre difetti trovati dall'unità 6, in ordine di gravità:
+
+1. **Una contraddizione interna.** Il § 1 vieta l'emendamento che cambia la qualità di una vocale e «prevale su tutte»; la riga `ci` per `zi` della tabella N4 prescrive `perficione` → *perfezione*, che cambia `i` in `e`. Tre passate su quattro hanno seguito la tabella, una si è fermata riconoscendo il conflitto. L'esempio della tabella è il difetto e va sostituito nella v2.3 con uno che non cambi vocale (`devocione` → *devozione*).
+2. **Una sotto-specificazione.** `Padri Predicatori` sta sia nell'elenco dei nomi comuni religiosi da minuscolare sia fra le denominazioni istituzionali individuate. Il **criterio** di N8 la risolve — «è la specificazione a individuare» — ma i due elenchi, letti da soli, no. Gemini ha applicato il criterio (`padri Predicatori`), Claude K1 l'elenco sbagliato e Claude K2 si è fermato.
+3. **Una lacuna vera.** Il prompt dice che il richiamo cade, non dice quale delle due occorrenze sia testo quando la parola è scritta due volte. Gemini ha tenuto come parola il contenuto del richiamo, invertendo testo e nota di servizio.
+
+E un rilievo sulla garanzia **V6**, che tratta la non-delegabilità come esito valido. L'unità 6 mostra che ha anche **falsi positivi**: Claude K1 si è fermata su `perficione`, dove la norma si contraddice davvero, e Claude K2 su `Padri Predicatori`, dove la norma decide. Il primo arresto ha fatto emergere un difetto; il secondo ha solo consumato tempo dell'editore. Fermarsi non è gratis, e la garanzia va formulata di conseguenza: l'arresto è esito valido *dove la norma non decide*, non ogni volta che il modello è incerto.
+
+Infine un dato che attraversa i due livelli. Lo stesso modello ha ridotto la geminata di `Colleggio` **due volte nella stessa unità**: al livello A leggendo dall'immagine (`A-044`) e al livello B applicando la norma (`B-012`), con due prompt diversi e in sessioni separate. Non è un errore di lettura né un errore di norma: è la stessa attesa che agisce due volte, su due compiti diversi, verso la stessa forma standard.
