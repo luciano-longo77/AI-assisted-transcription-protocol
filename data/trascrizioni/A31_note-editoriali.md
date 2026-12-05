@@ -8,8 +8,9 @@ Documento di supporto alle trascrizioni `A31_diplomatica.md` (livello A) e `A31_
 
 - [Provenienza e versioni](#provenienza-e-versioni)
 - [Esiti validati, unità per unità](#esiti-validati-unità-per-unità)
+- [Apparato del livello A](#apparato-del-livello-a)
 - [Regime editoriale del livello B](#regime-editoriale-del-livello-b)
-- [Registro delle decisioni interpretative (N7, N8)](#registro-delle-decisioni-interpretative-n7-n8)
+- [Registro delle decisioni di lettura (N7, N8, N9)](#registro-delle-decisioni-di-lettura-n7-n8-n9)
 - [Confronto dei modelli e non-determinismo (V7)](#confronto-dei-modelli-e-non-determinismo-v7)
 
 ---
@@ -53,6 +54,18 @@ Unità 5, fissate sull'originale: **`osserua(n)za`** (titulus sopra la vocale, n
 
 Unità 6, fissate sull'originale: **`Ignatio`** con *I*, non `Ygnatio` · **`Colleggio`** con geminata · **`perficione`** con ‑ci‑, non `perfetione` né `perfezione`: forma del testimone, come `segne` · **`fuor delli primi`**, non `furo` · **`le parenti`** con articolo femminile · **`à fondare, Colleggio`** con la virgola fra verbo e oggetto, anomala e conservata · **`la Beata Vergine`** e **`la uita`** minuscoli dopo virgola · **`un'altra`** con l'elisione vergata · **`essa compagnia`** minuscolo accanto a `Compagnia di Gesù` maiuscolo nella stessa unità.
 
+## Apparato del livello A
+
+Osservazioni sul testo diplomatico, uscite dal file di trascrizione perché non sono testo. Carta per carta.
+
+**Frontespizio** — «da» = «di» con la ‑i rivergata in ‑a (riscrittura in situ, non cassatura). · **Fuori dal testo**, mano posteriore, non inclusa nell'edizione: nota di possesso «Ex Libris Sebastiani Basso», «N.° 10», timbro «IV».
+
+**c. 1r** — «1534» — la cifra «4» corregge una «9» precedente (non 1539).
+
+**cc. 3v-4r** — «osserua(n)za» — abbreviazione per titulus, svolazzo sopra la vocale. · «segne» — forma medio-dialettale, non errore per *segno*. · «mesa» — scempia per geminata, oscillazione meridionale. · «fu sempre diuotissima» senza accento, accanto a «fù mesa» accentato nella stessa facciata: l'oscillazione si conserva. · L'iniziale del toponimo è **R** (verificata sull'originale).
+
+**cc. 4v-5r** — **Richiamo di parola intera.** Il *custos* di c. 4v porta «Gesù», parola non spezzata, e c. 5r riprende con «Gesù,». La carta precedente chiude su «di» e il nesso è dunque «di Gesù»: il richiamo anticipa l'intera parola seguente, non il compimento di un troncone, e la parola risulta scritta due volte. È un comportamento distinto dal richiamo di c. 1v (`<richiamo: cenzo>`, compimento di «Vin») e da quello di c. 3v (`<richiamo: Rigl:>`, abbreviazione del compimento). A livello A si conservano entrambe le occorrenze; a livello B il richiamo cade e «Gesù» resta una sola volta. · «fer / rero» — il cognome di san Vincenzo Ferrer è spezzato a fine riga e la prima sillaba è minuscola. · «à fondare, Colleggio e Casa» — virgola fra verbo e oggetto, anomala e conservata. · «essa compagnia» minuscolo a c. 5r accanto a «Compagnia di Gesù» maiuscolo a c. 4v: oscillazione nella medesima unità, conservata come «fu»/«fù» a cc. 3v-4r. · «Ignatio» con *I*, non «Ygnatio» (verificato sull'originale). · «Colleggio» con geminata; «perficione» con ‑ci‑, non «perfetione» né «perfezione» (verificati sull'originale): forma del testimone, come «segne». · «fuor delli primi», non «furo»; «le parenti» con articolo femminile. · Latinismi grafici conservati: «instituto», «concurso», «commune», «exortattioni», «aggiutare».
+
 ## Regime editoriale del livello B
 
 Normalizzata la sola veste grafica, secondo le nove classi `N1`–`N9` della [*Nota al testo*](../../docs/Nota_al_testo.md) 1.0, nell'ordine da essa fissato; **maiuscola reverenziale abolita**.
@@ -63,25 +76,32 @@ Al confine di carta **il richiamo cade sempre**. Quando la carta seguente ripren
 
 Quando la parola risulta scritta **due volte** — nel richiamo e nel corpo della carta seguente — la norma deve dire anche quale delle due è testo. Il richiamo è nota di servizio del copista: la parola che resta è quella del corpo scritto, che sta sulla carta seguente, e il **marcatore di carta la precede** («essa Compagnia di **/ (c. 5r)** Gesù», non «essa Compagnia di Gesù, **/ (c. 5r)**»). Il Prompt B v2.2 non lo diceva, e all'unità 6 Gemini ha invertito testo e nota di servizio; la regola è ora scritta nel **Prompt B v2.3**, § 2, 6° N7.
 
-## Registro delle decisioni interpretative (N7, N8)
+## Registro delle decisioni di lettura (N7, N8, N9)
 
-Delle nove classi, sette sono verificabili contro la Nota da chiunque. Due no: `N7` (unione e separazione) e `N8` (maiuscole, nella parte che riguarda istituzioni e toponimi) comportano una decisione di **lettura**, non di grafia, e il testo normalizzato da solo le nasconderebbe. Sono elencate qui, e codificate in `../../tei/A31_interpretativa.xml` come `<div type="registro">`.
+Delle nove classi, sette si **rigenerano** dal diplomatico applicando la Nota: chi ha i due testi può rifarle e
+controllarle, e non si registrano. Tre no. `N7` (unione e separazione), `N8` (maiuscole di istituzioni e toponimi) e
+`N9` (punteggiatura nei luoghi in cui il segno decide il senso) comportano una decisione di **lettura**, non di
+grafia, e dal testo normalizzato non si risale a ciò che l'editore ha deciso: si registrano qui una per una, perché
+altrimenti sparirebbero. È il criterio di reversibilità applicato all'apparato — si scrive ciò che non è rigenerabile.
+
+Le voci segnate *(verifica documentaria)* sono le **sole che restino aperte**: identificare un'istituzione o un
+toponimo richiede riscontri fuori dal testo. Tutte le altre sono decise, e il diplomatico le documenta.
 
 - **N7 · cc. 1v–2r** — `Vin` + richiamo `cenzo` + c. 2r `cenzo` → **Vincenzo** (ricomposizione al confine di carta).
 - **N7 · cc. 2r–2v** — `Francesco la` + richiamo `Croce.` + c. 2v `Croce` → **Francesco La Croce** (ricomposizione; articolo del cognome a maiuscola).
 - **N7 · c. 1v** — `o vero` → **overo** (univerbazione).
 - **N7 · cc. 2r, 2v** — `gentil'uomo`/`gentiluomo` → **gentil uomo** (separazione; apocope *gentil* conservata).
-- **N8 · c. 1r** — **San Giovanni del Riglione**: denominazione istituzionale individuata (= San Giovanni dell'Origlione), maiuscola; *monasterio* minuscolo.
-- **N8 · più luoghi** — **Compagnia di Giesù / di Gesù**: istituzione individuata, maiuscola uniforme.
-- **N8 · più luoghi** — **Immaculata Concezione**: specificazione individuante maiuscola; *monasterio* minuscolo.
-- **N8 · frontespizio** — **Casa Professa**: nome proprio dell'istituzione gesuitica, maiuscola introdotta.
+- **N8 · c. 1r** — **San Giovanni del Riglione**: denominazione istituzionale individuata (= San Giovanni dell'Origlione), maiuscola; *monasterio* minuscolo. *(verifica documentaria)*
+- **N8 · più luoghi** — **Compagnia di Giesù / di Gesù**: istituzione individuata, maiuscola uniforme. *(verifica documentaria)*
+- **N8 · più luoghi** — **Immaculata Concezione**: specificazione individuante maiuscola; *monasterio* minuscolo. *(verifica documentaria)*
+- **N8 · frontespizio** — **Casa Professa**: nome proprio dell'istituzione gesuitica, maiuscola introdotta. *(verifica documentaria)*
 - **N7 · cc. 3v–4r** — `del` + richiamo `Rigl:` + c. 4r `Riglione` → **del Riglione**: il richiamo anticipa una parola intera, cade senza ricomposizione.
-- **N8 · c. 4r** — **del Riglione**: toponimo che individua il monastero, maiuscola mantenuta.
+- **N8 · c. 4r** — **del Riglione**: toponimo che individua il monastero, maiuscola mantenuta. *(verifica documentaria)*
 - **N8 · c. 4r** — `Città di Palermo` → **città di Palermo**: il nome comune va minuscolo anche davanti al toponimo, per prescrizione esplicita della Nota.
 - **N7 · cc. 4r–4v** — `nel` + richiamo `Monas:` + c. 4v `Monasterio` → **nel monasterio**: richiamo abbreviato che anticipa una parola intera, cade senza ricomposizione.
 - **N7 · cc. 4v–5r** — `di` + richiamo `Gesù` + c. 5r `Gesù` → **di / (c. 5r) Gesù**: il richiamo cade e resta la parola del corpo scritto, sulla carta seguente; il marcatore di carta la precede.
 - **N8 · c. 4v** — **Santa Caterina** maiuscola come specificazione che individua il monastero; *vergine e martire* minuscoli, appellativi che qualificano la santa e non l'istituzione.
-- **N8 · c. 4v** — **padri Predicatori**: nome comune minuscolo, specificazione individuante maiuscola, come *monasterio della Concezione*.
+- **N8 · c. 4v** — **padri Predicatori**: nome comune minuscolo, specificazione individuante maiuscola, come *monasterio della Concezione*. *(verifica documentaria)*
 - **N8 · c. 5r** — `Colleggio e Casa` → **colleggio e casa**: nomi comuni di istituzione non individuata, per elenco esplicito della Nota.
 - **N9 · c. 4v** — `santo Ignazio capo e fondatore` → **`santo Ignazio, capo e fondatore`**: virgola introdotta davanti all'apposizione, assente nel testimone, accolta in validazione.
 - **N9 · cc. 3r–3v** — `e fu la prima abbadessa.` → **`e fu la prima abbadessa` / (c. 3v) `triennale.`**: il punto chiudeva una frase che proseguiva sulla carta seguente con il suo aggettivo.
