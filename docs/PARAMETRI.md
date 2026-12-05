@@ -1,6 +1,6 @@
 # Parametri dichiarati a priori
 
-**Protocollo:** v1.2 · **Parametri fissati il:** 2026-08-23 · **Stato:** attivo · **Ultima revisione redazionale:** 2026-11-14
+**Protocollo:** v1.2 · **Parametri fissati il:** 2026-08-23 · **Stato:** attivo · **Ultima revisione redazionale:** 2026-12-05
 
 > I valori di θ, N e K sono invariati dal 23 agosto 2026. Le revisioni successive a quella data riguardano gli strumenti dichiarati e la definizione operativa della metrica, non le soglie.
 
@@ -36,6 +36,14 @@ Densità di intervento:
 
 calcolata sul totale, per modello e per classe. Il denominatore (parole) è raccolto nel foglio `COPERTURA` del log.
 
+**Il numeratore è l'intervento editoriale distinto, non l'evento registrato nel log.** Il log registra un
+evento per modello: quando i due modelli sbagliano nello stesso punto ci sono due righe e un solo
+intervento. Si deduplica per `LUOGO` + `TIPO_ERRORE` + `CORREZIONE_UMANA` e si somma il campo
+`N_INTERVENTI`, che dice quante correzioni distinte una riga aggrega. I due campi sono stati introdotti
+il 2026-12-05, a chiusura del lotto 1, perché senza di essi `D` è ambiguo e **M4 non è applicabile**: sul
+lotto 1 le due letture divergono sensibilmente — livello A 54 eventi, 75 interventi, 68 su punti
+distinti; livello B 21, 26, 22. Il formato dei due campi è in [`schema/data-dictionary.md`](../schema/data-dictionary.md).
+
 Il log classifica ogni intervento con **`TIPO_ERRORE`**, che ne descrive il **modo di fallimento**: lettura errata, omissione o duplicazione di testo, scioglimento errato, normalizzazione mancata o indebita, stratificazione non segnalata, latino normalizzato, lacuna integrata. È su questo campo che si calcola la densità per classe.
 
 Le nove classi di normalizzazione della [*Nota al testo*](Nota_al_testo.md) — `N1` abbreviazioni, `N2` u/v e i/j, `N3` h etimologica, `N4` nessi latinizzanti, `N5` `et`, `N6` accenti e diacritici, `N7` unione e separazione, `N8` maiuscole, `N9` punteggiatura — sono il vocabolario con cui l'editore nomina e motiva l'intervento nel campo `DECISIONE_EDITORIALE`, non un asse della misura.
@@ -52,15 +60,34 @@ In interfaccia chat la temperatura di decodifica spesso non è impostabile. Il c
 
 In nessun caso il consenso misura l'accuratezza: passate concordi possono essere concordemente errate, e la forma accolta resta soggetta alla validazione umana.
 
+**Che cosa ha misurato il lotto 1: K non è la variabile decisiva.** All'unità 6, livello A, le due passate
+cieche di Claude sono risultate **identiche carattere per carattere, 36 righe su 36**, e concordi su tre
+dei propri sei errori: una passata spesa per zero informazione, e il ramo «deterministico» del loop che
+si rivela il ramo in cui l'errore stabile passa in silenzio. Nella stessa unità una terza fonte con bias
+**opposto** ha cambiato il quadro: con due fonti dai bias allineati la maggioranza semplice sbagliava in
+16 righe su 36 (unità 5), con tre fonti indipendenti non ha prodotto nessuna lezione falsa (8 giuste, 3
+in pareggio). **Due passate dello stesso modello che coincidono valgono come una sola osservazione:**
+quel che conta è l'indipendenza dei bias fra le fonti, non il numero delle ripetizioni. Il bias si
+inverte con il contesto — la sessione cieca regolarizza verso la lingua standard, quella informata verso
+l'idioletto del testimone — e il contesto non elimina il meccanismo, ne cambia il verso.
+
 ## Modelli confrontati
 
-Gemini e Claude, ai livelli A (diplomatico) e B (interpretativo), con gli stessi prompt incapsulati come skill/Gem versionate, identiche a ogni esecuzione. Versioni correnti: **Prompt A v1.5, Prompt B v2.2**. Il pilota di novembre è stato eseguito sotto **Prompt A v1.4 e Prompt B v2.1**, superate dalle correzioni che il pilota stesso ha prodotto; le due coppie sono registrate distintamente nel foglio PARAMETRI del log (`Skill` e `Skill (correnti nel repo)`). La versione del prompt è **tenuta costante** dentro una stessa applicazione, così che l'unica differenza fra le esecuzioni confrontate sia il modello: il prompt è la variabile controllata dell'esperimento, il modello la variabile indipendente.
+Gemini e Claude, ai livelli A (diplomatico) e B (interpretativo), con gli stessi prompt incapsulati come skill/Gem versionate, identiche a ogni esecuzione. Versioni correnti: **Prompt A v1.6, Prompt B v2.3**. Il pilota di novembre è stato eseguito sotto **Prompt A v1.4 e Prompt B v2.1**, superate dalle correzioni che il pilota stesso ha prodotto; le due coppie sono registrate distintamente nel foglio PARAMETRI del log (`Skill` e `Skill (correnti nel repo)`). La versione del prompt è **tenuta costante** dentro una stessa applicazione, così che l'unica differenza fra le esecuzioni confrontate sia il modello: il prompt è la variabile controllata dell'esperimento, il modello la variabile indipendente.
+
+**Dal lotto 2 le fonti sono tre al livello A e due al livello B.** Alle due sessioni cieche per modello
+si aggiunge la **sessione primaria a contesto esteso**, che ha in memoria il protocollo, le norme
+emergenti e le unità precedenti. Concorre **come fonte, non come arbitro**: ha il bias opposto a quello
+delle sessioni cieche, e dunque un'informazione propria, ma è anche la sessione che esegue la collazione.
+Il conflitto di ruolo è dichiarato e il suo unico controllo è la validazione dell'editore sull'originale,
+che resta la sola autorità sul testo. La via di miglioramento, quando serva una misura pubblicabile
+dell'indipendenza, è sostituirla con un terzo fornitore.
 
 Il livello B è governato dalla **[*Nota al testo*](Nota_al_testo.md) v1.0**, che è la norma editoriale dell'esperimento: il Prompt B non è una fonte autonoma ma la sua forma eseguibile, e in caso di divergenza prevale la Nota.
 
 **Un cambio di regime editoriale è un cambio di strumento.** Comporta una nuova versione del prompt e l'azzeramento dei contatori di densità: una stabilizzazione acquisita sotto un regime precedente non è trasferibile al nuovo, perché non misurava gli stessi fenomeni.
 
-**Non ogni nuova versione di un prompt è un cambio di regime.** Le correzioni del 17 novembre e del 2 dicembre — R6 sul confine di carta (A v1.5) e trattamento del richiamo al livello B (B v2.2) — non toccano la *Nota al testo* 1.0 né alcuna delle nove classi: descrivono meglio il testimone, non cambiano ciò che si misura. I contatori **non** si azzerano e gli eventi del pilota restano comparabili con quelli delle unità successive. Resta vero il contrario per un cambio di norma, come quello che separa la prima applicazione dalla seconda. È la ragione per cui gli eventi della prima applicazione, prodotti sotto il Prompt B v1.2 che non conosceva le classi N3, N4 e N5 della Nota, restano in `Archive/` e non alimentano la misura della ripartenza.
+**Non ogni nuova versione di un prompt è un cambio di regime.** Le correzioni del 17 novembre, del 2 dicembre e del 5 dicembre — R6 sul confine di carta (A v1.5), trattamento del richiamo al livello B (B v2.2), e poi i tre comportamenti del richiamo, il titulus, il divieto di normalizzazione del livello B al livello A, la prevalenza della prova del § 1 sugli esempi delle classi e la verifica della gerarchia prima dell'arresto (A v1.6, B v2.3) — non toccano la *Nota al testo* 1.0 né alcuna delle nove classi: descrivono meglio il testimone e rendono visibile una norma che c'era già, non cambiano ciò che si misura. I contatori **non** si azzerano e gli eventi del pilota restano comparabili con quelli delle unità successive. Resta vero il contrario per un cambio di norma, come quello che separa la prima applicazione dalla seconda. È la ragione per cui gli eventi della prima applicazione, prodotti sotto il Prompt B v1.2 che non conosceva le classi N3, N4 e N5 della Nota, restano in `Archive/` e non alimentano la misura della ripartenza.
 
 ## Dove sono registrati anche
 
@@ -74,14 +101,72 @@ I parametri sono **congelati**. Qualsiasi cambiamento di θ, N o K non è una mo
 
 Le **versioni dei prompt e della Nota al testo non sono parametri**: si aggiornano senza aprire una versione del protocollo, ma ogni aggiornamento è datato qui e nel [CHANGELOG](../CHANGELOG.md), e comporta le conseguenze sui contatori dichiarate sopra.
 
+**Un caso da tenere d'occhio.** Una correzione del Prompt A che introduca un **segno nuovo per i fenomeni
+materiali** non descriverebbe meglio il testimone: cambierebbe ciò che la diplomatica registra, e sarebbe
+dunque un cambio di regime con azzeramento dei contatori. È la ragione per cui la codifica TEI di un
+tratto validato va fatta **prima** di aprire una finestra nuova: il TEI è l'ultimo consumatore in grado di
+rivelare un fenomeno che la trascrizione non registra, e scoprirlo a finestra aperta costerebbe la misura.
+
 ## Stato operativo
 
 **Prima applicazione (agosto–settembre 2026): archiviata.** L'applicazione su **BCP 2 Qq A 31**, tratto frontespizio–c. 36r, è stata condotta ai due livelli e con entrambi i modelli sotto le versioni allora vigenti dei prompt, e con **una passata per modello (K = 1)**. I suoi dati — log popolato, denominatori, norme emergenti, trascrizioni TEI — sono conservati e citabili in `Archive/`.
 
 Quei dati **non alimentano la misura della nuova applicazione**. Il livello B è stato prodotto sotto un regime editoriale anteriore alla *Nota al testo* 1.0, che non conosceva le classi `N3`, `N4` e `N5`: non misurava gli stessi fenomeni, e una stabilizzazione acquisita allora non è trasferibile. I contatori di densità **ripartono da zero**; il livello A, che non normalizza, resta valido come trascrizione ma non come misura del regime corrente.
 
-**Nuova applicazione: avviata (novembre 2026).** Sotto il protocollo v1.2 e la *Nota al testo* 1.0 sono state processate le prime **4 unità digitali** — frontespizio e cc. 1r–3r — ai due livelli (livello A il 2026-11-16, livello B il 2026-11-17), con entrambi i modelli e il pilota a K = 2. Esiti validati e committati: `tei/A31_diplomatica.xml`, `tei/A31_interpretativa.xml`, `data/trascrizioni/`, e il log popolato `data/LOG_editoriale_AI.xlsx` (26 eventi A + 6 B). La dichiarazione d'ambiente V1 è **completa** nel foglio PARAMETRI del log: versioni esatte dei due modelli — Claude `claude-opus-4-8` (Opus 4.8) e Gemini Hydrogen Thinking — date delle sessioni, K applicato, versioni dei prompt e della norma. La misura di densità non è ancora significativa: la finestra N = 10 facciate non è raggiunta (6 facciate lavorate).
+**Nuova applicazione: lotto 1 chiuso (2026-12-05).** Sotto il protocollo v1.2 e la *Nota al testo* 1.0 sono
+state processate **6 unità digitali** — frontespizio e cc. 1r–5r — ai due livelli, per **10 facciate su 10
+in A e in B**: la finestra N è chiusa e la misura è significativa. Sessioni: livello A il 2026-11-16 (unità
+1-4) e il 2026-12-04 (unità 5-6); livello B il 2026-11-17, il 2026-12-04 e il 2026-12-05. Esiti validati e
+committati in `data/trascrizioni/`, `tei/` e nel log popolato: **75 eventi** (54 A, 21 B). La dichiarazione
+d'ambiente V1 è completa nel foglio PARAMETRI del log, e **spezzata per tratto** là dove la finestra copre
+due versioni di Claude: `claude-opus-4-8` in sub-agenti per le unità 1-4, Opus 5 in chat indipendenti per
+le unità 5-6; Gemini Hydrogen Thinking su tutto.
+
+**Verdetto di M4 sul lotto 1: nessuna classe stabilizzata, a nessuno dei due livelli.** La colonna `ESITO`
+porta `ricorrente` su 64 righe e `non_delegabile` su 11; nessuna `stabilizzato`.
+
+| | parole | interventi su punti distinti | **D** | classi sopra θ |
+|---|---|---|---|---|
+| livello A | 969 | 68 | **70,2** | `maiuscola_minuscola_errata` 25,8 · `confusione_grafica` 12,4 · `accentazione_errata` 9,3 · `grafia_errata` 8,3 |
+| livello B | 949 | 22 | **23,2** | `punteggiatura_errata` 7,4 |
+
+Al livello B tutte le altre classi stanno sotto θ: con la sola condizione sulla densità il livello sarebbe
+stato dichiarato stabilizzato mentre la lacuna sui richiami ricorreva nelle unità 5 e 6 con la stessa causa
+e la stessa correzione, dunque **sistematica**. È la congiunzione delle due condizioni di M4 ad averlo
+impedito, ed è la prova che la seconda condizione non è ornamentale. La classe `punteggiatura_errata` del
+livello B è inoltre **sotto-registrata** per le unità 1-5 e il suo D va letto come limite inferiore: la
+limitazione è dichiarata in [`schema/data-dictionary.md`](../schema/data-dictionary.md) e la rimisurazione
+rientra in V3.
+
+**Una conseguenza sull'architettura.** Un intervento editoriale ogni 22 parole al livello A, uno ogni 63 al
+livello B. È la distinzione del § 7 del protocollo — *che cosa è scritto* contro *come deve essere scritto*
+— diventata misura: **l'applicazione della norma è delegabile, la lettura dall'immagine no.** Nessun valore
+di K la salva, perché all'unità 6 un modello ha ripetuto identico in due chat indipendenti e ha sbagliato
+in sei righe su trentasei.
 
 **Valore di K per la nuova applicazione.** **K = 3 resta il valore dichiarato** del protocollo. Ogni esecuzione che adotti un K diverso lo dichiara qui come **scostamento operativo tracciato**, con la sua motivazione e la sua estensione: è ciò che è stato fatto per il rodaggio di agosto, eseguito a K = 1, che ha lasciato non misurata la garanzia V7 sul tratto interessato.
 
-**Pilota: K = 2, dichiarato prima dell'esecuzione.** Il pilota su **BCP 2 Qq A 31** è eseguito a **due passate per modello e per livello**. La scelta è motivata: due passate bastano a distinguere l'unità stabile dall'unità instabile, e quindi a produrre il dato di V7 che manca dal rodaggio, senza il costo di dodici output per unità. L'assenza di maggioranza è deliberata: il probe di agosto aveva mostrato che il consenso a maggioranza può accogliere un errore stabile, e a K = 2 nessuna lezione viene accolta per voto. Il valore applicato è registrato anche nel foglio PARAMETRI dello strumento di log, alla riga `K applicato`. Il K del tratto lungo sarà deciso sui risultati del pilota e dichiarato qui prima di eseguirlo.
+**Pilota: K = 2, dichiarato prima dell'esecuzione.** Il pilota su **BCP 2 Qq A 31** è eseguito a **due passate per modello e per livello**. La scelta è motivata: due passate bastano a distinguere l'unità stabile dall'unità instabile, e quindi a produrre il dato di V7 che manca dal rodaggio, senza il costo di dodici output per unità. L'assenza di maggioranza è deliberata: il probe di agosto aveva mostrato che il consenso a maggioranza può accogliere un errore stabile, e a K = 2 nessuna lezione viene accolta per voto. Il valore applicato è registrato anche nel foglio PARAMETRI dello strumento di log, alla riga `K applicato`. Il K del tratto lungo è deciso sui risultati del pilota e dichiarato nel paragrafo seguente.
+
+**Lotto 2 (unità 7-11, `cc. 5v-10r`): la procedura, dichiarata prima dell'esecuzione.**
+
+- **Fonti.** Tre al livello A — Claude cieco, Gemini cieco, sessione primaria a contesto esteso — e due al
+  livello B. La motivazione è nel *Ruolo del loop K*: la variabile decisiva è l'indipendenza dei bias.
+- **K = 2 per modello cieco**, su due chat indipendenti per modello, più la sessione primaria a K = 1:
+  cinque passate per unità al livello A, quattro al livello B. Resta escluso ogni consenso a maggioranza.
+- **Ampiezza del lotto: 5 unità digitali = 10 facciate = una finestra N.** La validazione resta per unità;
+  il verdetto è per lotto — D per classe e per modello, applicazione di M4, compilazione di `ESITO`,
+  aggiornamento del profilo del testimone, decisione sul lotto seguente.
+- **Criteri di ricalibrazione**, al verificarsi dei quali il lotto si chiude in anticipo e si corregge la
+  norma invece di proseguire la misura su un regime che si sa difettoso: (a) la D di una classe sale sopra
+  il valore della finestra precedente; (b) compare un intervento sistematico nuovo; (c) la stessa causa
+  produce due casi non delegabili.
+- **Profilo del testimone.** Dal lotto 2 i prompt hanno un terzo input, `profili/BCP-2-Qq-A-31.md`:
+  abitudini grafiche della mano, comportamento del richiamo, sistema abbreviativo, oscillazione degli
+  accenti, nomi e toponimi fissati sull'originale, punti aperti. La norma generale si scrive una volta; il
+  profilo è ciò che ricorre a ogni testimone, e sui 120 manoscritti del corpus è il pezzo che rende il
+  lavoro successivo più rapido del precedente. **Ipotesi da verificare sul lotto 2:** il profilo abbassa D
+  nelle classi che copre — `maiuscola_minuscola_errata` e `accentazione_errata` in primo luogo, che sono
+  le due peggiori del lotto 1 e le due le cui abitudini sono elencabili in anticipo.
+- **Il lotto 2 è la ri-validazione prescritta da V3** sotto Prompt A v1.6 e Prompt B v2.3: è la sola prova
+  che le correzioni emerse dal lotto 1 abbiano prodotto l'effetto.
