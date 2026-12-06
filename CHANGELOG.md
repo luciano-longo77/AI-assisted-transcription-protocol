@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.13.0-mani-inchiostri · 2026-12-06](#0130-mani-inchiostri--2026-12-06)
 - [0.12.0-misura-e-prompt · 2026-12-05](#0120-misura-e-prompt--2026-12-05)
 - [0.11.1-unita-6-livello-B · 2026-12-05](#0111-unita-6-livello-b--2026-12-05)
 - [0.11.0-unita-6 · 2026-12-04](#0110-unita-6--2026-12-04)
@@ -21,6 +22,10 @@
 - [0.1.0-setup · 2026-08](#010-setup--2026-08)
 
 ---
+## [0.13.0-mani-inchiostri] — 2026-12-06
+### Aggiunto
+- **`strumenti/mani-inchiostri/` (manink 0.1.0)**: strumento Python che, su un lotto di riproduzioni digitali, propone gli **inchiostri** presenti (firma di densità ottica, descrizione CIELAB e ΔE2000, mappa e strato per inchiostro) e le **mani** (descrittori *hinge*, inclinazione, spessore, proporzioni; clustering non supervisionato o attribuzione su campioni validati dall'editore). Segnala cambi di mano, interlinei e tratti in altro inchiostro dentro la riga; produce `segmenti.csv` con colonna `DECISIONE_EDITORE` e un frammento TEI di proposte (`handDesc`, candidati `handShift`/`add`/`subst`). Test su pagine sintetiche; soglie da tarare sul testimone.
+
 ## [0.12.0-misura-e-prompt] — 2026-12-05
 ### Aggiunto
 - **Due campi nel log: `LUOGO` e `N_INTERVENTI`**, in quinta e sesta posizione di `LOG_ERRORI`. `LUOGO` dà il luogo preciso dell'intervento — carta e riga al livello A, la sola carta al livello B, dove il testo di lettura non ha righe; `N_INTERVENTI` dice quanti interventi distinti una riga aggrega. Compilati su tutte e **75 le righe**: 63 luoghi per ricerca automatica della forma nella diplomatica validata, 12 per decisione editoriale dai contesti già registrati nel log. Validazioni ricostruite sulle colonne nuove, `LOG_editoriale_AI_template.xlsx` allineato e verificato vuoto.

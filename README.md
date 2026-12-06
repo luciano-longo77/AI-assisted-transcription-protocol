@@ -43,6 +43,8 @@ An operational editorial model to make **interpretive transcription scalable** f
 │                    vocabolari e parametri (csv); trascrizioni/ (testi di lettura
 │                    e note editoriali, md)
 ├── examples/        log di esempio con righe reali del pilota
+├── strumenti/       mani-inchiostri/: distinzione automatica di mani e inchiostri
+│                    sulle riproduzioni (proposte da validare)
 ├── Archive/         prima applicazione su A 31 (ago–set 2026): log popolato,
 │                    trascrizioni TEI, viste CSV, automazione, metadati di deposito
 ├── CHANGELOG.md     storia delle versioni
