@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.13.1-allineamento-a-10-facciate · 2026-12-11](#0131-allineamento-a-10-facciate--2026-12-11)
 - [0.13.0-unita-7 · 2026-12-11](#0130-unita-7--2026-12-11)
 - [0.12.0-misura-e-prompt · 2026-12-05](#0120-misura-e-prompt--2026-12-05)
 - [0.11.1-unita-6-livello-B · 2026-12-05](#0111-unita-6-livello-b--2026-12-05)
@@ -20,6 +21,27 @@
 - [0.3.0-protocolloA · 2026-08-25](#030-protocolloa--2026-08-25)
 - [0.2.0-rodaggio · 2026-08-25](#020-rodaggio--2026-08-25)
 - [0.1.0-setup · 2026-08](#010-setup--2026-08)
+
+---
+## [0.13.1-allineamento-a-10-facciate] — 2026-12-11
+### Cambiato
+- **Il tratto pubblicato segue il livello B.** I quattro file dell'edizione — `A31_diplomatica.md`, `A31_interpretativa.md` e i due TEI — si fermano tutti a **c. 5r**, 10 facciate, la finestra chiusa del lotto 1. Il livello A dell'unità 7, pubblicato fino a c. 6r poche ore prima, è stato riportato a c. 5r. Il testo non è in discussione: è validato. In discussione era l'edizione, che con i due livelli a tratti diversi obbliga chi la legge a ricostruire quale sia il tratto buono.
+- **Il profilo del testimone è confinato alla finestra chiusa**, frontespizio–c. 5r, e le sue statistiche sono ricalcolate su quel tratto: **84 caratteri accentati su 941 parole, tutti gravi** — `ù` 33, `à` 27, `ò` 16, `ì` 7, `è` 1, su 33 forme distinte, nessun acuto. `fù` 15 contro un solo `fu`, `à` preposizione accentata 8 volte su 8.
+- **La maiuscola dopo il punto fermo** entra nel profilo con il dato del lotto 1, più solido di quello che sostituisce: 21 passaggi di periodo, **13 con la maiuscola e 8 con la minuscola**, e la c. 2v porta l'una e l'altra forma — `Croce. entrò` contro `Croce. Vna`. L'oscillazione è attestata dentro la stessa facciata.
+
+### Corretto
+- **Il profilo del testimone conteneva letture di facciate non validate.** La sezione sul segno di a capo citava `c. 6v r. 5` e `c. 7v r. 9`, carte non trascritte: quelle letture venivano dalle passate cieche del lotto 2. Poiché il profilo è il terzo input dei prompt del lotto 2, il file avrebbe immesso nel prompt un testo che nessuno ha controllato, sulle carte stesse che il lotto deve misurare.
+- **`Gio<ex>uanni</ex>` → `Giou<ex>anni</ex>`** a c. 1r del TEI. L'`abbr` dichiara `Giou.`, l'`expan` metteva la `u` fra le lettere integrate: la stessa lettera contata come vergata e come supplita. Difetto presente dal 16 novembre, trovato dal **confronto parola per parola** fra `.md` e TEI — il riscontro del mattino aveva paragonato solo i totali e non l'aveva visto. Nel profilo, di conseguenza, `Gio:` → `Gio(uan)` e `Giou.` → `Giou(anni)` diventano due voci distinte invece di una «secondo il contesto».
+- **`data/PARAMETRI.csv` sovrascritto** con il testo di `docs/PARAMETRI.md` e **ripristinato** dal commit `bec09c4`. Terzo incidente da caricamento in sette giorni, dopo il log del 5 dicembre e PARAMETRI di stamattina.
+
+### Deciso
+- **Il livello A può correre avanti nel lavoro, non nell'edizione.** Si trascrive, si valida, si misura e si registra unità per unità; il testo entra nei file pubblicati quando il livello B ha raggiunto la stessa facciata. **L'unità di pubblicazione è il lotto, non l'unità digitale.**
+- **Una voce entra nel profilo solo da un lotto chiuso**, mai dal lotto in corso e mai da una facciata non validata. È la condizione perché l'ipotesi dichiarata su quello strumento — «il profilo abbassa D nelle classi che copre» — sia falsificabile: un profilo che cresca con le unità del lotto che deve misurare prova se stesso.
+
+### Nota
+- **La misura dell'unità 7 resta acquisita.** Le 17 righe di log `A-055`–`A-071`, l'apparato e i tre rilievi di metodo restano dove sono, nel log e in `A31_note-editoriali.md`: è il testo a essere rinviato, non il dato. Il segno di a capo `=` esce dal profilo e dall'`editorialDecl` del TEI, dove era attestato soltanto su cc. 5v-6r, e resta nelle note e nel log.
+- **Dove sta il testo tolto.** Diplomatica a c. 6r nel commit `d00c1cd`, TEI in `b295117`, profilo a 12 facciate in `af9fde6`. Rientra alla chiusura del lotto 2.
+- **`data/PARAMETRI.csv` è fermo al 2 dicembre** e dichiara `Prompt A v1.5`, `claude-opus-4-8` e quattro unità, mentre `docs/PARAMETRI.md` è a v1.7, Opus 5 e sette unità. Le due dichiarazioni dello stesso stato divergono da nove giorni, e quella leggibile a macchina è la più vecchia.
 
 ---
 ## [0.13.0-unita-7] — 2026-12-11
