@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.13.0-unita-7 · 2026-12-11](#0130-unita-7--2026-12-11)
 - [0.12.0-misura-e-prompt · 2026-12-05](#0120-misura-e-prompt--2026-12-05)
 - [0.11.1-unita-6-livello-B · 2026-12-05](#0111-unita-6-livello-b--2026-12-05)
 - [0.11.0-unita-6 · 2026-12-04](#0110-unita-6--2026-12-04)
@@ -19,6 +20,33 @@
 - [0.3.0-protocolloA · 2026-08-25](#030-protocolloa--2026-08-25)
 - [0.2.0-rodaggio · 2026-08-25](#020-rodaggio--2026-08-25)
 - [0.1.0-setup · 2026-08](#010-setup--2026-08)
+
+---
+## [0.13.0-unita-7] — 2026-12-11
+### Aggiunto
+- **Unità 7, `cc. 5v-6r`, livello A.** 215 parole, cinque passate da tre fonti sotto **Prompt A v1.7**. `A31_diplomatica.md` estesa a c. 6r (1.195 parole, 11 marcatori di carta, 11 richiami); `tei/A31_diplomatica.xml` esteso con `pb` 5v e 6r, 17 e 18 righe, richiami `disse` e `Bene=` senza `@place`; note editoriali, profilo del testimone e PARAMETRI aggiornati. Log: **17 righe, `A-055`–`A-071`**, 60 interventi, più 3 righe COPERTURA e 3 norme emergenti.
+- **`break="no"` su `lb` in tutto il TEI**, 46 righe spezzate su 190. L'attributo viene da `att.breaking` (valori `yes | no | maybe`, raccomandato) e dichiara se il cambio di riga valga come confine di parola: senza, `le<lb/>donne` e `Bene<lb/>detta` erano indistinguibili e il testo corrente non era ricostruibile senza interpretare. Ricavato dalla spaziatura della barra in `A31_diplomatica.md` e **verificato per riscontro**: i due file spogliati danno le stesse 1.148 parole.
+- **`Il segno di a capo`**, sezione nuova del profilo del testimone: la mano segna con `=` la parola spezzata a fine riga, otto occorrenze accertate nell'unità 7, e il segno resta vergato dentro il richiamo perché lì non c'è cambio di riga che lo assorba.
+- **L'inventario degli accenti**, nel profilo: sulle 12 facciate attestate **107 caratteri accentati, tutti gravi** — `à` 36, `ù` 41, `ò` 20, `ì` 8, `è` 2, su 41 forme distinte — e **nessun acuto in nessun luogo**. Si usa in negativo: una lezione che richieda un acuto è, fino a prova contraria, sbagliata. Nella stessa sezione: `à` preposizione accentata 13 volte su 13, `più` 2 su 2, e `dà`/`da` che oscilla dentro la stessa facciata.
+
+### Corretto
+- **`dell' Immaculata` → `dell'Immaculata`** nel frontespizio della diplomatica. Refuso presente dal 16 novembre, trovato dal **confronto automatico fra `.md` e TEI**: due serializzazioni dello stesso testo mantenute a mano divergevano, e nessuno se n'era accorto in tre settimane.
+- **Nell'`editorialDecl` del TEI**, la frase che dichiarava il segno di a capo «sostituito da `lb` e non codificato» mentre `break="no"` lo codifica. La dichiarazione contraddiceva la marcatura.
+- **I numeri dell'unità 7 dati in prima battuta erano sbagliati.** Le otto annotazioni `(trascrizione: =)` del riscontro editoriale documentano il segno della mano, non correggono una passata, ed erano state contate come errori. Gli scostamenti corretti dal testo validato sono: primaria 5, Gemini K2 14, Gemini K1 17, Claude K2 23, Claude K1 26. Cambia anche il resto: le righe in cui **nessuna fonte** aveva ragione sono quattro, non sette, e i luoghi in cui tutte e cinque sbagliavano sono due, non tre.
+- **`docs/PARAMETRI.md`: recuperata una versione anteriore al 2 dicembre**, caricata per errore sopra quella corrente (87 righe contro 173). Aveva perso la definizione del numeratore di `D` — senza la quale **M4 non è applicabile** — e con essa il verdetto di M4 sul lotto 1, il ruolo della terza fonte e il paragrafo *Un caso da tenere d'occhio*. È il secondo incidente dello stesso tipo dopo quello del log del 5 dicembre, e ha la stessa causa: un file vecchio rimasto nella cartella dei download.
+
+### Deciso
+- **Il segno `=` nel richiamo non è un cambio di regime.** Due ragioni indipendenti. Di norma: dall'unità 3 vale che *il richiamo si trascrive nella forma vergata, due punti compresi* — `Rigl:` e `Monas:` portano già un segno, e `Bene=` è quella norma applicata a un segno che non si era ancora presentato. Di oggetto: il richiamo è nota di servizio del copista, cade al livello B e non entra nel testo di lettura, mentre i contatori misurano il testo. Conseguenze: **Prompt A v1.8**, non v2.0; **contatori non azzerati**; la finestra del lotto 2 prosegue dalle 2 facciate già percorse. Resta valida la regola generale: un segno nuovo introdotto **nel corpo del testo** sarebbe un'altra cosa.
+- **Il livello B dell'unità 7 è rinviato** alla chiusura del tratto, da eseguire in una sola passata per fonte su tutte le unità arretrate invece che unità per unità.
+- **Dal lotto 2 la validazione si conduce sulla matrice di collazione, non annotando una passata.** Il testo validato dell'unità 7 è stato prodotto annotando la passata primaria: i suoi 5 scostamenti misurano anche l'ancoraggio, e il numero non è comparabile con quelli delle passate cieche.
+
+### Nota
+- **Due richiami si chiudono, uno si apre.** `Madre` e `disse` si risolvono come anticipazione piena di parola intera, accanto a `Gesù`: la parola è vergata due volte e al livello A si conservano entrambe le occorrenze. `Bene=` resta non classificato finché la c. 6v non è validata.
+- **La stabilità non è una proprietà del modello.** Divergenza interna fra le due passate cieche: unità 6 Claude 0 e Gemini 3, unità 7 Claude 8 e Gemini 13. Terza unità di fila in cui la graduatoria cambia, e precisazione necessaria all'affermazione del lotto 1 sulle passate coincidenti: vale per le passate che coincidono, non per il loop in generale.
+- **Due luoghi che la collazione non può trovare.** A c. 5v tutte e cinque le passate hanno letto `si` per `sì` e `fù` per `Fù`, senza che nessuna segnalasse un dubbio. Dove le fonti sbagliano nella stessa direzione il metodo non produce alcun segnale. **È un limite strutturale, non un difetto di esecuzione:** nessun valore di K lo elimina, perché il consenso è ciò che il metodo misura. È una ragione indipendente per cui la validazione dell'editore non è delegabile.
+- **`D` per unità non è ancora comparabile fra unità.** Sull'unità 7 esce 279,1 contro i 70,2 del lotto 1, ma il lotto 1 ha due fonti sulle unità 1-5 e l'unità 7 ne ha tre; e soprattutto il campo `LUOGO` porta grappoli di luoghi diversi per modello, che la deduplicazione non può fondere: il numeratore conta gli errori dei modelli, non gli interventi dell'editore. Rimedio: luogo come `carta.riga` e script di misura. Fino ad allora `D` confronta classi dentro la stessa unità, non unità fra loro.
+- **`accentazione_errata` da sola fa il 42% degli interventi dell'unità**, per una ragione sistematica: una delle due passate Claude non ha trascritto nessun accento grave in tutta l'unità. È il criterio (b) di ricalibrazione, da verificare sull'unità seguente prima di decidere se chiudere il lotto in anticipo.
+- **Cosa resta:** il **log dell'unità 7 da caricare** (su `origin/main` è fermo al 5 dicembre e l'unità non è chiusa senza di esso); **Prompt A v1.8**, che porta l'esempio del segno nel richiamo e la cartulazione fuori dal testo; il **livello B arretrato** dalle cc. 5v-6r in avanti; e le **48 decisioni del lotto 2**, già collazionate e ferme.
 
 ---
 ## [0.12.0-misura-e-prompt] — 2026-12-05
