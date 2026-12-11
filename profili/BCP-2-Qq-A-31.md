@@ -1,8 +1,9 @@
 # Profilo del testimone - BCP 2 Qq A 31
 
 **Testimone:** Biblioteca Comunale di Palermo, 2 Qq A 31 · *Vita della venerabil madre suor Benedetta Riggio*, di suor Francesca Benedetta Corvino.
-**Tratto attestato in questo profilo:** frontespizio–c. 6r (12 facciate, 7 unità digitali), esiti validati dall'editore sull'originale. Il livello B è attestato fino a c. 5r.
-**Aggiornato al:** 2026-12-11 · **Norma di riferimento:** protocollo v1.2, *Nota al testo* 1.0, Prompt A v1.7, Prompt B v2.3.
+**Tratto attestato in questo profilo:** frontespizio–c. 5r (10 facciate, 6 unità digitali), esiti validati dall'editore sull'originale. È la finestra chiusa del lotto 1, e i due livelli vi coincidono.
+**Confine deliberato:** il profilo non contiene nulla che venga dalle cc. 5v e seguenti, nemmeno di già validato. È il terzo input dei prompt del lotto 2: ciò che il lotto 2 deve misurare non può stare qui, o la misura prova se stessa.
+**Aggiornato al:** 2026-12-11 · **Norma di riferimento:** protocollo v1.2, *Nota al testo* 1.0. Il tratto è stato trascritto sotto Prompt A v1.4 (frontespizio–c. 3r) e v1.5 (cc. 3v–5r), livello B sotto Prompt B v2.3.
 
 ---
 
@@ -13,7 +14,6 @@
 - [Grafie: u/v, h etimologica, nessi](#grafie-uv-h-etimologica-nessi)
 - [Geminate, scempie, vocali](#geminate-scempie-vocali)
 - [Sistema abbreviativo](#sistema-abbreviativo)
-- [Il segno di a capo](#il-segno-di-a-capo)
 - [Il richiamo di fine carta](#il-richiamo-di-fine-carta)
 - [Maiuscole del testimone](#maiuscole-del-testimone)
 - [Onomastica e toponomastica fissate](#onomastica-e-toponomastica-fissate)
@@ -39,23 +39,20 @@ Questo profilo **non** è un'autorità sul testo: lo è solo la lettura dell'edi
 
 ## Accenti e diacritici
 
-Nelle 12 facciate attestate ci sono **107 caratteri accentati**, e sono **tutti gravi**: `à` 36, `ù` 41, `ò` 20, `ì` 8, `è` 2, su 41 forme distinte. **Nessun accento acuto, in nessun luogo.** È il dato d'insieme più utile del profilo, perché si usa in negativo: una lezione che richieda un acuto è, fino a prova contraria, una lezione sbagliata.
+Nelle 10 facciate attestate ci sono **84 caratteri accentati** su 941 parole, e sono **tutti gravi**: `ù` 33, `à` 27, `ò` 16, `ì` 7, `è` 1, su 33 forme distinte. **Nessun accento acuto, in nessun luogo.** È il dato d'insieme più utile del profilo, perché si usa in negativo: una lezione che richieda un acuto è, fino a prova contraria, una lezione sbagliata.
 
 | forma | attestazioni | luoghi |
 |---|---|---|
-| `fù` | **18** | ricorrente in tutto il tratto |
+| `fù` | **15** | ricorrente, da c. 1r r. 14 a c. 4r r. 17 |
 | `fu` | **1** | c. 4r r. 15 (`cose di deuotione, fu sempre diuotis/sima`) |
-| `Fù` maiuscolo | 1 | c. 5v r. 8, dopo il punto di `Santità.` |
-| `à` preposizione | **13 su 13** | sempre accentata, mai `a` |
-| `più` | 2 su 2 | sempre accentato, mai `piu` |
-| `mà` avversativo | 1 su 1 | c. 6r r. 14 (`à suo Padre mà pregò`) |
-| `dà` / `da` | 3 / 4 | **oscilla**, e oscilla dentro la stessa facciata: c. 5v r. 2 `illustrata dà Dio` contro r. 6 `essendo da tutte` |
-| `hà` | 1 | c. 4r r. 1 (`Si hà hauuto notitia`) |
-| `ò` congiunzione accentata | 2 | c. 1v r. 13, r. 14 (`ò uero`, `ò altre cose`) |
-| `nè` | 1 | c. 3r r. 9 (`se nè seruiua`) |
-| `sì` | 3 | c. 3r r. 12, c. 3v r. 9, c. 5v r. 1 (`sì grande`, `in sì breue tempo`, `sì ben`) |
-| `ciò` | 1 | c. 5v r. 17 (`con tutto ciò`) |
-| `acciochè` | 1 | c. 6r r. 17 |
+| `à` preposizione | **8 su 8** | sempre accentata; nel tratto non c'è un solo `a` nudo |
+| `uirtù` | 8 | ricorrente |
+| `Città` | 6 | ricorrente |
+| `dà` / `da` | 2 / 3 | **oscilla**: `dà` c. 1v r. 4 e r. 5; `da` frontespizio r. 12, c. 2v r. 13, c. 4r r. 1 |
+| `hà` | 1 | c. 4r r. 1 — `Si hà hauuto notitia da`: accentato e non accentato **sulla stessa riga** |
+| `ò` congiunzione | 2 | c. 1v r. 13, r. 14 (`ò uero`, `ò altre cose`) |
+| `nè` | 1 | c. 3r r. 9 (`se nè seruiua`) — **unica `è` del tratto** |
+| `sì` | 2 | c. 3r r. 12, c. 3v r. 9 (`sì grande`, `in sì breue tempo`) |
 | `frà` | 1 | c. 2v r. 4 (`frà Vrbano`) |
 | `perche` senza accento | 1 | c. 1v r. 6 |
 
@@ -90,7 +87,8 @@ Sono le forme su cui i modelli sbagliano in silenzio: nessuna delle quattro pass
 |---|---|---|
 | `P.re` | `P(ad)re` | 3 |
 | `S.` davanti a nome di santo | `S(an)` | 3 |
-| `Gio:` | `Gio(uan)` · `Giou(anni)` secondo il contesto | 3 |
+| `Gio:` | `Gio(uan)` | 2 |
+| `Giou.` | `Giou(anni)` | 1 |
 | `Sig.re` | `Sig(no)re` | 1 |
 | `R.do` / `Reu.do` | `R(eueren)do` · `Reu(eren)do` | 2 |
 | `Mon.rio` / `Monast.o` | `Mon(aste)rio` · `Monast(eri)o` | 2 |
@@ -98,16 +96,6 @@ Sono le forme su cui i modelli sbagliano in silenzio: nessuna delle quattro pass
 | **titulus sopra la vocale** | `osserua(n)za` | c. 3v r. 4 |
 
 Il **titulus** — svolazzo o tratto sopra una vocale — è il segno su cui questa mano è stata fraintesa più spesso: due passate su quattro l'hanno letto come segno di fine riga. È un'abbreviazione e si scioglie fra tonde.
-
-## Il segno di a capo
-
-Quando la parola è spezzata a fine riga, questa mano traccia **`=`**. Otto occorrenze accertate nelle cc. 5v-6r; nelle sei unità precedenti il fenomeno c'era ma non era stato riconosciuto come segno, e il profilo non lo registrava.
-
-Non si trascrive come carattere: a fine riga il cambio di riga lo assorbe — la barra attaccata nella trascrizione (`gran/dissime`), `lb break="no"` nel TEI — e la distinzione fra parola spezzata e parola intera resta leggibile da lì. Nel tratto attestato sono **46 righe spezzate su 190**.
-
-**Dentro il richiamo il segno resta vergato**, perché lì non c'è cambio di riga che possa assorbirlo: `<richiamo: Bene=>`. È la sola posizione in cui il lettore lo vede, e nessuna delle quattro passate cieche dell'unità 7 lo aveva conservato.
-
-Da non confondere con due segni che gli somigliano e non sono segni di a capo: il `=` **a inizio riga** (c. 6v r. 5) e il `=` dopo **parola intera** a fine riga (c. 7v r. 9), entrambi riempitivi di riga, da trattare come gli svolazzi e non da trascrivere. Sono fuori dal tratto validato e vanno confermati alla chiusura del lotto 2.
 
 ## Il richiamo di fine carta
 
@@ -117,14 +105,14 @@ Questa mano pone un richiamo **a ogni fine carta**, e si comporta in **tre modi 
 |---|---|---|
 | compimento di parola spezzata | c. 1v `…il 3(z)o Vin` + `<richiamo: cenzo>` + c. 2r `cenzo…` | `cenzo`, `trien`, `dell'`, `si` |
 | anticipazione **abbreviata** di parola intera | c. 3v `…il monasterio del` + `<richiamo: Rigl:>` + c. 4r `Riglione…` | `Rigl:`, `Monas:` |
-| anticipazione **piena** di parola intera | c. 4v `…di essa compagnia di` + `<richiamo: Gesù>` + c. 5r `Gesù,…` | `Gesù`, `Madre`, `disse` |
-| **non ancora classificabile** | c. 6r `…Exaudilla Dio` + `<richiamo: Bene=>` + c. 6v non validata | `Bene=` |
+| anticipazione **piena** di parola intera | c. 4v `…di essa compagnia di` + `<richiamo: Gesù>` + c. 5r `Gesù,…` | `Gesù` |
+| **non ancora classificabile** | c. 5r `…le parenti della Venerabile` + `<richiamo: Madre>` + c. 5v non validata | `Madre` |
 
 Nei casi due e tre la parola è **vergata due volte**. Al livello A si conservano entrambe le occorrenze; al livello B il richiamo cade e resta la parola del corpo scritto, sulla carta seguente, con il marcatore di carta che la precede.
 
 Il richiamo si trascrive **nella forma vergata**, due punti compresi, e non si scioglie. È vergato al piede della carta: la posizione è convenzione del testimone e nella codifica TEI si dichiara una volta, senza `@place` sui singoli `fw`.
 
-**Il comportamento di un richiamo si determina solo confrontandolo con l'inizio della carta seguente.** Ne segue che **l'ultimo richiamo di ogni tratto trascritto resta non classificato**, e si chiude con l'unità successiva: oggi è il caso di `Bene=`, a fine c. 6r. `Madre` e `disse`, che l'unità 6 e la 7 avevano lasciato aperti, si sono chiusi entrambi come anticipazione piena. È una regola generale, non un fatto di questo testimone: si ripresenta alla chiusura di ogni lotto. Classificarlo per analogia con i richiami precedenti è inferenza, e il Prompt A la vieta.
+**Il comportamento di un richiamo si determina solo confrontandolo con l'inizio della carta seguente.** Ne segue che **l'ultimo richiamo di ogni tratto trascritto resta non classificato**, e si chiude con l'unità successiva: oggi è il caso di `Madre`, a fine c. 5r. È una regola generale, non un fatto di questo testimone: si ripresenta alla chiusura di ogni lotto. Classificarlo per analogia con i richiami precedenti è inferenza, e il Prompt A la vieta.
 
 ## Maiuscole del testimone
 
@@ -132,7 +120,7 @@ La mano maiuscola largamente, e in modo non uniforme. Da **conservare al livello
 
 **Attestate maiuscole:** `Secolo`, `Santità`, `Santa`, `Santo`, `Santi`, `Spirito`, `Religione`, `Religiosa`, `Monache`, `Superiora`, `Abbadessa`, `Suoro`, `Madre`, `Padre`, `Padri`, `Predicatore`, `Predicatori`, `Prete`, `Cappuccino`, `Monasterio`, `Casa`, `Città`, `Compagnia`, `Sacramenti`, `Communione`, `Virtù`, `Vita`, `Zelante`, `Zia`, `Capo`, `Bene`, `Battesimo`, `Maggio`, `Vennerdì`, `Fondatrice`, `Venerabil`, `Veneranda`, `Beata`, `Vergine`, `Martire`, `Signora`, `Nostra`, `Spirituali`, `Confessore`, `Signore`.
 
-**Maiuscola di inizio periodo**, da leggere con attenzione: `Fù delle prime` a c. 5v r. 8 segue il punto di `Santità.`. Nessuna delle cinque passate dell'unità 7 l'aveva letta, e nessuna aveva segnalato un dubbio.
+**Maiuscola dopo il punto fermo: oscilla, e oscilla dentro la stessa facciata.** Nel tratto ci sono **21 passaggi di periodo: 13 con la maiuscola, 8 con la minuscola.** La c. 2v porta l'una e l'altra: `Santamente. il 2(ond)o` e `Croce. entrò` con la minuscola, `Croce. Vna delle dette femine` con la maiuscola. Non c'è una regola da applicare: ogni inizio di periodo si legge sull'immagine.
 
 **Attestate minuscole, contro l'attesa:** `francesco` (c. 4r r. 5, in questa mano anche a c. 2v), `essa compagnia` (c. 5r r. 1, accanto a `Compagnia di Gesù` maiuscolo a c. 4v r. 15), `monasterio` (c. 3v r. 17), `la Beata Vergine` e `la uita` minuscoli dopo virgola.
 
@@ -155,7 +143,6 @@ Fissate dall'editore **sull'originale**; non si reintroducono congetture.
 | **padri Predicatori** | nome comune minuscolo, specificazione maiuscola | `Padri Predicatori` |
 | **Casa Professa**, **Compagnia di Gesù**, **Immaculata Concettione** | denominazioni istituzionali individuate | |
 | `1534` | la cifra **4** corregge una **9** precedente | letto `1539` |
-| **Iuenale Botero** | padre gesuita, confessore della Madre; `Iuenale` con **I** iniziale (c. 5v r. 13) | — |
 | `13 di maggio` | | |
 
 ## Punteggiatura
@@ -171,8 +158,7 @@ Il testimone **ha la virgola davanti a `e`** in serie coordinate: `rare uirtù, 
 - **`Laurea` / `Lauria`.** Due forme per la stessa persona, a tre carte di distanza. Da decidere se è oscillazione della mano o due persone distinte, e se al livello B si uniforma o si conserva. Finché è aperto, si conserva ciascuna forma dove è vergata.
 - **Distribuzione `Giesù` / `Gesù`.** Tre occorrenze nel frontespizio contro sei nel corpo: la ripartizione è pulita, ma su nove occorrenze non è un risultato. Da verificare sul lotto 2 — se tiene, è un dato sulla stratificazione del testimone, perché il frontespizio nomina il revisore gesuita.
 - **Punteggiatura al livello B, unità 1-5: sotto-registrata** nel log. La classe è esclusa dal giudizio di stabilizzazione; cfr. `schema/data-dictionary.md`.
-- **`Bene=`.** Ultimo richiamo del tratto validato, non classificabile finché la c. 6v non è validata.
-- **Due luoghi che nessuna fonte ha visto.** A c. 5v r. 1 (`sì ben`) e r. 8 (`Fù delle prime`) tutte e cinque le passate dell'unità 7 hanno sbagliato senza segnalare dubbi. Il profilo serve anche a questo: le due classi coinvolte — accento sul monosillabo, maiuscola dopo punto — sono quelle su cui la collazione non produce segnale, perché i modelli vi sbagliano nella stessa direzione.
+- **`Madre`.** Ultimo richiamo del tratto, non classificabile finché la c. 5v non entra nel tratto pubblicato.
 - **Nessuna classe stabilizzata** al termine del lotto 1: questo profilo descrive un testimone, non certifica una norma assestata.
 
 ## Come si aggiorna
@@ -184,5 +170,7 @@ Alla chiusura di ogni lotto, da tre fonti e in quest'ordine:
 3. le **note editoriali**, sezione «Letture fissate sull'originale».
 
 Ogni voce porta la sua attestazione e il suo luogo. **Una voce senza luogo non entra**: è il solo modo di impedire che il profilo si trasformi in una lista di forme attese.
+
+**E una voce entra solo da un lotto chiuso.** Mai dal lotto in corso, mai da una facciata non ancora validata, nemmeno per dire che un fenomeno «si vedrà più avanti». Il profilo alimenta i prompt del lotto successivo: una voce che venga dalle facciate che quel lotto deve misurare rende la misura una prova di se stessa, e una voce che venga da una bozza non validata immette nel prompt una lettura che nessuno ha controllato. Il 2026-12-11 il profilo conteneva l'uno e l'altro caso — le cc. 5v–6r fra le attestazioni, e due letture delle cc. 6v e 7v prese dalle passate cieche — e sono stati tolti.
 
 **Ipotesi da verificare sul lotto 2:** il profilo abbassa D nelle classi che copre — `maiuscola_minuscola_errata` (25,8 nel lotto 1) e `accentazione_errata` (9,3) in primo luogo. Se non le abbassa, lo strumento è sbagliato e lo si sa dopo un lotto invece che dopo venti.
