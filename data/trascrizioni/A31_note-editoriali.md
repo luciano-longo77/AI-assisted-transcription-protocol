@@ -23,11 +23,15 @@ Nuova applicazione del protocollo **v1.2**, contatori di densità ripartiti da z
 |---|---|
 | Livello A, unità 1-4 | **Prompt A v1.4**, sessione del 2026-11-16 |
 | Livello A, unità 5-6 | **Prompt A v1.5**, sessioni del 2026-12-04 |
+| Livello A, unità 7 | **Prompt A v1.7**, sessione del 2026-12-05 |
 | Livello B, unità 1-4 | **Prompt B v2.1**, regime della *Nota al testo* **1.0**, sessione del 2026-11-17 |
 | Livello B, unità 5-6 | **Prompt B v2.2**, stesso regime, sessioni del 2026-12-04 e del 2026-12-05 |
+| Livello B, unità 7 | **non eseguito.** Rinviato alla chiusura del tratto, da svolgere in una sola passata per fonte su tutte le unità arretrate |
 | Modelli, unità 1-4 | **Claude** `claude-opus-4-8` (Opus 4.8), passate in contesti indipendenti (sub-agenti), e **Gemini** Hydrogen Thinking |
 | Modelli, unità 5-6 | **Claude** Opus 5 e **Gemini** Hydrogen Thinking, passate in chat indipendenti |
+| Modelli, unità 7 | gli stessi dell'unità 6 |
 | Fonti, unità 6 | tre: Claude cieco (K = 2), Gemini cieco (K = 2), sessione primaria a contesto esteso |
+| Fonti, unità 7 | le stesse tre |
 | Loop | **K = 2** (pilota), scostamento tracciato dal K = 3 dichiarato |
 
 Le versioni qui indicate sono quelle **con cui ciascun tratto è stato prodotto**. Le correzioni emerse dalle prime quattro unità — R6 sul confine di carta (**Prompt A v1.5**) e trattamento del richiamo al livello B (**Prompt B v2.2**) — valgono dall'unità 5. Non azzerano i contatori: la *Nota al testo* 1.0 e le nove classi non sono cambiate, quindi le unità restano comparabili dentro la stessa finestra di misura. La dichiarazione d'ambiente completa, prescritta dalla garanzia V1, è nel foglio PARAMETRI di `../LOG_editoriale_AI.xlsx`.
@@ -44,6 +48,7 @@ Quale lezione l'editore ha accolto, e perché.
 | cc. 2v-3r | **Gemini** | più fedele su maiuscole e accenti, coerente con cc. 1v-2r, con due letture riprese da Claude: `Gio(uan)` (non `Gio(vanni)`) e `di` nei due «di/dà» |
 | cc. 3v-4r | **nessun modello** | l'esito non coincide con nessuna delle quattro passate: in tre righe su trentasei nessuna era corretta, e la lezione giusta, dove c'era, stava ogni volta in una passata diversa |
 | cc. 4v-5r | **nessuna fonte** | di nuovo l'esito non coincide con nessuna passata: in due righe su trentasei nessuna delle cinque aveva ragione, e in una la lezione giusta stava solo nella sessione primaria |
+| cc. 5v-6r | **nessuna fonte** | quinta volta di fila. La passata più vicina al testo validato, la primaria, se ne discosta in cinque luoghi; in quattro righe nessuna delle cinque aveva ragione, e sono le stesse quattro in cui sbaglia la primaria |
 | livello B, unità 1-4 | **Claude** | passata Gemini tenuta a confronto |
 | livello B, cc. 3v-4r | **consenso delle quattro passate** | il testo coincide parola per parola nei due modelli; all'editore sono rimasti soltanto i tre punti in cui il prompt non prescrive |
 | livello B, cc. 4v-5r | **nessuna fonte** | sei punti contesi e sei soluzioni prese da passate diverse: il marcatore iniziale, le virgole del testimone, `vergine e martire` e il confine di carta da Claude; `padri Predicatori` e la virgola di `santo Ignazio` da Gemini; `colleggio e casa` da Claude K2 e Gemini K2; `perficione` dalla sola Claude K1 |
@@ -53,6 +58,8 @@ Letture fissate in validazione, unità 1-4: **Riata**, **Riglione**, «13 di mag
 Unità 5, fissate sull'originale: **`osserua(n)za`** (titulus sopra la vocale, non fine riga) · **`segne`** (forma medio-dialettale, non errore per *segno*) · **`mesa`** (scempia per geminata, oscillazione meridionale) · **`fu`** senza accento accanto a **`fù`** accentato nella stessa facciata, oscillazione che si conserva · **`Secolo`** maiuscolo · **`Santa Zia.`** col punto · richiami nella forma vergata, **`Rigl:`** e **`Monas:`**, non sciolti.
 
 Unità 6, fissate sull'originale: **`Ignatio`** con *I*, non `Ygnatio` · **`Colleggio`** con geminata · **`perficione`** con ‑ci‑, non `perfetione` né `perfezione`: forma del testimone, come `segne` · **`fuor delli primi`**, non `furo` · **`le parenti`** con articolo femminile · **`à fondare, Colleggio`** con la virgola fra verbo e oggetto, anomala e conservata · **`la Beata Vergine`** e **`la uita`** minuscoli dopo virgola · **`un'altra`** con l'elisione vergata · **`essa compagnia`** minuscolo accanto a `Compagnia di Gesù` maiuscolo nella stessa unità.
+
+Unità 7, fissate sull'originale: **`sì ben`** e **`Fù delle prime`** con la maiuscola dopo il punto di `Santità.`, due luoghi in cui tutte e cinque le passate sbagliavano · **`dà Dio`** · **`da tutte`**, non `di` · **`perfettione;`** col punto e virgola · **`l'exercitij`** con la *x*, latinismo grafico come `exortattioni` · **`minarse`** con ‑se, forma del testimone che il livello B non potrà regolarizzare perché cambierebbe la morfologia · **`mortificattione`** e **`ammirattione`** con le geminate · **`mà pregò`** · **`acciochè`** con l'accento grave · richiamo **`Bene=`** col segno di continuazione.
 
 ## Apparato del livello A
 
@@ -65,6 +72,8 @@ Osservazioni sul testo diplomatico, uscite dal file di trascrizione perché non 
 **cc. 3v-4r** — «osserua(n)za» — abbreviazione per titulus, svolazzo sopra la vocale. · «segne» — forma medio-dialettale, non errore per *segno*. · «mesa» — scempia per geminata, oscillazione meridionale. · «fu sempre diuotissima» senza accento, accanto a «fù mesa» accentato nella stessa facciata: l'oscillazione si conserva. · L'iniziale del toponimo è **R** (verificata sull'originale).
 
 **cc. 4v-5r** — **Richiamo di parola intera.** Il *custos* di c. 4v porta «Gesù», parola non spezzata, e c. 5r riprende con «Gesù,». La carta precedente chiude su «di» e il nesso è dunque «di Gesù»: il richiamo anticipa l'intera parola seguente, non il compimento di un troncone, e la parola risulta scritta due volte. È un comportamento distinto dal richiamo di c. 1v (`<richiamo: cenzo>`, compimento di «Vin») e da quello di c. 3v (`<richiamo: Rigl:>`, abbreviazione del compimento). A livello A si conservano entrambe le occorrenze; a livello B il richiamo cade e «Gesù» resta una sola volta. · «fer / rero» — il cognome di san Vincenzo Ferrer è spezzato a fine riga e la prima sillaba è minuscola. · «à fondare, Colleggio e Casa» — virgola fra verbo e oggetto, anomala e conservata. · «essa compagnia» minuscolo a c. 5r accanto a «Compagnia di Gesù» maiuscolo a c. 4v: oscillazione nella medesima unità, conservata come «fu»/«fù» a cc. 3v-4r. · «Ignatio» con *I*, non «Ygnatio» (verificato sull'originale). · «Colleggio» con geminata; «perficione» con ‑ci‑, non «perfetione» né «perfezione» (verificati sull'originale): forma del testimone, come «segne». · «fuor delli primi», non «furo»; «le parenti» con articolo femminile. · Latinismi grafici conservati: «instituto», «concurso», «commune», «exortattioni», «aggiutare».
+
+**cc. 5v-6r** — **Il segno di a capo.** Questa mano segna con «=» la parola spezzata a fine riga: otto occorrenze nell'unità, nessuna nelle sei precedenti, dove il fenomeno era presente ma non era stato riconosciuto come segno. A fine riga la trascrizione lo rende con la barra attaccata e il TEI con `lb break="no"`; dentro il richiamo, dove non c'è cambio di riga che possa sostituirlo, resta vergato: `Bene=`. · **Richiami.** `disse` fra c. 5v e c. 6r è anticipazione piena di parola intera, come `Gesù`: la parola è scritta due volte e al livello A si conservano entrambe le occorrenze. Lo stesso vale ora per `Madre` fra c. 5r e c. 5v, che l'unità 6 aveva dovuto lasciare non classificato. `Bene=` resta non classificato finché la c. 6v non è trascritta. · «Iuenale Botero» — nome del gesuita, con *I* iniziale. · «Exaudilla Dio» — forma verbale con pronome enclitico, conservata. · Latinismi grafici conservati: «exercitij», «exa/minarse». · Nessuna abbreviazione, nessun titulus, nessun fenomeno genetico in tutta l'unità: è il primo tratto del testimone che ne sia privo.
 
 ## Regime editoriale del livello B
 
@@ -227,3 +236,36 @@ I tre difetti trovati dall'unità 6, in ordine di gravità:
 E un rilievo sulla garanzia **V6**, che tratta la non-delegabilità come esito valido. L'unità 6 mostra che **l'arresto ha un costo, e che il costo dipende dalla norma, non dalla cautela del modello**. Le due passate Claude si sono fermate in due punti diversi: K1 su `perficione`, dove il § 1 del prompt e la tabella N4 si contraddicono davvero, e K2 su `Padri Predicatori`, dove il criterio di N8 — «è la specificazione a individuare» — decide. **Entrambi gli arresti erano autorizzati** dal § 6, punto 8, che copre il caso «in cui applicare una regola richieda di violarne un'altra»: il secondo è un conflitto *apparente*, perché i due elenchi di N8 sembravano contraddirsi mentre il criterio della classe lo risolveva. Il primo arresto ha fatto emergere un difetto, il secondo ha restituito all'editore un lavoro già fatto. La riparazione non sta dunque nel chiedere al modello meno prudenza, ma nel **rendere visibile il criterio dove gli elenchi lo nascondono**: il Prompt B v2.3 lo scrive in N8, aggiunge in § 6 la verifica della gerarchia prima dell'arresto, e riformula R10 di conseguenza.
 
 Infine un dato che attraversa i due livelli. Lo stesso modello ha ridotto la geminata di `Colleggio` **due volte nella stessa unità**: al livello A leggendo dall'immagine (`A-044`) e al livello B applicando la norma (`B-012`), con due prompt diversi e in sessioni separate. Non è un errore di lettura né un errore di norma: è la stessa attesa che agisce due volte, su due compiti diversi, verso la stessa forma standard.
+
+### Livello A, unità cc. 5v-6r
+
+Cinque passate dalle stesse tre fonti dell'unità 6. 35 righe di testo e due richiami, 215 parole.
+
+| | divergenza interna fra le proprie passate | scostamenti dal testo validato |
+|---|---|---|
+| **Claude** | 8 | K1: 26 · K2: 23 |
+| **Gemini** | 13 | G1: 17 · G2: 14 |
+| **sessione primaria** | — (passata unica) | 5 |
+
+**Il numero della sessione primaria non è comparabile con gli altri, e va detto prima di leggerli.** Il testo validato è stato prodotto annotando la passata primaria: l'editore ha corretto ciò che vedeva su quel testo, mentre le altre quattro sono state confrontate meccanicamente con un testo ancorato a una di esse. I cinque luoghi misurano anche l'ancoraggio, non soltanto la qualità della lettura. Dal lotto seguente la validazione si conduce sulla matrice di collazione e non su una passata: è registrato in NORME_EMERGENTI.
+
+Depurato di questo, il dato che resta è l'inversione della stabilità. All'unità 6 la divergenza interna era Claude 0 e Gemini 3; qui è Claude 8 e Gemini 13. **È la terza unità di fila in cui la graduatoria cambia**, e conferma quanto rilevato al livello B dell'unità 6: la stabilità non è una proprietà del modello.
+
+#### Due errori che la collazione non può trovare
+
+In due luoghi **tutte e cinque** le passate hanno sbagliato, e nessuna ha segnalato un dubbio.
+
+| | tutte leggevano | è |
+|---|---|---|
+| c. 5v, r. 1 | `si ben` | **`sì ben`** |
+| c. 5v, r. 8 | `fù delle prime` | **`Fù delle prime`** |
+
+La collazione vede soltanto i disaccordi. Dove le fonti concordano nell'errore non produce alcun segnale, e il luogo attraversa la procedura senza nulla che lo distingua da un luogo corretto. **È il limite strutturale del metodo, non un difetto della sua esecuzione:** nessun numero di passate lo elimina, perché il consenso è precisamente ciò che il metodo misura. Lo trova soltanto l'originale.
+
+Il rilievo va letto insieme al suo opposto, registrato all'unità 6: là la maggioranza non produsse alcuna lezione falsa, qui due ne produce. Fra le due unità non è cambiato il numero delle fonti né il loro bias, è cambiata la natura del luogo — un accento e una maiuscola di inizio periodo, cioè due tratti minimi che un lettore esperto integra senza accorgersene, e che un modello normalizza nella stessa direzione per la stessa ragione.
+
+#### Il segno di a capo
+
+Il riscontro dell'editore ha annotato `(trascrizione: =)` su otto fine-riga, ed erano esattamente gli otto in cui la parola è spezzata. Il dato che ne esce non riguarda l'unità 7 soltanto: **il segno di a capo di questa mano è «=»**, e il profilo del testimone non lo registrava.
+
+La conseguenza immediata è sul richiamo. A fine riga il segno è sostituito dalla barra della trascrizione e dal `lb` del TEI; dentro `<richiamo: >` non c'è cambio di riga che possa sostituirlo, e il segno resta nella forma vergata: `Bene=`. **Nessuna delle quattro passate cieche lo aveva conservato** — due lo sopprimono, una lo legge come due punti, una lo stacca dalla parola — ma la lacuna è del Prompt A, che non lo prevede, non dei modelli.
