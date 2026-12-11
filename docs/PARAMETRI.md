@@ -1,6 +1,6 @@
 # Parametri dichiarati a priori
 
-**Protocollo:** v1.2 · **Parametri fissati il:** 2026-08-23 · **Stato:** attivo · **Ultima revisione redazionale:** 2026-12-05
+**Protocollo:** v1.2 · **Parametri fissati il:** 2026-08-23 · **Stato:** attivo · **Ultima revisione redazionale:** 2026-12-11
 
 > I valori di θ, N e K sono invariati dal 23 agosto 2026. Le revisioni successive a quella data riguardano gli strumenti dichiarati e la definizione operativa della metrica, non le soglie.
 
@@ -66,7 +66,7 @@ dei propri sei errori: una passata spesa per zero informazione, e il ramo «dete
 si rivela il ramo in cui l'errore stabile passa in silenzio. Nella stessa unità una terza fonte con bias
 **opposto** ha cambiato il quadro: con due fonti dai bias allineati la maggioranza semplice sbagliava in
 16 righe su 36 (unità 5), con tre fonti indipendenti non ha prodotto nessuna lezione falsa (8 giuste, 3
-in pareggio). **Due passate dello stesso modello che coincidono valgono come una sola osservazione:**
+in pareggio). **L'unità 7 precisa il limite di questa affermazione.** Lì le due passate cieche di Claude divergono in 8 luoghi e quelle di Gemini in 13: la coincidenza dell'unità 6 non era una proprietà del modello ma un fatto di quell'unità, e non si può contare su di essa né in un senso né nell'altro. Quel che segue vale dunque per le passate che coincidono, non per il loop in generale. **Due passate dello stesso modello che coincidono valgono come una sola osservazione:**
 quel che conta è l'indipendenza dei bias fra le fonti, non il numero delle ripetizioni. Il bias si
 inverte con il contesto — la sessione cieca regolarizza verso la lingua standard, quella informata verso
 l'idioletto del testimone — e il contesto non elimina il meccanismo, ne cambia il verso.
@@ -171,3 +171,65 @@ in sei righe su trentasei.
 - **Il lotto 2 è la ri-validazione prescritta da V3** sotto Prompt A v1.7 e Prompt B v2.3: è la sola prova
   che le correzioni emerse dal lotto 1 abbiano prodotto l'effetto.
 
+**Lotto 2: unità 7 chiusa al livello A (2026-12-11).** Prima unità del lotto, `cc. 5v-6r`, 215 parole,
+cinque passate da tre fonti sotto Prompt A v1.7. Esiti validati e committati in `data/trascrizioni/`,
+`tei/`, `profili/` e nel log: **17 righe, A-055…A-071**. La finestra N è a **2 facciate su 10: aperta**,
+e nessun verdetto di M4 è dovuto prima della sua chiusura. Il livello B dell'unità è **rinviato**, da
+eseguire in una sola passata per fonte su tutto il tratto arretrato.
+
+| classe | interventi | D sull'unità |
+|---|---|---|
+| `accentazione_errata` | 25 | 116,3 |
+| `maiuscola_minuscola_errata` | 10 | 46,5 |
+| `punteggiatura_errata` | 8 | 37,2 |
+| `unione_separazione_errata` | 7 | 32,6 |
+| `normalizzazione_indebita` | 4 | 18,6 |
+| `confusione_grafica` | 3 | 14,0 |
+| `omissione_testo` | 2 | 9,3 |
+| `caso_limite_testuale` | 1 | 4,7 |
+| **totale** | **60** | **279,1** |
+
+**Questo D non è comparabile con i 70,2 del lotto 1, e non va letto come un peggioramento.** Due ragioni,
+entrambe di misura e non di testo. La prima: il lotto 1 ha due fonti sulle unità 1-5 e tre sull'unità 6,
+l'unità 7 ne ha tre, e ogni fonte in più produce righe di log in più sullo stesso testo. La seconda, più
+seria: il denominatore di D è l'**intervento editoriale distinto**, ma il campo `LUOGO` delle righe
+dell'unità 7 porta grappoli di luoghi diversi per modello — `c. 5v, rr. 1-5, 8, 9, 15, 17 · c. 6r, rr. 14,
+15, 17` — e la deduplicazione su `LUOGO + TIPO_ERRORE + CORREZIONE_UMANA` non può fonderli. Il numeratore
+conta perciò gli errori dei modelli, non gli interventi dell'editore, e i due numeri non sono la stessa
+cosa. La correzione non è redazionale: richiede che il luogo sia `carta.riga` e non una stringa, cioè lo
+script di misura e la sorgente a riga che lo alimenta. **Fino ad allora il D per unità va usato per
+confrontare classi fra loro dentro la stessa unità, non unità fra loro.**
+
+Letto così, il dato che resta è la ripartizione: `accentazione_errata` da sola fa il 42% degli interventi,
+per una ragione sola e sistematica — una delle due passate Claude non ha trascritto **nessun** accento
+grave in tutta l'unità. È il genere di comportamento che il criterio (b) di ricalibrazione prevede, e va
+verificato sull'unità seguente prima di decidere se chiudere il lotto in anticipo.
+
+**Tre rilievi dell'unità 7 che toccano il metodo, non il testimone.**
+
+1. **La stabilità non è una proprietà del modello.** Divergenza interna: unità 6 Claude 0 e Gemini 3,
+   unità 7 Claude 8 e Gemini 13. Terza unità di fila in cui la graduatoria cambia.
+2. **Lo scostamento della sessione primaria non è comparabile con quello delle passate cieche** quando il
+   testo validato è prodotto annotando la primaria: l'editore corregge ciò che vede su quel testo, le
+   altre fonti sono confrontate meccanicamente con un testo ancorato a una di esse. Dal lotto seguente la
+   validazione si conduce sulla matrice di collazione.
+3. **La collazione non vede gli errori concordi.** A c. 5v tutte e cinque le passate hanno letto `si` per
+   `sì` e `fù` per `Fù`, senza che nessuna segnalasse un dubbio. Dove le fonti sbagliano nella stessa
+   direzione il metodo non produce alcun segnale, e il luogo attraversa la procedura indistinguibile da un
+   luogo corretto. **È un limite strutturale, non un difetto di esecuzione:** nessun valore di K lo
+   elimina, perché il consenso è ciò che il metodo misura. Lo trova soltanto l'originale, ed è una ragione
+   indipendente per cui la validazione dell'editore non è delegabile.
+
+**Una decisione aperta, con una conseguenza sui contatori.** L'unità 7 ha accertato che il segno di a capo
+di questa mano è `=`, e che dentro il richiamo il segno si conserva: `<richiamo: Bene=>`. Portarlo nel
+Prompt A introduce **un segno nuovo nel repertorio della diplomatica** — fino all'unità 6 nessun richiamo
+ne portava — e apre una classe d'errore che prima non poteva esistere, quella del segno soppresso, già
+registrata ad `A-060` e `A-068`. Per il criterio dichiarato nel paragrafo *Regola di modifica* questo **è
+un cambio di regime**, con azzeramento dei contatori e Prompt A **v2.0**, non v1.8.
+
+La lettura opposta è difendibile: il segno c'era già sulla carta e il prompt si limita a riconoscerlo,
+come le correzioni v1.5-v1.7. La differenza è che quelle rendevano visibile una norma senza aggiungere
+caratteri all'uscita, questa ne aggiunge uno. **La decisione spetta all'editore**, e va presa ora per una
+ragione pratica: la finestra è aperta su 2 facciate su 10, quindi l'azzeramento costa un'unità. Fra tre
+unità costerebbe un lotto. È esattamente il caso previsto dal paragrafo *Un caso da tenere d'occhio*, ed è
+stata la codifica TEI dell'unità 7 a farlo emergere — come quel paragrafo prevedeva.
