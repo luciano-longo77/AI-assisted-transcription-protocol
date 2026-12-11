@@ -1,4 +1,4 @@
-# Parametri dichiarati a priori
+ # Parametri dichiarati a priori
 
 **Protocollo:** v1.2 · **Parametri fissati il:** 2026-08-23 · **Stato:** attivo · **Ultima revisione redazionale:** 2026-12-11
 
@@ -168,12 +168,22 @@ in sei righe su trentasei.
   lavoro successivo più rapido del precedente. **Ipotesi da verificare sul lotto 2:** il profilo abbassa D
   nelle classi che copre — `maiuscola_minuscola_errata` e `accentazione_errata` in primo luogo, che sono
   le due peggiori del lotto 1 e le due le cui abitudini sono elencabili in anticipo.
+- **Il profilo sta fermo per tutta la durata del lotto, e contiene solo lotti chiusi.** È la condizione
+  perché l'ipotesi qui sopra sia verificabile: un profilo che cresca con le unità del lotto in corso
+  misura se stesso, e un profilo che contenga letture di facciate non validate immette nel prompt un
+  testo che nessuno ha controllato. Perciò il profilo dato ai prompt del lotto 2 è quello della finestra
+  del lotto 1, frontespizio–c. 5r, e si aggiorna alla chiusura del lotto, non durante. Entrambe le
+  violazioni erano presenti nel file il 2026-12-11 e sono state rimosse lo stesso giorno: attestazioni
+  delle cc. 5v–6r fra i dati del profilo, e due letture delle cc. 6v e 7v prese dalle passate cieche del
+  lotto 2.
 - **Il lotto 2 è la ri-validazione prescritta da V3** sotto Prompt A v1.7 e Prompt B v2.3: è la sola prova
   che le correzioni emerse dal lotto 1 abbiano prodotto l'effetto.
 
 **Lotto 2: unità 7 chiusa al livello A (2026-12-11).** Prima unità del lotto, `cc. 5v-6r`, 215 parole,
-cinque passate da tre fonti sotto Prompt A v1.7. Esiti validati e committati in `data/trascrizioni/`,
-`tei/`, `profili/` e nel log: **17 righe, A-055…A-071**. La finestra N è a **2 facciate su 10: aperta**,
+cinque passate da tre fonti sotto Prompt A v1.7. Misura e apparato sono acquisiti: **17 righe nel log,
+A-055…A-071**, più l'apparato e i rilievi di metodo in `data/trascrizioni/A31_note-editoriali.md`. Il
+**testo** dell'unità è invece tenuto fuori dall'edizione pubblicata, per la decisione registrata in fondo
+a questa sezione, e rientra alla chiusura del lotto. La finestra N è a **2 facciate su 10: aperta**,
 e nessun verdetto di M4 è dovuto prima della sua chiusura. Il livello B dell'unità è **rinviato**, da
 eseguire in una sola passata per fonte su tutto il tratto arretrato.
 
@@ -239,7 +249,25 @@ I contatori **non si azzerano** e la finestra del lotto 2 prosegue dalle 2 facci
 valida la regola generale del paragrafo *Un caso da tenere d'occhio*: un segno nuovo introdotto **nel
 corpo del testo** sarebbe un'altra cosa, e si valuterà caso per caso quando si presenti.
 
-Il fenomeno resta registrato dove è utile e dove non pesa sulla misura: nel profilo del testimone come
-abitudine della mano, nell'`editorialDecl` del TEI come dichiarazione di codifica, e nel log come classe
-d'errore (`A-060`, `A-068`) — che tale era già, perché sopprimere il segno viola la norma della forma
-vergata, non una norma introdotta oggi.
+Il fenomeno resta registrato dove è utile e dove non pesa sulla misura: nelle note editoriali come
+rilievo sulla mano, e nel log come classe d'errore (`A-060`, `A-068`) — che tale era già, perché
+sopprimere il segno viola la norma della forma vergata, non una norma introdotta oggi. **Non** nel
+profilo del testimone e **non** nell'`editorialDecl` del TEI, dove pure era stato scritto il
+2026-12-11: il segno è attestato soltanto nelle cc. 5v–6r, cioè fuori dal tratto pubblicato e dentro il
+tratto che il lotto 2 deve misurare. Vi rientra alla chiusura del lotto.
+
+**Il tratto pubblicato segue il livello B, non il livello A (deciso dall'editore, 2026-12-11).** I quattro
+file dell'edizione — `data/trascrizioni/A31_diplomatica.md`, `A31_interpretativa.md` e i due TEI — si
+fermano tutti a **c. 5r**, 10 facciate, la finestra chiusa del lotto 1. Il livello A dell'unità 7 era stato
+pubblicato fino a c. 6r il 2026-12-11 e lo stesso giorno è stato riportato a c. 5r.
+
+La ragione non è che quel testo sia dubbio: è validato. È che un'edizione i cui due livelli dichiarano
+tratti diversi obbliga chi la legge a ricostruire quale sia il tratto buono, e un profilo del testimone che
+segua il livello A anziché la finestra chiusa diventa inservibile come strumento di misura — che è il modo
+in cui il problema si è presentato.
+
+La regola che ne segue, valida dal lotto 2 in avanti: **il livello A può correre avanti nel lavoro, non
+nell'edizione.** Si trascrive, si valida, si misura, si registra nel log e nelle note unità per unità; il
+testo entra nei file pubblicati quando il livello B ha raggiunto la stessa facciata, e l'unità di
+pubblicazione è il lotto, non l'unità digitale. Il testo di un'unità validata ma non ancora pubblicata non
+è perduto: sta nella cronologia del repository, e il suo commit è nominato nel `CHANGELOG`.
