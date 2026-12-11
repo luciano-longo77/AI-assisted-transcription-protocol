@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corso di AI per le DH</title>
+<meta name="claude:search" content="Corso personale in otto moduli per imparare l'intelligenza artificiale da zero, con lezioni ed esercizi su un manoscritto palermitano di età moderna. Si leggono le lezioni, si svolgono esercizi con soluzioni nascoste, si segna l'avanzamento, si prova una simulazione di come un modello sceglie la parola successiva e si calcola il tasso d'errore fra due trascrizioni. Ha l'aspetto di un codice rubricato: bianco, blu lapislazzuli e rosso di rubrica. Simile a un syllabus universitario o a un manuale con esercizi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: studio personale, calmo e preciso, un manuale da lavorarci sopra
+   IDEA un codice rubricato: il corso è rilegato in fascicoli, le rubriche rosse segnano ciò che conta
+   PICTURE la macchina che continua una riga: token, candidati e probabilità, con la temperatura regolabile
+   COLOUR bianco carta, inchiostro #15161c, lapislazzuli #1f3a93 in campi pieni, rosso di rubrica #c8102e
+   TYPE Spectral per i titoli, Source Sans 3 per il testo
+   LAYOUT titolo e avanzamento; indice fisso; banda blu con la simulazione; mappa; fascicoli con numero a sinistra e testo a 70 caratteri; strumento CER; glossario */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1220);--ink:light-dark(#15161c,#e9eaf2);--mut:light-dark(#555a6b,#a6abc0);--lap:light-dark(#1f3a93,#16255e);--lapx:light-dark(#1f3a93,#9db3ff);--lapt:light-dark(#e9edf8,#1a2140);--rub:light-dark(#c8102e,#ff5a6e);--rule:light-dark(#d9dce6,#2b3150);--card:light-dark(#f6f7fb,#161a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);margin:0}
+a{color:var(--lapx)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:end}
+.lead{font-size:19px;max-width:62ch;margin:14px 0 0;color:var(--mut)}
+.prog{border-top:4px solid var(--ink);padding-top:12px}
+.prog b{font:700 clamp(40px,6vw,64px)/1 Spectral,serif;display:block}
+.bar{height:10px;background:var(--lapt);margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--rub);width:0;transition:width .4s}
+.small{font-size:14px;color:var(--mut)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--rule)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--lapt)}
+nav.toc a.done{color:var(--rub)}
+.blue{background:var(--lap);color:#fff}
+.blue .small{color:#c9d3f5}
+.blue h2{font-size:clamp(26px,3.4vw,34px);margin:0}
+.sim{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.line{font:500 clamp(22px,3vw,30px)/1.6 Spectral,serif;min-height:3.4em;margin:12px 0 18px}
+.tok{display:inline-block;border-bottom:3px solid #7f95dc;margin:0 1px;padding:0 1px}
+.tok.new{border-color:#ff8a99;background:rgba(255,255,255,.12)}
+.cands{display:grid;gap:8px;margin-top:8px}
+.cand{display:grid;grid-template-columns:8em minmax(0,1fr) 4em;gap:10px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;font:inherit;padding:8px 10px;min-height:44px;cursor:pointer;text-align:left}
+.cand:hover,.cand:focus-visible{background:rgba(255,255,255,.18);outline:2px solid #fff;outline-offset:1px}
+.cand .m{height:12px;background:#fff}
+.cand.top .m{background:#ff8a99}
+.cand span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{border-left:4px solid #ff8a99;padding:8px 14px;background:rgba(0,0,0,.18);margin-top:14px;min-height:5em}
+.ctr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.b:focus-visible{outline:3px solid var(--rub);outline-offset:2px}
+button.b:disabled{opacity:.45;cursor:default}
+input[type=range]{accent-color:#ff8a99;width:180px;height:44px}
+.map{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-top:4px solid var(--ink)}
+.map a{text-decoration:none;color:var(--ink);padding:12px 10px 14px;border-right:1px solid var(--rule);display:block}
+.map a:last-child{border-right:0}
+.map .n{font:700 34px/1 Spectral,serif;color:var(--lapx)}
+.map .done .n{color:var(--rub)}
+.map .t{font-size:15px;line-height:1.25;margin-top:6px;display:block}
+.map .w{font-size:13px;color:var(--mut)}
+.mod{display:grid;grid-template-columns:6em minmax(0,1fr);gap:clamp(16px,3vw,48px);border-top:1px solid var(--rule);padding-block:40px}
+.num{font:700 clamp(48px,7vw,88px)/.9 Spectral,serif;color:var(--lapx);position:sticky;top:76px;align-self:start}
+.mod.done .num{color:var(--rub)}
+.md{max-width:72ch}
+.md h1{font-size:clamp(30px,4vw,42px);margin:0 0 6px}
+.md h2{font-size:26px;margin:36px 0 10px;padding-top:12px;border-top:3px solid var(--ink)}
+.md h3{font-size:20px;margin:28px 0 8px;letter-spacing:0}
+.md blockquote{margin:16px 0;padding:0;font:italic 500 19px/1.45 Spectral,serif;color:var(--rub)}
+.md blockquote strong{font-style:normal}
+.md blockquote p{margin:0}
+.md code{font-size:.9em;background:var(--lapt);padding:1px 4px;overflow-wrap:anywhere}
+.md .tw{overflow-x:auto;margin:14px 0}
+.md table{border-collapse:collapse;font-size:15px;min-width:100%}
+.md th,.md td{border-bottom:1px solid var(--rule);padding:7px 10px 7px 0;text-align:left;vertical-align:top}
+.md th{border-bottom:2px solid var(--ink)}
+.md details{background:var(--card);margin:12px 0;padding:6px 14px}
+.md summary{cursor:pointer;font-weight:600;min-height:36px;padding-top:4px}
+.md details[open] summary{margin-bottom:6px}
+.md li{margin:3px 0}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:600;color:var(--rub)}
+.chk input{width:22px;height:22px;accent-color:var(--rub);flex:none}
+.end{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:24px;border-top:3px solid var(--ink);padding-top:8px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.tool label{font-weight:600;display:block;margin-bottom:4px}
+textarea{width:100%;min-height:130px;font:16px/1.5 "Source Sans 3",sans-serif;padding:10px;border:1px solid var(--mut);background:var(--bg);color:var(--ink)}
+textarea:focus-visible,input:focus-visible{outline:3px solid var(--rub);outline-offset:1px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
+.res div{border-top:3px solid var(--ink);padding-top:6px}
+.res b{display:block;font:700 clamp(28px,4vw,40px)/1.1 Spectral,serif;white-space:nowrap}
+.diff{font:17px/1.9 Spectral,serif;background:var(--card);padding:12px 14px;overflow-wrap:anywhere}
+.diff del{background:color-mix(in srgb,var(--rub) 22%,transparent);text-decoration:line-through}
+.diff ins{background:color-mix(in srgb,var(--lapx) 25%,transparent);text-decoration:none;border-bottom:2px solid var(--lapx)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:4px 32px}
+.gl div{border-top:1px solid var(--rule);padding:10px 0}
+.gl b{font-family:Spectral,serif;font-size:18px;color:var(--lapx)}
+@media(max-width:1000px){.map{grid-template-columns:repeat(5,minmax(0,1fr))}.map a:nth-child(5){border-right:0}}
+@media(max-width:720px){.top,.sim,.tool{grid-template-columns:minmax(0,1fr)}.mod{grid-template-columns:minmax(0,1fr);gap:4px}.num{position:static;font-size:44px}}
+@media(max-width:600px){.map{grid-template-columns:repeat(3,minmax(0,1fr))}.map a{border-right:0}.cand{grid-template-columns:6.5em minmax(0,1fr) 3.5em}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+<div>
+<h1>Intelligenza artificiale per le Digital Humanities, da zero</h1>
+<p class="lead">Otto moduli e un progetto finale, circa diciotto settimane a tre-quattro ore la settimana. Ogni lezione parte dai concetti e arriva al tuo lavoro: gli esercizi sono sulle carte di BCP 2 Qq A 31, sul log e sui prompt del protocollo.</p>
+</div>
+<div class="prog" aria-live="polite">
+<b id="pct">0%</b>
+<div class="bar"><i id="pbar"></i></div>
+<div class="small" id="ptxt"></div>
+<button class="b" id="reset" style="margin-top:10px">Azzera avanzamento</button>
+</div>
+</div></header>
+
+<nav class="toc" aria-label="Indice"><div class="scroll" id="toc"></div></nav>
+
+<section class="band blue" id="simulatore" aria-labelledby="simh"><div class="wrap sim">
+<div>
+<h2 id="simh">Come un modello linguistico continua una riga</h2>
+<p class="small">Il modello divide il testo in token e, a ogni passo, assegna una probabilità a ogni continuazione possibile. Scegli tu il prossimo token, oppure premi Passo successivo e lascia che il modello estragga secondo le probabilità. Serve per gli esercizi del modulo 2.</p>
+<div class="line" id="line"></div>
+<div class="ctr">
+<button class="b" id="step">Passo successivo</button>
+<button class="b" id="restart">Ricomincia</button>
+<label class="small" for="temp">Temperatura <b id="tv">1.0</b></label>
+<input type="range" id="temp" min="0.2" max="2" step="0.1" value="1">
+</div>
+</div>
+<div>
+<div class="small">Candidati per il prossimo token</div>
+<div class="cands" id="cands"></div>
+<div class="note" id="note"></div>
+<p class="small">Esempio didattico: riga e probabilità sono inventate per mostrare il meccanismo.</p>
+</div>
+</div></section>
+
+<section class="band" aria-label="Mappa del corso"><div class="wrap">
+<div class="map" id="map"></div>
+</div></section>
+
+<main class="band" style="padding-top:0"><div class="wrap" id="mods"></div></main>
+
+<section class="band" id="cer" style="background:var(--lapt)" aria-labelledby="cerh"><div class="wrap">
+<h2 id="cerh" style="font-size:clamp(26px,3.4vw,34px);margin:0 0 6px">Calcolatore di CER e WER</h2>
+<p class="small" style="max-width:70ch;margin:0 0 16px">Incolla la trascrizione di riferimento e la passata del modello. Il calcolo avviene solo in questa pagina. Lo stesso calcolo, da riga di comando e riga per riga, è in <code>corso/strumenti/cer.py</code>.</p>
+<div class="tool">
+<div><label for="rif">Riferimento (ground truth)</label><textarea id="rif">nelli primi anni della sua infancia / diede segne della futura Santità / che Dio ci hauea di dare.</textarea></div>
+<div><label for="pas">Passata del modello</label><textarea id="pas">nelli primi anni della sua infantia / diede segno della futura Santità / che Dio ci hauea da dare.</textarea></div>
+</div>
+<div class="ctr">
+<label class="chk" style="color:inherit"><input type="checkbox" id="obar" checked> Ignora barre di riga e di carta</label>
+<label class="chk" style="color:inherit"><input type="checkbox" id="omin"> Ignora maiuscole</label>
+</div>
+<div class="res" id="res"></div>
+<div class="diff" id="diff" aria-label="Differenze"></div>
+<p class="small">Barrato in rosso: presente nel riferimento, assente nella passata. Sottolineato in blu: aggiunto dalla passata. Esempio precaricato: esercizio 5.1.</p>
+</div></section>
+
+<section class="band" id="glossario" aria-labelledby="glh"><div class="wrap">
+<h2 id="glh" style="font-size:clamp(26px,3.4vw,34px);margin:0 0 12px">Glossario</h2>
+<div class="gl" id="gl"></div>
+</div></section>
+
+<footer class="band small" style="border-top:1px solid var(--rule)"><div class="wrap">L'avanzamento resta solo nel browser in cui spunti le caselle. Questa pagina è generata dai file Markdown in <code>corso/moduli/</code> con <code>corso/strumenti/build.py</code>: per cambiare il corso si modificano quei file, non la pagina. Markdown reso con marked (licenza MIT).</div></footer>
+
+<script>/*MARKED*/</script>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+{
+const D=JSON.parse(document.getElementById("data").textContent);
+const G=[["Token","Frammento di testo che il modello tratta come unità: una parola, una sillaba, un segno. Le forme rare sono spezzate in più token."],["Embedding","Rappresentazione di un token come elenco di numeri; token d'uso simile hanno numeri vicini."],["Transformer","Architettura del 2017 su cui si basano gli LLM: ogni token pesa tutti gli altri del contesto."],["Prior","L'aspettativa che il modello porta dall'addestramento: quali forme sono probabili prima di guardare il documento."],["Temperatura","Parametro che rende la scelta del token più prevedibile (bassa) o più varia (alta)."],["Allucinazione","Testo plausibile ma assente dalla fonte: il token «me», la lacuna riempita con «in»."],["Regolarizzazione","Errore sicuro e concorde: il modello scrive la forma attesa invece di quella vergata (fù per fu, segno per segne)."],["HTR","Riconoscimento della scrittura a mano: dalla riga di manoscritto alla sequenza di caratteri."],["Ground truth","Trascrizione di riferimento fatta e controllata da una persona, contro cui si misura la macchina."],["CER e WER","Errori di carattere e di parola (sostituzioni, cancellazioni, inserzioni) divisi per la lunghezza del riferimento."],["Densità di intervento","Metrica del protocollo: interventi dell'editore ogni mille parole, con soglia θ = 5 fissata a priori."],["Loop K","Numero di passate ripetute per modello e unità, per misurare il non-determinismo."],["Stabilità e accuratezza","Ripetere lo stesso output (stabilità) non significa produrre quello giusto (accuratezza)."],["Non delegabile","Caso che eccede la delega al modello: si marca e torna all'editore. È un esito valido (V6)."],["Prompt","La forma eseguibile della norma: istruzioni versionate date al modello."],["Agente","Modello che lavora in un ciclo usando strumenti: legge file, esegue comandi, scrive risultati."],["Skill","Pacchetto di istruzioni, ed eventualmente script, che un agente carica per un compito."],["TEI","Standard XML per la codifica dei testi nelle scienze umane."],["Richiamo (custos)","Parola o sillaba al piede della carta che anticipa l'inizio della seguente; in TEI fw type=\"catch\"."],["NER","Riconoscimento di persone, luoghi e istituzioni in un testo."]];
+const S=[
+{p:["Et"," così"],c:[[" l'",3.1],[" la",2.6],[" il",.5],[" per",.2]],n:"Il modello ha visto molti testi religiosi: dopo «così» un articolo è quasi certo."},
+{c:[["anima",3.4],["alma",1.8],["huomo",.6],["Signore",.4]],n:"«alma» è una forma antica plausibile ma meno frequente nei dati: perde."},
+{c:[[" entra",2.4],[" se",1.6],[" va",1.3],[" è",1]],n:"Più contesto restringe le scelte: il verbo è guidato dalle frasi viste in addestramento."},
+{c:[[" nel",3],[" in",1.9],[" dentro",1],[" nello",.2]],n:""},
+{c:[[" primo",2.6],[" castello",2.4],[" suo",1.1],[" cuore",.9]],n:"Due candidati quasi alla pari: qui la temperatura conta molto."},
+{c:[[" appartamento",2.2],[" giorno",1.4],[" grado",1.4],[" luogo",1.2]],n:""},
+{c:[[" e",2.9],[" et",2.3],[",",1.8],[".",1]],n:"Il punto critico. Il manoscritto ha «et», ma il modello preferisce la forma moderna «e». In una trascrizione diplomatica è un errore: la probabilità segue l'uso di oggi, non il testo."},
+{c:[[" vede",2.1],[" trova",2],[" comincia",1.4],[" sente",1.1]],n:"Fine dell'esempio: da qui il modello continuerebbe, un token alla volta."}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={};try{st=JSON.parse(localStorage.getItem("corsoAI2")||"{}")}catch(e){st={}}
+const save=()=>{try{localStorage.setItem("corsoAI2",JSON.stringify(st))}catch(e){}};
+const md=s=>window.marked?marked.parse(s):"<pre>"+esc(s)+"</pre>";
+const short=t=>t.replace(/^\d+\.\s*/,"").replace(/^Progetto finale:.*/,"Progetto finale");
+$("mods").innerHTML=D.map((m,i)=>`<article class="mod" id="f${i+1}" data-i="${i}"><div class="num">${i<8?i+1:"P"}</div><div class="md">${md(m.md)}<div class="end">${i<8?`<label class="chk"><input type="checkbox" data-k="${i}-let"> Letture fatte</label><label class="chk"><input type="checkbox" data-k="${i}-auto"> Autoverifica superata</label>`:`<label class="chk"><input type="checkbox" data-k="${i}-fine"> Progetto consegnato</label>`}</div></div></article>`).join("");
+document.querySelectorAll(".md h1").forEach(h=>{h.textContent=h.textContent.replace(/^\d+\.\s*/,"")});
+document.querySelectorAll(".md table").forEach(t=>{const w=document.createElement("div");w.className="tw";t.parentNode.insertBefore(w,t);w.appendChild(t)});
+document.querySelectorAll(".md a[href^='http']").forEach(a=>{a.target="_blank";a.rel="noopener"});
+document.querySelectorAll(".mod").forEach(art=>{const i=art.dataset.i;let n=0;art.querySelectorAll(".md h3").forEach(h=>{if(/^Esercizio/.test(h.textContent)){n++;const l=document.createElement("label");l.className="chk";l.innerHTML=`<input type="checkbox" data-k="${i}-e${n}"> Fatto`;h.after(l)}})});
+const boxes=[...document.querySelectorAll("input[data-k]")];
+$("gl").innerHTML=G.map(g=>`<div><b>${esc(g[0])}</b><br>${esc(g[1])}</div>`).join("");
+function modState(i){const b=boxes.filter(x=>x.dataset.k.split("-")[0]==i);return[b.filter(x=>st[x.dataset.k]).length,b.length]}
+function render(){
+  const n=boxes.filter(b=>st[b.dataset.k]).length,p=Math.round(n/boxes.length*100);
+  $("pct").textContent=p+"%";$("pbar").style.width=p+"%";$("ptxt").textContent=`${n} di ${boxes.length} tappe completate`;
+  $("map").innerHTML=D.map((m,i)=>{const[a,t]=modState(i);return `<a href="#f${i+1}" class="${a==t?"done":""}"><span class="n">${i<8?i+1:"P"}</span><span class="t">${esc(short(m.title))}</span><span class="w">${a}/${t} · ${esc(m.durata)}</span></a>`}).join("");
+  $("toc").innerHTML=`<a href="#simulatore">Simulatore</a>`+D.map((m,i)=>{const[a,t]=modState(i);return `<a href="#f${i+1}" class="${a==t?"done":""}">${i<8?(i+1)+". ":""}${esc(short(m.title))}</a>`}).join("")+`<a href="#cer">Calcolatore CER</a><a href="#glossario">Glossario</a>`;
+  document.querySelectorAll(".mod").forEach(el=>{const[a,t]=modState(el.dataset.i);el.classList.toggle("done",a==t)});
+  boxes.forEach(c=>c.checked=!!st[c.dataset.k]);
+}
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st[k]=e.target.checked;save();render()});
+$("reset").addEventListener("click",()=>{const r=$("reset");if(r.dataset.sure){st={};save();render();r.textContent="Azzera avanzamento";delete r.dataset.sure}else{r.dataset.sure=1;r.textContent="Conferma: azzera tutto"}});
+render();
+let toks=[],stp=0,T=1;
+const probs=c=>{const e=c.map(x=>Math.exp(x[1]/T)),s=e.reduce((a,b)=>a+b,0);return c.map((x,i)=>[x[0],e[i]/s])};
+function draw(){
+  $("line").innerHTML=toks.map((t,i)=>`<span class="tok${i==toks.length-1&&stp>0?" new":""}">${esc(t).replace(/ /g,"&nbsp;")}</span>`).join("");
+  if(stp>=S.length){$("cands").innerHTML="";$("note").textContent=S[S.length-1].n;$("step").disabled=true;return}
+  $("step").disabled=false;
+  const p=probs(S[stp].c),mx=Math.max(...p.map(x=>x[1]));
+  $("cands").innerHTML=p.map((x,i)=>`<button class="cand${x[1]==mx?" top":""}" data-c="${i}"><span>«${esc(x[0].trim())}»</span><span class="m" style="width:${(x[1]*100).toFixed(1)}%"></span><span>${(x[1]*100).toFixed(0)}%</span></button>`).join("");
+  $("note").textContent=S[stp].n||(stp>0&&S[stp-1].n)||"Scegli un candidato o premi Passo successivo.";
+}
+const pick=i=>{toks.push(S[stp].c[i][0]);stp++;draw()};
+const start=()=>{toks=[...S[0].p];stp=0;draw()};
+$("cands").addEventListener("click",e=>{const b=e.target.closest(".cand");if(b)pick(+b.dataset.c)});
+$("step").addEventListener("click",()=>{if(stp>=S.length)return;const p=probs(S[stp].c);let i=0;if(T<=.35){i=p.reduce((a,x,j)=>x[1]>p[a][1]?j:a,0)}else{let r=Math.random();for(;i<p.length-1;i++){r-=p[i][1];if(r<=0)break}}pick(i)});
+$("restart").addEventListener("click",start);
+$("temp").addEventListener("input",e=>{T=+e.target.value;$("tv").textContent=T.toFixed(1);draw()});
+start();
+function norm(t){t=t.normalize("NFC");if($("obar").checked){t=t.replace(/\s*\/\/\s*\(c\.[^)]*\)\s*/g," ").replace(/\s+\/\s+/g," ").replace(/\//g,"")}if($("omin").checked)t=t.toLowerCase();return t.replace(/\s+/g," ").trim()}
+function align(a,b){const n=a.length,m=b.length,d=Array.from({length:n+1},(_,i)=>{const r=new Uint32Array(m+1);r[0]=i;return r});for(let j=0;j<=m;j++)d[0][j]=j;for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));const ops=[];let i=n,j=m,S=0,De=0,I=0;while(i>0||j>0){if(i>0&&j>0&&d[i][j]===d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){if(a[i-1]===b[j-1])ops.push(["=",a[i-1]]);else{ops.push(["s",a[i-1],b[j-1]]);S++}i--;j--}else if(i>0&&d[i][j]===d[i-1][j]+1){ops.push(["d",a[i-1]]);De++;i--}else{ops.push(["i",b[j-1]]);I++;j--}}return{ops:ops.reverse(),S,D:De,I,dist:d[n][m]}}
+function cer(){
+  const a=norm($("rif").value),b=norm($("pas").value);
+  if(!a){$("res").innerHTML="";$("diff").textContent="Incolla un testo di riferimento.";return}
+  if(a.length*b.length>4e6){$("res").innerHTML="";$("diff").textContent="Testi troppo lunghi per il calcolo nel browser: usa cer.py.";return}
+  const c=align([...a],[...b]),w=align(a.split(" "),b.split(" "));
+  const pc=v=>(v*100).toLocaleString("it-IT",{maximumFractionDigits:1})+"%";
+  $("res").innerHTML=`<div><span class="small">CER</span><b>${pc(c.dist/[...a].length)}</b></div><div><span class="small">WER</span><b>${pc(w.dist/a.split(" ").length)}</b></div><div><span class="small">Sostituzioni</span><b>${c.S}</b></div><div><span class="small">Cancellazioni</span><b>${c.D}</b></div><div><span class="small">Inserzioni</span><b>${c.I}</b></div><div><span class="small">Caratteri del riferimento</span><b>${[...a].length}</b></div>`;
+  $("diff").innerHTML=c.ops.map(o=>o[0]=="="?esc(o[1]):o[0]=="s"?`<del>${esc(o[1])}</del><ins>${esc(o[2])}</ins>`:o[0]=="d"?`<del>${esc(o[1])}</del>`:`<ins>${esc(o[1])}</ins>`).join("");
+}
+["rif","pas","obar","omin"].forEach(id=>$(id).addEventListener("input",cer));
+cer();
+}
+</script>
+</body>
+</html>
