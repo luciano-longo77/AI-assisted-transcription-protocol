@@ -1,0 +1,75 @@
+# Rigenera l'edizione dalle sorgenti, a ogni modifica delle sorgenti.
+#
+# Le sorgenti sono carte/, norma/ e decisioni/: quelle si modificano a mano.
+# Il TEI in tei/ è GENERATO: non si modifica a mano, perché la prima
+# rigenerazione lo riscriverebbe sopra. Per cambiare il testo si cambia la
+# carta in carte/; per cambiare la prosa dell'intestazione si cambia
+# norma/A31-teiHeader.xml.
+#
+# Questo workflow SCRIVE nel repository: committa i file generati quando
+# differiscono da quelli presenti. Scrive solo dentro tei/, mai sulle
+# sorgenti. Ogni scrittura è un commit visibile, firmato github-actions,
+# che si può annullare. Per fermarlo: scheda Actions -> «Genera l'edizione»
+# -> «...» -> Disable workflow.
+#
+# Il commit automatico non fa ripartire il workflow, perché tei/ non è fra
+# i percorsi che lo attivano.
+
+name: Genera l'edizione
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'carte/**'
+      - 'norma/**'
+      - 'decisioni/**'
+      - 'scripts/genera.py'
+      - '.github/workflows/genera-edizione.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: genera-edizione
+  cancel-in-progress: false
+
+jobs:
+  genera:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Prepara Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Genera il TEI diplomatico
+        run: python3 scripts/genera.py . A31 tei/A31_diplomatica.xml
+
+      - name: Controlla che sia ben formato
+        run: |
+          python3 - <<'PY'
+          import xml.dom.minidom, sys
+          try:
+              xml.dom.minidom.parse('tei/A31_diplomatica.xml')
+              print('tei/A31_diplomatica.xml: ben formato')
+          except Exception as e:
+              sys.exit(f'XML non ben formato: {e}')
+          PY
+
+      - name: Committa se qualcosa è cambiato
+        run: |
+          if [ -z "$(git status --porcelain tei/)" ]; then
+            echo "Nessuna differenza: l'edizione corrisponde gia alle sorgenti."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tei/
+          git commit -m "Rigenera l'edizione dalle sorgenti"
+          git push
+          echo "Edizione rigenerata e committata."
