@@ -1,0 +1,172 @@
+{
+ "divisioni": [
+  {
+   "prima_di": "frontespizio",
+   "tipo": "frontespizio",
+   "n": null
+  },
+  {
+   "prima_di": "1r",
+   "tipo": "vita",
+   "n": null
+  },
+  {
+   "prima_di": "1r",
+   "tipo": "capitolo",
+   "n": "1"
+  }
+ ],
+ "blocchi": {
+  "frontespizio": {
+   "blocchi": [
+    [
+     0,
+     "ab"
+    ]
+   ],
+   "divisioni": [
+    [
+     0,
+     "frontespizio|"
+    ]
+   ],
+   "richiamo": null
+  },
+  "001r": {
+   "blocchi": [
+    [
+     0,
+     "head"
+    ],
+    [
+     3,
+     "head type=\"rubrica\""
+    ],
+    [
+     8,
+     "p"
+    ]
+   ],
+   "divisioni": [
+    [
+     0,
+     "capitolo|1"
+    ],
+    [
+     16,
+     "vita|"
+    ]
+   ],
+   "richiamo": "si"
+  },
+  "001v": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "cenzo"
+  },
+  "002r": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "Croce."
+  },
+  "002v": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "dell'"
+  },
+  "003r": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "trien"
+  },
+  "003v": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "Rigl:"
+  },
+  "004r": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "Monas:"
+  },
+  "004v": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "Gesù"
+  },
+  "005r": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "Madre"
+  }
+ },
+ "ordine": [
+  "frontespizio",
+  "001r",
+  "001v",
+  "002r",
+  "002v",
+  "003r",
+  "003v",
+  "004r",
+  "004v",
+  "005r"
+ ],
+ "pb": {
+  "frontespizio": "frontespizio",
+  "001r": "1r",
+  "001v": "1v",
+  "002r": "2r",
+  "002v": "2v",
+  "003r": "3r",
+  "003v": "3v",
+  "004r": "4r",
+  "004v": "4v",
+  "005r": "5r"
+ },
+ "chiudi_prima_di": {
+  "1r": [
+   "frontespizio"
+  ]
+ }
+}
