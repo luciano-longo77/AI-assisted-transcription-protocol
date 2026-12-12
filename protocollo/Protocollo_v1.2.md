@@ -35,7 +35,7 @@ La trascrizione interpretativa dei manoscritti costituisce una delle fasi più o
 
 L'obiettivo del lavoro non è dimostrare che l'intelligenza artificiale possa "aiutare" la trascrizione in senso generico, né produrre testi automaticamente normalizzati, ma formalizzare un workflow filologico controllato in cui uno o più Large Language Model operano come acceleratori e stabilizzatori delle decisioni editoriali ricorrenti, sotto supervisione umana esplicita. Il modello si fonda sulla distinzione tra trascrizione diplomatica e interpretativa, sull'esplicitazione preventiva del regime editoriale e su una procedura iterativa che consente di osservare quando e in che misura tali decisioni risultano delegabili.
 
-Il modello è stato applicato in via sperimentale a un primo campione — un manoscritto omogeneo per periodo e funzione, trascritto ai due livelli e con due modelli distinti — sotto un regime editoriale che la norma oggi vigente ha successivamente precisato; il disegno prevede l'estensione a un secondo testimone, materialmente differenziato, come banco di trasferibilità. Quella prima applicazione indica che è possibile ridurre la ridondanza decisionale e i costi cognitivi dell'editing senza trasferire l'autorità editoriale alla macchina, e ha prodotto il risultato che qui si consegna: non un testo finale né un gold standard, ma un protocollo replicabile, verificabile e trasferibile, pensato come fase preparatoria alla codifica TEI e come fondamento metodologico per progetti di ampia scala, come AURORA.
+Il modello è stato applicato in via sperimentale a un primo campione, un manoscritto omogeneo per periodo e funzione, trascritto ai due livelli e con due modelli distinti, sotto un regime editoriale che la norma oggi vigente ha successivamente precisato; il disegno prevede l'estensione a un secondo testimone, materialmente differenziato, come banco di trasferibilità. Quella prima applicazione indica che è possibile ridurre la ridondanza decisionale e i costi cognitivi dell'editing senza trasferire l'autorità editoriale alla macchina, e ha prodotto il risultato che qui si consegna: non un testo finale né un gold standard, ma un protocollo replicabile, verificabile e trasferibile, pensato come fase preparatoria alla codifica TEI e come fondamento metodologico per progetti di ampia scala, come AURORA.
 
 ## 1. Introduzione. Trascrizione interpretativa: un problema pratico, metodologico e scalare
 
@@ -49,7 +49,7 @@ Il presente lavoro nasce da una constatazione pratica: in contesti in cui è nec
 
 ## 2. Dall'editing assistito al modello editoriale operativo
 
-Le pratiche di editing assistito attualmente diffuse nelle Digital Humanities — inclusi ambienti di trascrizione, strumenti HTR e supporti alla marcatura TEI — condividono un presupposto implicito: il regime editoriale è già noto, stabilizzato e condiviso. L'assistenza tecnologica interviene per accelerare l'esecuzione di tale regime, non per metterlo in discussione o verificarne la coerenza. In questo quadro la tecnologia riduce il tempo di digitazione, segnala incongruenze formali e applica normalizzazioni predefinite.
+Le pratiche di editing assistito attualmente diffuse nelle Digital Humanities, inclusi ambienti di trascrizione, strumenti HTR e supporti alla marcatura TEI, condividono un presupposto implicito: il regime editoriale è già noto, stabilizzato e condiviso. L'assistenza tecnologica interviene per accelerare l'esecuzione di tale regime, non per metterlo in discussione o verificarne la coerenza. In questo quadro la tecnologia riduce il tempo di digitazione, segnala incongruenze formali e applica normalizzazioni predefinite.
 
 Ciò che rimane fuori campo è la norma editoriale stessa, che continua a operare come sapere tacito e personale. Il contributo di questo lavoro consiste nello spostare il focus: non l'AI che trascrive, ma il metodo editoriale che governa l'uso dell'AI. In questa prospettiva, il regime editoriale non è il punto di partenza non problematizzato, ma l'oggetto da formalizzare, trasferire e testare. L'intelligenza artificiale viene utilizzata non come soggetto decisionale, ma come strumento di stress test epistemico, capace di rendere visibili incoerenze, limiti e zone di stabilità del metodo umano.
 
@@ -61,19 +61,19 @@ La v1.2 non modifica principi, metrica, garanzie né lo schema del log rispetto 
 
 ### Principi
 
-- **P1 — Separazione dei livelli.** Diplomatica (A) e interpretativa (B) tenute distinte; ogni evento è attribuito a un livello.
-- **P2 — Norma prima dell'automazione.** Il regime editoriale è esplicitato prima dell'AI e tradotto in prompt.
-- **P3 — Autorità umana sulla norma.** Le decisioni del livello B restano all'editore; l'AI propone, l'editore dispone.
-- **P4 — Ogni intervento è un dato.** Ogni scostamento tra output di un modello e forma accolta è registrato nel log, per ciascun modello, non assorbito.
-- **P5 — AI come stress-test, non decisore.** I modelli servono a rendere visibili incoerenze, limiti e zone di stabilità del metodo umano.
-- **P6 — Tracciabilità e reversibilità.** Ogni trasformazione è documentata e, ove possibile, reversibile (es. scioglimento diplomatico fra parentesi tonde).
+- **P1 - Separazione dei livelli.** Diplomatica (A) e interpretativa (B) tenute distinte; ogni evento è attribuito a un livello.
+- **P2 - Norma prima dell'automazione.** Il regime editoriale è esplicitato prima dell'AI e tradotto in prompt.
+- **P3 - Autorità umana sulla norma.** Le decisioni del livello B restano all'editore; l'AI propone, l'editore dispone.
+- **P4 - Ogni intervento è un dato.** Ogni scostamento tra output di un modello e forma accolta è registrato nel log, per ciascun modello, non assorbito.
+- **P5 - AI come stress-test, non decisore.** I modelli servono a rendere visibili incoerenze, limiti e zone di stabilità del metodo umano.
+- **P6 - Tracciabilità e reversibilità.** Ogni trasformazione è documentata e, ove possibile, reversibile (es. scioglimento diplomatico fra parentesi tonde).
 
 ### Modalità e procedura
 
 - **Modalità generativa da zero.** Il protocollo si esegue come se non esistessero trascrizioni pregresse: i modelli producono la trascrizione. Una trascrizione preesistente può solo accelerare la validazione umana, senza sostituire o saltare alcuno step.
 - **Disegno comparativo a due modelli.** Ogni unità è processata da due modelli distinti (Gemini e Claude), ai due livelli A e B, in modo da osservare e confrontare il comportamento di ciascuno.
 
-**Unità digitale.** L'unità di lavorazione è l'**immagine**, cioè la coppia di facciate affacciate del manoscritto aperto — per esempio `cc. 9v-10r`, che insiste su due carte. È l'unità che si dà in pasto al modello, quella su cui si ripete il loop K e quella che si registra in COPERTURA.
+**Unità digitale.** L'unità di lavorazione è l'**immagine**, cioè la coppia di facciate affacciate del manoscritto aperto, per esempio `cc. 9v-10r`, che insiste su due carte. È l'unità che si dà in pasto al modello, quella su cui si ripete il loop K e quella che si registra in COPERTURA.
 
 L'unità di **misura** è invece la **facciata**, perché due immagini contigue condividono una carta (`cc. 9v-10r` e `cc. 10v-11r` hanno in comune la carta 10) e il conteggio per carta si sovrapporrebbe. Il denominatore in parole si conta per facciata, e la finestra di stabilizzazione si esprime in facciate: **N = 10 facciate consecutive**, cioè cinque unità.
 
@@ -104,20 +104,20 @@ Procedura, per ogni unità digitale:
 
 ### Metrica e criterio di stabilizzazione
 
-- **M1 — Denominatore obbligatorio.** Foglio COPERTURA con testimone, riferimento, numero di parole/token e data per ogni unità.
-- **M2 — Densità di intervento.** D = interventi ÷ (parole/1000), sul totale, per classe di TIPO_ERRORE e per modello, su finestre progressive.
-- **M3 — Soglia dichiarata a priori.** La soglia θ (es. 5 interventi/1000 parole) è fissata prima della sperimentazione.
-- **M4 — Criterio.** Una classe è stabilizzata quando D ≤ θ per N facciate consecutive **senza intervento sistematico**; altrimenti è ricorrente. È **sistematico** l'intervento che ricorre nella finestra su più unità con la stessa causa e la stessa correzione. Un'occorrenza isolata non lo è, quale che ne sia la gravità: il caso singolo grave si tratta in apparato, non nella misura. Le due condizioni sono congiuntive: finché un intervento sistematico persiste la classe resta ricorrente anche con D sotto soglia, perché una soglia rispettata per accumulo di casi fra loro diversi non equivale a un fenomeno assestato.
+- **M1 - Denominatore obbligatorio.** Foglio COPERTURA con testimone, riferimento, numero di parole/token e data per ogni unità.
+- **M2 - Densità di intervento.** D = interventi ÷ (parole/1000), sul totale, per classe di TIPO_ERRORE e per modello, su finestre progressive.
+- **M3 - Soglia dichiarata a priori.** La soglia θ (es. 5 interventi/1000 parole) è fissata prima della sperimentazione.
+- **M4 - Criterio.** Una classe è stabilizzata quando D ≤ θ per N facciate consecutive **senza intervento sistematico**; altrimenti è ricorrente. È **sistematico** l'intervento che ricorre nella finestra su più unità con la stessa causa e la stessa correzione. Un'occorrenza isolata non lo è, quale che ne sia la gravità: il caso singolo grave si tratta in apparato, non nella misura. Le due condizioni sono congiuntive: finché un intervento sistematico persiste la classe resta ricorrente anche con D sotto soglia, perché una soglia rispettata per accumulo di casi fra loro diversi non equivale a un fenomeno assestato.
 
 ### Garanzie di validità e affidabilità
 
-- **V1 — Dichiarazione dell'ambiente.** Per ciascun modello: nome, versione, skill/prompt versionati e parametri di decodifica usati, con data.
-- **V2 — Affidabilità inter-annotatore.** Un campione è codificato in cieco da un secondo occhio, con misura di accordo.
-- **V3 — Controllo della vigilanza calante.** Un tratto dichiarato stabilizzato è ri-validato a freddo.
-- **V4 — Baseline.** Un sotto-campione è trascritto in condizione di controllo (manuale, o HTR + manuale) per quantificare il guadagno.
-- **V5 — Terminologia dell'evento.** A livello B si registra 'intervento' (scostamento dalla norma), non 'errore' oggettivo; a livello A l'errore paleografico resta oggettivo.
-- **V6 — Non-delegabilità come esito valido.** I casi che eccedono la delega si marcano `non_delegabile`: risultati positivi che mappano il confine del metodo.
-- **V7 — Controllo del non-determinismo del modello.** Il loop di ripetizioni e la forma di consenso quantificano la variabilità di ciascun modello, rendendola un dato dichiarato.
+- **V1 - Dichiarazione dell'ambiente.** Per ciascun modello: nome, versione, skill/prompt versionati e parametri di decodifica usati, con data.
+- **V2 - Affidabilità inter-annotatore.** Un campione è codificato in cieco da un secondo occhio, con misura di accordo.
+- **V3 - Controllo della vigilanza calante.** Un tratto dichiarato stabilizzato è ri-validato a freddo.
+- **V4 - Baseline.** Un sotto-campione è trascritto in condizione di controllo (manuale, o HTR + manuale) per quantificare il guadagno.
+- **V5 - Terminologia dell'evento.** A livello B si registra 'intervento' (scostamento dalla norma), non 'errore' oggettivo; a livello A l'errore paleografico resta oggettivo.
+- **V6 - Non-delegabilità come esito valido.** I casi che eccedono la delega si marcano `non_delegabile`: risultati positivi che mappano il confine del metodo.
+- **V7 - Controllo del non-determinismo del modello.** Il loop di ripetizioni e la forma di consenso quantificano la variabilità di ciascun modello, rendendola un dato dichiarato.
 
 ### Riproducibilità (FAIR)
 
@@ -134,13 +134,13 @@ Il perimetro sperimentale di questo studio è volutamente ristretto. Il workflow
 
 - **Corpus di prova esterno** – testimoni eterogenei per mano, periodo e area linguistica, estranei al corpus su cui il protocollo è stato costruito. Servono a separare ciò che è norma del metodo da ciò che è abitudine di un singolo testimone: una norma formalizzata su A 31 e verificata soltanto su A 31 non è distinguibile da una descrizione di A 31. **Stato: individuato, non applicato.** L'identificazione dei testimoni e l'ampiezza del campione per ciascuno sono da fissare prima dell'esecuzione.
 
-Su ciascun manoscritto la sperimentazione non procede in modo integrale, ma su un campione stratificato — un tratto iniziale di rodaggio, un tratto a regime e alcune carte-limite — sufficiente a osservare la curva di stabilizzazione e i suoi eventuali punti di arresto. L'estensione al resto del corpus omogeneo — tra cui *Il Castello dell'Anima* (2Qq E 29), gli *Effetti del divino amore* (2Qq F 25), il *Dialogo fra l'Anima e l'Angelo Custode* (3Qq B 151) e il quaderno a stratificazione genetica BCRS 3Qq D 69 — è demandata a una fase successiva.
+Su ciascun manoscritto la sperimentazione non procede in modo integrale, ma su un campione stratificato, un tratto iniziale di rodaggio, un tratto a regime e alcune carte-limite, sufficiente a osservare la curva di stabilizzazione e i suoi eventuali punti di arresto. L'estensione al resto del corpus omogeneo, tra cui *Il Castello dell'Anima* (2Qq E 29), gli *Effetti del divino amore* (2Qq F 25), il *Dialogo fra l'Anima e l'Angelo Custode* (3Qq B 151) e il quaderno a stratificazione genetica BCRS 3Qq D 69, è demandata a una fase successiva.
 
 ## 5. Ipotesi da verificare sui campioni
 
 Questa sezione registra le **previsioni formulate prima dei dati**, non risultati già ottenuti: è la loro dichiarazione anticipata a renderle falsificabili. L'analisi del log sui campioni è disegnata per metterne alla prova tre, distinte per modello. Dove una previsione riguarda il confronto fra i due testimoni, la verifica resta subordinata all'applicazione su B 49, non ancora eseguita (§ 4).
 
-Primo, nei tratti più regolari — segnatamente in A 31 — ci si attende una riduzione rapida della ridondanza decisionale: abbreviazioni e oscillazioni già chiarite tendono a stabilizzarsi dopo poche iterazioni, riducendo l'intervento umano sistematico.
+Primo, nei tratti più regolari, segnatamente in A 31, ci si attende una riduzione rapida della ridondanza decisionale: abbreviazioni e oscillazioni già chiarite tendono a stabilizzarsi dopo poche iterazioni, riducendo l'intervento umano sistematico.
 
 > **Esito sul lotto 1 (10 facciate, chiuso il 5 dicembre 2026): previsione non confermata.** Al termine di una finestra N completa **nessuna classe risulta stabilizzata**, a nessuno dei due livelli: la colonna `ESITO` del log porta `ricorrente` su 64 righe e `non_delegabile` su 11, nessuna `stabilizzato`. La densità resta a 70,2 interventi per mille parole al livello A e 23,2 al livello B, cioè un intervento editoriale ogni 22 parole e ogni 63. La riduzione, se avviene, richiede più di una finestra: il lotto 2 la rimette alla prova con due strumenti che il lotto 1 non aveva, il profilo del testimone e le regole ricavate dal log.
 
@@ -148,9 +148,9 @@ Secondo, dove il testo è strutturalmente più complesso, ci si attende che i mo
 
 Terzo, nelle carte a stratificazione genetica ci si attende un punto di arresto osservabile: la norma editoriale non sarebbe più trasferibile perché il testo richiede interpretazione genetica. Il confronto A 31 → secondo testimone, quando sarà eseguito, misurerà quanto le norme formalizzate sul primo riducano l'intervento sul secondo; il confronto Gemini/Claude, già possibile sui dati di A 31, misura quanto il comportamento sia dipendente dal modello.
 
-> **Esito sul confronto fra i modelli: la variabile decisiva non è K.** Il protocollo dichiara `K = 3` ripetizioni per controllare il non-determinismo. La misura mostra che due passate dello stesso modello che coincidono **valgono come una sola osservazione**, perché condividono il medesimo bias: la ridondanza interna a un modello non produce informazione. Ciò che la produce è l'**indipendenza dei bias fra le fonti**. Ne segue un limite strutturale, non un difetto di esecuzione: **la collazione non può trovare gli errori concordi**, quelli su cui tutte le fonti sbagliano nella stessa direzione — e sono i più pericolosi, perché nessun segnale li accompagna. Dal lotto 2 le fonti al livello A sono tre, e il protocollo registra questo limite invece di presumerlo risolto.
+> **Esito sul confronto fra i modelli: la variabile decisiva non è K.** Il protocollo dichiara `K = 3` ripetizioni per controllare il non-determinismo. La misura mostra che due passate dello stesso modello che coincidono **valgono come una sola osservazione**, perché condividono il medesimo bias: la ridondanza interna a un modello non produce informazione. Ciò che la produce è l'**indipendenza dei bias fra le fonti**. Ne segue un limite strutturale, non un difetto di esecuzione: **la collazione non può trovare gli errori concordi**, quelli su cui tutte le fonti sbagliano nella stessa direzione e sono i più pericolosi, perché nessun segnale li accompagna. Dal lotto 2 le fonti al livello A sono tre, e il protocollo registra questo limite invece di presumerlo risolto.
 
-**Quarta ipotesi, dichiarata prima del lotto 2.** Il profilo del testimone — le abitudini della mano, con le loro attestazioni e i loro luoghi, dato ai prompt come terzo input — **abbassa D nelle classi che copre**, in primo luogo `maiuscola_minuscola_errata` (25,8 nel lotto 1) e `accentazione_errata` (9,3). Perché la verifica sia possibile il profilo contiene soltanto lotti chiusi e resta immutato per tutta la durata del lotto: un profilo che crescesse con le unità che deve misurare proverebbe se stesso. Se D non scende, lo strumento è sbagliato e lo si sa dopo un lotto invece che dopo venti.
+**Quarta ipotesi, dichiarata prima del lotto 2.** Il profilo del testimone, le abitudini della mano, con le loro attestazioni e i loro luoghi, dato ai prompt come terzo input, **abbassa D nelle classi che copre**, in primo luogo `maiuscola_minuscola_errata` (25,8 nel lotto 1) e `accentazione_errata` (9,3). Perché la verifica sia possibile il profilo contiene soltanto lotti chiusi e resta immutato per tutta la durata del lotto: un profilo che crescesse con le unità che deve misurare proverebbe se stesso. Se D non scende, lo strumento è sbagliato e lo si sa dopo un lotto invece che dopo venti.
 
 ## 6. Il guadagno rispetto ai protocolli tradizionali
 
@@ -160,11 +160,11 @@ Il guadagno principale del modello non consiste nell'eliminare il lavoro umano, 
 
 Il workflow qui proposto non sostituisce i sistemi HTR, ma si colloca a un livello differente. Se l'HTR risponde alla domanda *che cosa è scritto*, il modello editoriale AI-assistito risponde alla domanda *come deve essere scritto*. I due approcci sono complementari e integrabili.
 
-La misura del lotto 1 permette di dire in che modo. I due strumenti **sbagliano in modo diverso**: un modello HTR addestrato sbaglia a livello di carattere, in forme implausibili e visibili; un LLM sbaglia a livello di parola, in forme plausibili — regolarizza `segne` in *segno*, `perficione` in *perfezione*, accenta `fu` in `fù`. Il secondo è il modo di sbagliare che questo protocollo intercetta peggio, perché è anche quello su cui le fonti concordano.
+La misura del lotto 1 permette di dire in che modo. I due strumenti **sbagliano in modo diverso**: un modello HTR addestrato sbaglia a livello di carattere, in forme implausibili e visibili; un LLM sbaglia a livello di parola, in forme plausibili, regolarizza `segne` in *segno*, `perficione` in *perfezione*, accenta `fu` in `fù`. Il secondo è il modo di sbagliare che questo protocollo intercetta peggio, perché è anche quello su cui le fonti concordano.
 
-Ne segue una divisione dei compiti che è insieme metodologica ed economica. Il livello A — *che cosa è scritto* — è il luogo proprio di un modello addestrato sul testimone, e **le trascrizioni validate sotto questo protocollo ne sono il ground truth**: ogni facciata chiusa produce righe allineate all'immagine, e la misura dell'intervento editoriale dice quanto quel modello sia affidabile. Il livello B — *come deve essere scritto* — resta il luogo proprio di un LLM, perché applica una norma scritta a un testo già accertato, che è un compito di lingua e non di lettura.
+Ne segue una divisione dei compiti che è insieme metodologica ed economica. Il livello A, *che cosa è scritto*,è il luogo proprio di un modello addestrato sul testimone, e **le trascrizioni validate sotto questo protocollo ne sono il ground truth**: ogni facciata chiusa produce righe allineate all'immagine, e la misura dell'intervento editoriale dice quanto quel modello sia affidabile. Il livello B, *come deve essere scritto*, resta il luogo proprio di un LLM, perché applica una norma scritta a un testo già accertato, che è un compito di lingua e non di lettura.
 
-Il protocollo non dipende da quale strumento produca la bozza del livello A: norma, log, misura e garanzie funzionano identici. Questa indipendenza è una condizione della sua riusabilità, non un dettaglio di implementazione — un workflow che richieda un servizio commerciale per essere eseguito non è riproducibile da un terzo né rieseguibile a distanza di anni.
+Il protocollo non dipende da quale strumento produca la bozza del livello A: norma, log, misura e garanzie funzionano identici. Questa indipendenza è una condizione della sua riusabilità, non un dettaglio di implementazione, un workflow che richieda un servizio commerciale per essere eseguito non è riproducibile da un terzo né rieseguibile a distanza di anni.
 
 ## 8. Integrazione con AURORA
 
