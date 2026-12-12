@@ -2,8 +2,7 @@
 
 **Un modello operativo e replicabile per scalare la trascrizione interpretativa di manoscritti omogenei**
 
-*Protocollo di trascrizione automatizzata · versione 1.2, novembre 2026*
-*Stato di applicazione e esiti delle ipotesi aggiornati al 12 dicembre 2026 (§ 4, § 5): principi, metrica e garanzie restano quelli della v1.2.*
+*Protocollo di trascrizione automatizzata · versione 1.3, dicembre 2026*
 
 ---
 
@@ -55,9 +54,11 @@ Ciò che rimane fuori campo è la norma editoriale stessa, che continua a operar
 
 ## 3. Il protocollo
 
-Protocollo **versione 1.2** (novembre 2026). Riferimento normativo fisso: ogni applicazione dichiara questa versione. Le modifiche a principi, vocabolari, metrica o procedura incrementano la versione e sono tracciate in un changelog. Un'applicazione è conforme se e solo se rispetta i punti seguenti.
+Protocollo **versione 1.3** (dicembre 2026). Riferimento normativo fisso: ogni applicazione dichiara questa versione. Le modifiche a principi, vocabolari, metrica o procedura incrementano la versione e sono tracciate in un changelog. Un'applicazione è conforme se e solo se rispetta i punti seguenti.
 
-La v1.2 non modifica principi, metrica, garanzie né lo schema del log rispetto alla v1.0 (agosto 2026). Introduce due sole precisazioni: la **definizione dell'unità digitale**, che era presupposta e non dichiarata, e il rinvio del regime editoriale del livello B alla **norma editoriale del testimone**, che il protocollo non ripete più. Le applicazioni condotte sotto la v1.0 restano conformi. Il § 4 dichiara inoltre lo **stato di applicazione di ciascun testimone**, e il § 5 è riformulato come insieme di ipotesi: nella v1.0 entrambi descrivevano al presente un confronto fra i due manoscritti che non è stato eseguito.
+La v1.3 non modifica principi, metrica, garanzie né lo schema del log rispetto alla v1.2. Registra nel § 5 gli **esiti** delle ipotesi sul lotto 1, ne aggiunge una **quarta** dichiarata prima del lotto 2, introduce nel § 4 il **corpus di prova esterno**, e precisa nel § 7 la divisione dei compiti fra modello addestrato e LLM alla luce della misura. Le applicazioni condotte sotto la v1.2 restano conformi.
+
+La v1.2 non modificava principi, metrica, garanzie né lo schema del log rispetto alla v1.0 (agosto 2026). Introduce due sole precisazioni: la **definizione dell'unità digitale**, che era presupposta e non dichiarata, e il rinvio del regime editoriale del livello B alla **norma editoriale del testimone**, che il protocollo non ripete più. Le applicazioni condotte sotto la v1.0 restano conformi. Il § 4 dichiara inoltre lo **stato di applicazione di ciascun testimone**, e il § 5 è riformulato come insieme di ipotesi: nella v1.0 entrambi descrivevano al presente un confronto fra i due manoscritti che non è stato eseguito.
 
 ### Principi
 
@@ -127,12 +128,12 @@ Rilascio di skill (prompt incapsulati e versionati), schema del log, log popolat
 
 Il perimetro sperimentale di questo studio è volutamente ristretto. Il workflow è **progettato per essere applicato** a campioni di due manoscritti dell'archivio BCP, scelti per rappresentare un gradiente di complessità controllato e per verificare la trasferibilità del regime editoriale da un testimone all'altro. Lo stato di ciascuno è dichiarato qui di seguito e aggiornato a ogni versione del protocollo.
 
-- **BCP, 2Qq A 31** – *Vita della ven. madre suor Benedetta Riggio*: testo regolare, caso di applicazione principale e sede della prima formalizzazione delle norme. **Stato: in applicazione sotto la v1.2.**
-  - *Prima applicazione (agosto–settembre 2026), archiviata.* Tratto frontespizio–c. 36r, ai due livelli e con entrambi i modelli, sotto le versioni allora vigenti dei prompt. Dati conservati e citabili in `Archive/`. Prodotta sotto un regime editoriale anteriore alla *Nota al testo* 1.0: il livello B non è conforme alla norma vigente e i suoi eventi **non alimentano** la misura corrente.
-  - *Applicazione corrente, sotto il protocollo v1.2 e la* Nota al testo *1.0.* **Lotto 1 chiuso il 5 dicembre 2026**: frontespizio–c. 5r, **dieci facciate ai due livelli**, cioè una finestra N completa. Verdetto di M4: **nessuna classe stabilizzata, a nessuno dei due livelli**; D = 70,2 al livello A e 23,2 al B. **Lotto 2 aperto** su `cc. 5v-10r`. Misure e verdetti in `docs/PARAMETRI.md`, eventi in `data/LOG_editoriale_AI.xlsx`.
-- **BCP, 3Qq B 49** – *Giardino d'alcune relationi della vita della venerabile madre Anna di S. Agostino… tradotte dallo spagnuolo*, anonimo, ms. sec. XVII. Secondo testimone del medesimo corpus, materialmente e formalmente differenziato, impiegato come banco di trasferibilità delle norme emerse su A 31: non autografo ma **copia di una traduzione dallo spagnolo**, condizione che mette alla prova le norme su un testo di mano e di genesi diverse. Un'altra copia è conservata presso la BCRS con segnatura VI.A.20. **Stato: non ancora applicato.** Nessun dato su questo testimone è stato prodotto: il confronto A 31 → B 49 è previsto dal disegno sperimentale e non è stato eseguito.
+- **BCP, 2Qq A 31**, *Vita della ven. madre suor Benedetta Riggio*: testo regolare, caso di applicazione principale e sede della prima formalizzazione delle norme. **Stato: in applicazione.** Lotto 1 condotto sotto la v1.2, lotto 2 sotto la v1.3.
+  - *Prima applicazione (agosto-settembre 2026), archiviata.* Tratto frontespizio-c. 36r, ai due livelli e con entrambi i modelli, sotto le versioni allora vigenti dei prompt. Dati conservati e citabili in `Archive/`. Prodotta sotto un regime editoriale anteriore alla *Nota al testo* 1.0: il livello B non è conforme alla norma vigente e i suoi eventi **non alimentano** la misura corrente.
+  - *Applicazione corrente, sotto il protocollo v1.2 e la* Nota al testo *1.0.* **Lotto 1 chiuso il 5 dicembre 2026**: frontespizio-c. 5r, **dieci facciate ai due livelli**, cioè una finestra N completa. Verdetto di M4: **nessuna classe stabilizzata, a nessuno dei due livelli**; D = 70,2 al livello A e 23,2 al B. **Lotto 2 aperto** su `cc. 5v-10r`. Misure e verdetti in `docs/PARAMETRI.md`, eventi in `data/LOG_editoriale_AI.xlsx`.
+- **BCP, 3Qq B 49**, *Giardino d'alcune relationi della vita della venerabile madre Anna di S. Agostino… tradotte dallo spagnuolo*, anonimo, ms. sec. XVII. Secondo testimone del medesimo corpus, materialmente e formalmente differenziato, impiegato come banco di trasferibilità delle norme emerse su A 31: non autografo ma **copia di una traduzione dallo spagnolo**, condizione che mette alla prova le norme su un testo di mano e di genesi diverse. Un'altra copia è conservata presso la BCRS con segnatura VI.A.20. **Stato: non ancora applicato.** Nessun dato su questo testimone è stato prodotto: il confronto A 31 → B 49 è previsto dal disegno sperimentale e non è stato eseguito.
 
-- **Corpus di prova esterno** – testimoni eterogenei per mano, periodo e area linguistica, estranei al corpus su cui il protocollo è stato costruito. Servono a separare ciò che è norma del metodo da ciò che è abitudine di un singolo testimone: una norma formalizzata su A 31 e verificata soltanto su A 31 non è distinguibile da una descrizione di A 31. **Stato: individuato, non applicato.** L'identificazione dei testimoni e l'ampiezza del campione per ciascuno sono da fissare prima dell'esecuzione.
+- **Corpus di prova esterno**, testimoni eterogenei per mano, periodo e area linguistica, estranei al corpus su cui il protocollo è stato costruito. Servono a separare ciò che è norma del metodo da ciò che è abitudine di un singolo testimone: una norma formalizzata su A 31 e verificata soltanto su A 31 non è distinguibile da una descrizione di A 31. **Stato: individuato, non applicato.** L'identificazione dei testimoni e l'ampiezza del campione per ciascuno sono da fissare prima dell'esecuzione.
 
 Su ciascun manoscritto la sperimentazione non procede in modo integrale, ma su un campione stratificato, un tratto iniziale di rodaggio, un tratto a regime e alcune carte-limite, sufficiente a osservare la curva di stabilizzazione e i suoi eventuali punti di arresto. L'estensione al resto del corpus omogeneo, tra cui *Il Castello dell'Anima* (2Qq E 29), gli *Effetti del divino amore* (2Qq F 25), il *Dialogo fra l'Anima e l'Angelo Custode* (3Qq B 151) e il quaderno a stratificazione genetica BCRS 3Qq D 69, è demandata a una fase successiva.
 
