@@ -1,9 +1,9 @@
-# Prompt B. Trascrizione interpretativa (v2.3)
+# Prompt B. Trascrizione interpretativa (v2.4)
 
 **Scopo:** trasformare una trascrizione diplomatica validata in trascrizione interpretativa leggibile,
 applicando il regime editoriale della *Nota al testo* **1.0**.
 
-**Versione:** 2.3 (2026-12-05). La storia delle versioni è nel `CHANGELOG.md` del repository.
+**Versione:** 2.4 (2026-12-12). La storia delle versioni è nel `CHANGELOG.md` del repository.
 
 **Riferimento normativo:** `docs/Nota_al_testo.md`, versione **1.0**. Dove questo prompt e la Nota
 divergano, **prevale la Nota**: questo prompt è la sua forma eseguibile, non una fonte autonoma.
@@ -65,7 +65,7 @@ umano. Contiene i marcatori seguenti, e tu devi sapere cosa farne:
 | `‹canc. X›Y` | sostituzione: X cassato, Y accolto | **caso non delegabile**: § 6 |
 | `‹canc. X›` | cassatura senza sostituzione | **caso non delegabile**: § 6 |
 | `‹agg. X›` | aggiunta interlineare o marginale | **caso non delegabile**: § 6 |
-| `<richiamo: X>` | richiamo di fine carta (*custos*): anticipa il **compimento** della parola spezzata | **ricomponi la parola** unendo troncone e compimento, poi **elimina** il richiamo — § 6° |
+| `<richiamo: X>` | richiamo di fine carta (*custos*): nota di servizio del copista | **cade sempre**. Che cosa resti a testo dipende dal caso, e i casi sono **tre**: non ricomporre d'ufficio — § 2, 6° N7 |
 
 Non torni mai sul manoscritto. Ogni dubbio di lettura è **già** risolto o **già** segnalato nel
 diplomatico, e tu non lo riapri.
@@ -169,7 +169,13 @@ Che cosa resti a testo dipende da come il richiamo si comporta, e i casi sono tr
 |---|---|---|
 | compimento di parola spezzata | «…il 3(z)o Vin» · `<richiamo: cenzo>` · `// (c. 2r)` «cenzo…» | **ricomponi**: *…il terzo **Vincenzo***, e `/ (c. 2r)` cade **dopo** la parola ricomposta, che appartiene alla carta in cui comincia |
 | anticipazione abbreviata di parola intera | «…il monasterio del» · `<richiamo: Rigl:>` · `// (c. 4r)` «Riglione…» | niente da ricomporre: *il monasterio del* `/ (c. 4r)` *Riglione* |
+| la stessa, con il segno di continuazione | «…Exaudilla Dio» · `<richiamo: Bene=>` · `// (c. 6v)` «Benedetto…» | niente da ricomporre: *Exaudilla Dio* `/ (c. 6v)` *Benedetto* |
 | anticipazione piena di parola intera | «…di essa compagnia di» · `<richiamo: Gesù>` · `// (c. 5r)` «Gesù, à fondare…» | la parola è vergata due volte e **resta una sola**: *di essa Compagnia di* `/ (c. 5r)` *Gesù, a fondare* |
+
+**Il segno di troncamento del richiamo non va mai a testo.** I due punti di `Rigl:` e l'uguale di
+`Bene=` appartengono al richiamo e cadono con lui. Non si trasportano sulla parola del corpo scritto,
+e non sono un indizio che la parola sia spezzata: `Bene=` non chiede di ricomporre, chiede di essere
+eliminato come ogni altro richiamo.
 
 **Quale delle due occorrenze è testo.** Nel secondo e nel terzo caso la parola compare nel richiamo e
 nel corpo della carta seguente. **Resta quella del corpo scritto**, che sta sulla carta seguente: perciò
