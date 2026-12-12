@@ -2,7 +2,7 @@
 ## Protocollo di trascrizione interpretativa AI-assistita
 ### AI-assisted interpretive transcription protocol
 
-[![protocollo: v1.2](https://img.shields.io/badge/protocollo-v1.2-1f4e79)](protocollo/Protocollo_v1.2.md) [![Nota al testo: v1.0](https://img.shields.io/badge/Nota%20al%20testo-v1.0-2e6da4)](docs/Nota_al_testo.md) [![Prompt A: v1.8](https://img.shields.io/badge/Prompt%20A-v1.8-5b9bd5)](prompts/prompt-A-diplomatica.md) [![Prompt B: v2.4](https://img.shields.io/badge/Prompt%20B-v2.4-5b9bd5)](prompts/prompt-B-interpretativa.md)
+[![protocollo: v1.3](https://img.shields.io/badge/protocollo-v1.3-1f4e79)](protocollo/Protocollo_v1.3.md) [![Nota al testo: v1.0](https://img.shields.io/badge/Nota%20al%20testo-v1.0-2e6da4)](docs/Nota_al_testo.md) [![Prompt A: v1.8](https://img.shields.io/badge/Prompt%20A-v1.8-5b9bd5)](prompts/prompt-A-diplomatica.md) [![Prompt B: v2.4](https://img.shields.io/badge/Prompt%20B-v2.4-5b9bd5)](prompts/prompt-B-interpretativa.md)
 
 ---
 
@@ -38,8 +38,8 @@ What sets it apart from a digital edition is not the text but the **measurement*
 
 ```
 .
-├── protocollo/      documento del protocollo (v1.2)
-├── prompts/         Prompt A v1.8 e Prompt B v2.4 (pronti-skill) — licenza MIT
+├── protocollo/      documento del protocollo (v1.3)
+├── prompts/         Prompt A v1.8 e Prompt B v2.4 (pronti-skill), licenza MIT
 ├── docs/            norma editoriale (Nota al testo), suo fondamento comparativo,
 │                    parametri dichiarati a priori
 ├── profili/         profilo del testimone: abitudini della mano, terzo input dei prompt
@@ -58,12 +58,12 @@ What sets it apart from a digital edition is not the text but the **measurement*
 ├── .github/         l'automazione che li esegue a ogni modifica delle sorgenti
 ├── data/            log (xlsx popolato) + template vuoto, vocabolari e parametri (csv)
 ├── examples/        log di esempio con righe reali del pilota
-├── Archive/         prima applicazione su A 31 (ago–set 2026)
+├── Archive/         prima applicazione su A 31 (ago-set 2026)
 ├── CHANGELOG.md     storia delle versioni
 └── LICENSE          licenza dei documenti e dello schema
 ```
 
-Il repository distingue il **protocollo** dalla sua **prima applicazione**. Dentro `Archive/` stanno i dati prodotti su A 31 fra agosto e settembre 2026 — 135 eventi di log, 368 occorrenze, 72 carte in TEI ai due livelli — conservati e citabili, ma non necessari a chi voglia riapplicare il metodo. Fuori da `Archive/` stanno metodo, norma, strumenti e vocabolari (l'insieme trasferibile a un altro testimone e a un altro ricercatore) **e** la **nuova applicazione** sotto il protocollo v1.2: lotto 1 chiuso a **frontespizio–c. 5r**, dieci facciate ai due livelli.
+Il repository distingue il **protocollo** dalla sua **prima applicazione**. Dentro `Archive/` stanno i dati prodotti su A 31 fra agosto e settembre 2026, 135 eventi di log, 368 occorrenze, 72 carte in TEI ai due livelli, conservati e citabili, ma non necessari a chi voglia riapplicare il metodo. Fuori da `Archive/` stanno metodo, norma, strumenti e vocabolari (l'insieme trasferibile a un altro testimone e a un altro ricercatore) **e** la **nuova applicazione**: lotto 1 sotto il protocollo v1.2, lotto 2 sotto la v1.3. Lotto 1 chiuso a **frontespizio-c. 5r**, dieci facciate ai due livelli.
 
 > **Avvertenza sul livello B archiviato.** La trascrizione interpretativa `Archive/tei/A31_interpretativa.xml` è stata prodotta sotto un regime editoriale **superato**, anteriore alla [*Nota al testo*](docs/Nota_al_testo.md) 1.0, che non conosceva le classi N3 (*h* etimologica), N4 (nessi latinizzanti) e N5 (congiunzione `et`). È conservata come documento della prima applicazione e **non è conforme alla norma vigente**. La diplomatica `Archive/tei/A31_diplomatica.xml` non è interessata, perché il livello A non normalizza. Per la stessa ragione gli eventi di log archiviati non alimentano la misura della nuova applicazione: i contatori di densità ripartono da zero.
 
@@ -94,7 +94,7 @@ Unità di lavorazione: l'immagine, cioè la coppia di facciate affacciate. Unit�
 
 ## Che cosa è stato misurato
 
-**Lotto 1 chiuso il 2026-12-05**, frontespizio–c. 5r, dieci facciate ai due livelli.
+**Lotto 1 chiuso il 2026-12-05**, frontespizio-c. 5r, dieci facciate ai due livelli.
 
 | | parole | interventi su punti distinti | **D** | classi sopra θ |
 |---|---|---|---|---|
@@ -109,7 +109,7 @@ Il lotto 2 è aperto e verifica un'ipotesi dichiarata prima dell'esecuzione: che
 
 ## Dati
 
-Il log della prima applicazione è in `Archive/`, con le sue viste CSV. In `data/` stanno il **log della nuova applicazione** (`LOG_editoriale_AI.xlsx`, popolato ai due livelli) accanto al **template vuoto**, ai vocabolari e ai parametri (csv); l'edizione TEI è in `tei/`; in `data/trascrizioni/` stanno i testi di lettura e `A31_note-editoriali.md`, che raccoglie provenienza, esiti validati, regime applicato, registro delle decisioni interpretative e confronto fra i modelli — tutto ciò che non appartiene al testo.
+Il log della prima applicazione è in `Archive/`, con le sue viste CSV. In `data/` stanno il **log della nuova applicazione** (`LOG_editoriale_AI.xlsx`, popolato ai due livelli) accanto al **template vuoto**, ai vocabolari e ai parametri (csv); l'edizione TEI è in `tei/`; in `data/trascrizioni/` stanno i testi di lettura e `A31_note-editoriali.md`, che raccoglie provenienza, esiti validati, regime applicato, registro delle decisioni interpretative e confronto fra i modelli, tutto ciò che non appartiene al testo.
 
 Le immagini dei manoscritti non sono versionate (diritti della biblioteca; vedi `.gitignore`).
 
