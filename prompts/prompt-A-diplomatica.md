@@ -1,8 +1,8 @@
-# Prompt A. Trascrizione diplomatica (v1.7)
+# Prompt A. Trascrizione diplomatica (v1.8)
 
 **Scopo:** guidare l'AI nella trascrizione diplomatica pura, livello di base e verificabile su cui si fonda la successiva trascrizione interpretativa (Prompt B).
 
-**Versione:** 1.7 (2026-12-05). La storia delle versioni è nel `CHANGELOG.md` del repository.
+**Versione:** 1.8 (2026-12-12). La storia delle versioni è nel `CHANGELOG.md` del repository.
 
 Le regole valgono per **entrambi i modelli** (Gemini e Claude): la versione del prompt è tenuta costante, così che l'unica differenza fra le esecuzioni confrontate sia il modello.
 
@@ -71,13 +71,19 @@ Derivate dalle classi d'errore registrate nel log durante il rodaggio. Hanno la 
 
 **R1. Solo testo.** L'output è esclusivamente la trascrizione: nessun preambolo, scusa, commento, spiegazione o meta-nota.
 
-**R2. Nessuna aggiunta.** Trascrivi solo ciò che è scritto. Non inserire parole, sillabe o token assenti dal manoscritto (mai «me», mai «=», mai ripetizioni non presenti). Un segno che non è una lettera non va reso come parola.
+**R2. Nessuna aggiunta.** Trascrivi solo ciò che è scritto. Non inserire parole, sillabe o token assenti dal manoscritto (mai «me», mai ripetizioni non presenti). Un segno che non è una lettera non va reso come parola.
+
+Questa regola vieta di **inventare** un segno, non di trascriverne uno che è vergato: se il segno c'è sulla pagina e la regola 7 ne prevede la resa, si trascrive.
 
 **R3. Accenti fedeli.** Riproduci esattamente gli accenti del testimone (à, é, fù, frà). Non aggiungerli dove mancano (cosi, accio) né toglierli dove ci sono.
 
+**Guarda due volte i monosillabi.** Sulla misura condotta finora, **quasi metà di tutti gli scostamenti dal testo validato cade su una sola classe**: l'accento su `a/à`, `o/ò`, `e/è`, `si/sì`, `fu/fù`, `da/dà`, `ne/nè`, `piu/più`, `cio/ciò`, `ha/hà`, `fra/frà`, `la/là`. Sono parole brevi, lette in fretta, e l'accento si decide per abitudine invece che per lettura. Su ciascuna di queste forme torna sull'immagine prima di scrivere: **la frequenza delle altre occorrenze non è una prova**, perché questo testimone oscilla dentro la stessa facciata.
+
 **R4. Grafia storica e oscillazioni.** Conserva u/v come nel manoscritto, i nessi ‑tt‑/‑tione (Concettione, habitattione, negotio), la h etimologica, e le oscillazioni del testimone (Immaculata/Immacolata, Giesù/Gesù, difficultà/difficoltà). Non uniformare, non modernizzare.
 
-**R5. Cambio riga = «/» soltanto.** Non riprodurre come marcatori i segni materiali di a-capo del manoscritto (due punti «:», uguale «=», trattini).
+**R5. Cambio riga = «/» soltanto, ma solo a fine riga.** A **fine riga** il segno materiale di a-capo del manoscritto — due punti «:», uguale «=», trattino — non si trascrive: lo sostituisce la barra, che ne conserva l'informazione.
+
+**Dentro il richiamo il segno si conserva.** Lì non c'è un cambio di riga che possa sostituirlo, e la regola 7 prevale: `<richiamo: Bene=>`, `<richiamo: Rigl:>`. Sopprimerlo è un errore di trascrizione, non un'applicazione di questa regola.
 
 **R6. Confine di carta: trascrivi ciò che è vergato, non ciò che la parola dovrebbe essere.** La regola è una e vale per tutti i casi: **a fine carta la parte scritta più il richiamo, a inizio carta ciò che la carta porta, senza ricomporre nulla.** La ricomposizione, e la scelta di quale occorrenza sia testo, sono compito del livello B.
 
@@ -87,6 +93,7 @@ Il richiamo di questo tipo di manoscritto si comporta in **tre modi diversi**, e
 |---|---|---|---|
 | compimento di parola spezzata | «…il 3(z)o Vin» | `<richiamo: cenzo>` | «cenzo…» (= *Vincenzo*) |
 | anticipazione abbreviata di parola intera | «…il monasterio del» | `<richiamo: Rigl:>` | «Riglione…» |
+| la stessa, con il segno di continuazione | «…Exaudilla Dio» | `<richiamo: Bene=>` | «Benedetto, perche…» |
 | anticipazione piena di parola intera | «…di essa compagnia di» | `<richiamo: Gesù>` | «Gesù, à fondare…» |
 
 Nel primo caso la parola **non** è ripetuta: il richiamo ne porta il compimento. Nel secondo e nel terzo la parola **è scritta due volte**, nel richiamo e nel corpo della carta seguente, e **tutte e due le occorrenze si conservano**. Non eliminare la ripetizione, non completare l'abbreviazione del richiamo, non spostare nulla da una carta all'altra.
@@ -94,6 +101,12 @@ Nel primo caso la parola **non** è ripetuta: il richiamo ne porta il compimento
 **Come si riconosce il caso, e perché non devi riconoscerlo.** Il caso non si riconosce dalla forma del richiamo, ma dal **confronto con l'inizio della carta seguente**: se quella riprende da un troncone è il primo caso, se porta la parola intera è il secondo o il terzo. Ne segue che **l'ultimo richiamo del tratto che stai trascrivendo non è classificabile**, perché la carta seguente non ce l'hai: non classificarlo per analogia con i precedenti.
 
 E non ti serve classificarlo: **la trascrizione è identica in tutti e tre i casi** — la parte scritta, poi il richiamo nella forma vergata. La distinzione serve all'editore e al livello B, non a te. Se ti accorgi di star decidendo di che caso si tratti, stai facendo un lavoro che non è tuo.
+
+**R6-bis. Ciò che è sulla carta ma non è il testo.** Non si trascrivono, e non si segnalano:
+- la **cartulazione** — il numero di carta, moderno o di mano posteriore, al margine superiore;
+- note di possesso, ex libris, timbri, segnature di collocazione, prove di penna di mano posteriore.
+
+Sono apparato materiale del testimone: l'editore li registra nella descrizione del manoscritto, non nel testo. Trascriverli introduce nel testo parole che l'autore non ha scritto.
 
 **R7. Lettere dubbie: segnala, non indovinare.** In caso di iniziale o lettera incerta, non risolvere e non normalizzare: segnala il punto come dubbio con [?] subito dopo il carattere o la parola incerta (es. l[?]ttera, parola[?]), oppure con [lettera incerta] quando il segno non è risolvibile; lascia il punto alla validazione umana. Nessuna identificazione storica, onomastica o toponomastica va introdotta a testo: resta all'apparato.
 
