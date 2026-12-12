@@ -1,19 +1,21 @@
 # Rigenera l'edizione dalle sorgenti, a ogni modifica delle sorgenti.
 #
 # Le sorgenti sono carte/, norma/ e decisioni/: quelle si modificano a mano.
-# Il TEI in tei/ è GENERATO: non si modifica a mano, perché la prima
-# rigenerazione lo riscriverebbe sopra. Per cambiare il testo si cambia la
-# carta in carte/; per cambiare la prosa dell'intestazione si cambia
-# norma/A31-teiHeader.xml.
+# Sono GENERATI, e non si modificano a mano perché la prima rigenerazione li
+# riscriverebbe sopra:
+#   tei/A31_diplomatica.xml
+#   data/trascrizioni/A31_diplomatica.md
+# Per cambiare il testo si cambia la carta in carte/A31/; per cambiare la
+# prosa si cambiano norma/A31-teiHeader.xml e norma/A31-md-testa.md.
 #
 # Questo workflow SCRIVE nel repository: committa i file generati quando
-# differiscono da quelli presenti. Scrive solo dentro tei/, mai sulle
+# differiscono da quelli presenti. Scrive solo i due file generati, mai sulle
 # sorgenti. Ogni scrittura è un commit visibile, firmato github-actions,
 # che si può annullare. Per fermarlo: scheda Actions -> «Genera l'edizione»
 # -> «...» -> Disable workflow.
 #
-# Il commit automatico non fa ripartire il workflow, perché tei/ non è fra
-# i percorsi che lo attivano.
+# Il commit automatico non fa ripartire il workflow, perché i file generati
+# non sono fra i percorsi che lo attivano.
 
 name: Genera l'edizione
 
@@ -25,6 +27,7 @@ on:
       - 'norma/**'
       - 'decisioni/**'
       - 'scripts/genera.py'
+      - 'scripts/genera_md.py'
       - '.github/workflows/genera-edizione.yml'
   workflow_dispatch:
 
@@ -50,26 +53,55 @@ jobs:
       - name: Genera il TEI diplomatico
         run: python3 scripts/genera.py . A31 tei/A31_diplomatica.xml
 
-      - name: Controlla che sia ben formato
+      - name: Genera la diplomatica in markdown
+        run: python3 scripts/genera_md.py . A31 data/trascrizioni/A31_diplomatica.md
+
+      - name: Controlla il TEI e il riscontro fra i due file
         run: |
           python3 - <<'PY'
-          import xml.dom.minidom, sys
+          import xml.dom.minidom, re, sys
           try:
               xml.dom.minidom.parse('tei/A31_diplomatica.xml')
-              print('tei/A31_diplomatica.xml: ben formato')
           except Exception as e:
               sys.exit(f'XML non ben formato: {e}')
+          print('tei/A31_diplomatica.xml: ben formato')
+
+          # il testo spogliato dei due file deve coincidere parola per parola
+          x = open('tei/A31_diplomatica.xml', encoding='utf-8').read()
+          b = x.split('<body>')[1].split('</body>')[0]
+          for pat in (r'<note\b.*?</note>', r'<fw\b[^>]*>.*?</fw>'):
+              b = re.sub(pat, ' ', b, flags=re.S)
+          b = re.sub(r'<pb\b[^>]*/>', ' ', b).replace('<lb break="no"/>', '')
+          b = re.sub(r'<lb\b[^>]*/>', ' ', b)
+          b = re.sub(r'<choice><abbr>.*?</abbr><expan>(.*?)</expan></choice>', r'\1', b, flags=re.S)
+          b = re.sub(r'<ex>(.*?)</ex>', r'(\1)', b)
+          b = re.sub(r'<hi>(.*?)</hi>', r'(\1)', b)
+          tei = re.findall(r'\S+', re.sub(r'<[^>]+>', ' ', b))
+
+          m = open('data/trascrizioni/A31_diplomatica.md', encoding='utf-8').read()
+          m = m.split('## Testo')[1].split('\n', 1)[1]
+          m = re.sub(r'\*<richiamo:[^>]*>\*', ' ', m)
+          m = re.sub(r'\*\*\([^)]*\)\*\*', ' ', m).replace('//', ' ')
+          m = re.sub(r'(\S)/(\S)', r'\1\2', m).replace('/', ' ')
+          md = re.findall(r'\S+', m)
+
+          if tei != md:
+              for i, (a, c) in enumerate(zip(tei, md)):
+                  if a != c:
+                      sys.exit(f'TEI e md divergono alla parola {i}: {a!r} contro {c!r}')
+              sys.exit(f'TEI {len(tei)} parole, md {len(md)}: lunghezze diverse')
+          print(f'riscontro TEI <-> md: {len(tei)} parole, coincidono')
           PY
 
       - name: Committa se qualcosa è cambiato
         run: |
-          if [ -z "$(git status --porcelain tei/)" ]; then
+          if [ -z "$(git status --porcelain tei/ data/trascrizioni/)" ]; then
             echo "Nessuna differenza: l'edizione corrisponde gia alle sorgenti."
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tei/
+          git add tei/ data/trascrizioni/
           git commit -m "Rigenera l'edizione dalle sorgenti"
           git push
           echo "Edizione rigenerata e committata."
