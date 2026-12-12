@@ -3,6 +3,7 @@
 **Un modello operativo e replicabile per scalare la trascrizione interpretativa di manoscritti omogenei**
 
 *Protocollo di trascrizione automatizzata · versione 1.2, novembre 2026*
+*Stato di applicazione e esiti delle ipotesi aggiornati al 12 dicembre 2026 (§ 4, § 5): principi, metrica e garanzie restano quelli della v1.2.*
 
 ---
 
@@ -126,8 +127,12 @@ Rilascio di skill (prompt incapsulati e versionati), schema del log, log popolat
 
 Il perimetro sperimentale di questo studio è volutamente ristretto. Il workflow è **progettato per essere applicato** a campioni di due manoscritti dell'archivio BCP, scelti per rappresentare un gradiente di complessità controllato e per verificare la trasferibilità del regime editoriale da un testimone all'altro. Lo stato di ciascuno è dichiarato qui di seguito e aggiornato a ogni versione del protocollo.
 
-- **BCP, 2Qq A 31** – *Vita della ven. madre suor Benedetta Riggio*: testo regolare, caso di applicazione principale e sede della prima formalizzazione delle norme. **Stato: applicato.** Una prima applicazione è stata condotta fra agosto e settembre 2026 sul tratto frontespizio–c. 36r, ai due livelli e con entrambi i modelli, sotto le versioni allora vigenti dei prompt; i suoi dati sono conservati e citabili in `Archive/`. Il livello B va rifatto sotto il regime della norma editoriale corrente.
+- **BCP, 2Qq A 31** – *Vita della ven. madre suor Benedetta Riggio*: testo regolare, caso di applicazione principale e sede della prima formalizzazione delle norme. **Stato: in applicazione sotto la v1.2.**
+  - *Prima applicazione (agosto–settembre 2026), archiviata.* Tratto frontespizio–c. 36r, ai due livelli e con entrambi i modelli, sotto le versioni allora vigenti dei prompt. Dati conservati e citabili in `Archive/`. Prodotta sotto un regime editoriale anteriore alla *Nota al testo* 1.0: il livello B non è conforme alla norma vigente e i suoi eventi **non alimentano** la misura corrente.
+  - *Applicazione corrente, sotto il protocollo v1.2 e la* Nota al testo *1.0.* **Lotto 1 chiuso il 5 dicembre 2026**: frontespizio–c. 5r, **dieci facciate ai due livelli**, cioè una finestra N completa. Verdetto di M4: **nessuna classe stabilizzata, a nessuno dei due livelli**; D = 70,2 al livello A e 23,2 al B. **Lotto 2 aperto** su `cc. 5v-10r`. Misure e verdetti in `docs/PARAMETRI.md`, eventi in `data/LOG_editoriale_AI.xlsx`.
 - **BCP, 3Qq B 49** – *Giardino d'alcune relationi della vita della venerabile madre Anna di S. Agostino… tradotte dallo spagnuolo*, anonimo, ms. sec. XVII. Secondo testimone del medesimo corpus, materialmente e formalmente differenziato, impiegato come banco di trasferibilità delle norme emerse su A 31: non autografo ma **copia di una traduzione dallo spagnolo**, condizione che mette alla prova le norme su un testo di mano e di genesi diverse. Un'altra copia è conservata presso la BCRS con segnatura VI.A.20. **Stato: non ancora applicato.** Nessun dato su questo testimone è stato prodotto: il confronto A 31 → B 49 è previsto dal disegno sperimentale e non è stato eseguito.
+
+- **Corpus di prova esterno** – testimoni eterogenei per mano, periodo e area linguistica, estranei al corpus su cui il protocollo è stato costruito. Servono a separare ciò che è norma del metodo da ciò che è abitudine di un singolo testimone: una norma formalizzata su A 31 e verificata soltanto su A 31 non è distinguibile da una descrizione di A 31. **Stato: individuato, non applicato.** L'identificazione dei testimoni e l'ampiezza del campione per ciascuno sono da fissare prima dell'esecuzione.
 
 Su ciascun manoscritto la sperimentazione non procede in modo integrale, ma su un campione stratificato — un tratto iniziale di rodaggio, un tratto a regime e alcune carte-limite — sufficiente a osservare la curva di stabilizzazione e i suoi eventuali punti di arresto. L'estensione al resto del corpus omogeneo — tra cui *Il Castello dell'Anima* (2Qq E 29), gli *Effetti del divino amore* (2Qq F 25), il *Dialogo fra l'Anima e l'Angelo Custode* (3Qq B 151) e il quaderno a stratificazione genetica BCRS 3Qq D 69 — è demandata a una fase successiva.
 
@@ -137,9 +142,15 @@ Questa sezione registra le **previsioni formulate prima dei dati**, non risultat
 
 Primo, nei tratti più regolari — segnatamente in A 31 — ci si attende una riduzione rapida della ridondanza decisionale: abbreviazioni e oscillazioni già chiarite tendono a stabilizzarsi dopo poche iterazioni, riducendo l'intervento umano sistematico.
 
+> **Esito sul lotto 1 (10 facciate, chiuso il 5 dicembre 2026): previsione non confermata.** Al termine di una finestra N completa **nessuna classe risulta stabilizzata**, a nessuno dei due livelli: la colonna `ESITO` del log porta `ricorrente` su 64 righe e `non_delegabile` su 11, nessuna `stabilizzato`. La densità resta a 70,2 interventi per mille parole al livello A e 23,2 al livello B, cioè un intervento editoriale ogni 22 parole e ogni 63. La riduzione, se avviene, richiede più di una finestra: il lotto 2 la rimette alla prova con due strumenti che il lotto 1 non aveva, il profilo del testimone e le regole ricavate dal log.
+
 Secondo, dove il testo è strutturalmente più complesso, ci si attende che i modelli non "risolvano" l'ambiguità ma la segnalino. Questo comportamento è coerente con l'obiettivo del modello: l'AI non sostituisce il giudizio filologico, ma ne evidenzia i punti critici.
 
-Terzo, nelle carte a stratificazione genetica ci si attende un punto di arresto osservabile: la norma editoriale non sarebbe più trasferibile perché il testo richiede interpretazione genetica. Il confronto A 31 → B 49, quando sarà eseguito, misurerà quanto le norme formalizzate sul primo testimone riducano l'intervento sul secondo; il confronto Gemini/Claude, già possibile sui dati di A 31, misura quanto il comportamento sia dipendente dal modello.
+Terzo, nelle carte a stratificazione genetica ci si attende un punto di arresto osservabile: la norma editoriale non sarebbe più trasferibile perché il testo richiede interpretazione genetica. Il confronto A 31 → secondo testimone, quando sarà eseguito, misurerà quanto le norme formalizzate sul primo riducano l'intervento sul secondo; il confronto Gemini/Claude, già possibile sui dati di A 31, misura quanto il comportamento sia dipendente dal modello.
+
+> **Esito sul confronto fra i modelli: la variabile decisiva non è K.** Il protocollo dichiara `K = 3` ripetizioni per controllare il non-determinismo. La misura mostra che due passate dello stesso modello che coincidono **valgono come una sola osservazione**, perché condividono il medesimo bias: la ridondanza interna a un modello non produce informazione. Ciò che la produce è l'**indipendenza dei bias fra le fonti**. Ne segue un limite strutturale, non un difetto di esecuzione: **la collazione non può trovare gli errori concordi**, quelli su cui tutte le fonti sbagliano nella stessa direzione — e sono i più pericolosi, perché nessun segnale li accompagna. Dal lotto 2 le fonti al livello A sono tre, e il protocollo registra questo limite invece di presumerlo risolto.
+
+**Quarta ipotesi, dichiarata prima del lotto 2.** Il profilo del testimone — le abitudini della mano, con le loro attestazioni e i loro luoghi, dato ai prompt come terzo input — **abbassa D nelle classi che copre**, in primo luogo `maiuscola_minuscola_errata` (25,8 nel lotto 1) e `accentazione_errata` (9,3). Perché la verifica sia possibile il profilo contiene soltanto lotti chiusi e resta immutato per tutta la durata del lotto: un profilo che crescesse con le unità che deve misurare proverebbe se stesso. Se D non scende, lo strumento è sbagliato e lo si sa dopo un lotto invece che dopo venti.
 
 ## 6. Il guadagno rispetto ai protocolli tradizionali
 
@@ -148,6 +159,12 @@ Il guadagno principale del modello non consiste nell'eliminare il lavoro umano, 
 ## 7. LLM e HTR: due livelli diversi del processo editoriale
 
 Il workflow qui proposto non sostituisce i sistemi HTR, ma si colloca a un livello differente. Se l'HTR risponde alla domanda *che cosa è scritto*, il modello editoriale AI-assistito risponde alla domanda *come deve essere scritto*. I due approcci sono complementari e integrabili.
+
+La misura del lotto 1 permette di dire in che modo. I due strumenti **sbagliano in modo diverso**: un modello HTR addestrato sbaglia a livello di carattere, in forme implausibili e visibili; un LLM sbaglia a livello di parola, in forme plausibili — regolarizza `segne` in *segno*, `perficione` in *perfezione*, accenta `fu` in `fù`. Il secondo è il modo di sbagliare che questo protocollo intercetta peggio, perché è anche quello su cui le fonti concordano.
+
+Ne segue una divisione dei compiti che è insieme metodologica ed economica. Il livello A — *che cosa è scritto* — è il luogo proprio di un modello addestrato sul testimone, e **le trascrizioni validate sotto questo protocollo ne sono il ground truth**: ogni facciata chiusa produce righe allineate all'immagine, e la misura dell'intervento editoriale dice quanto quel modello sia affidabile. Il livello B — *come deve essere scritto* — resta il luogo proprio di un LLM, perché applica una norma scritta a un testo già accertato, che è un compito di lingua e non di lettura.
+
+Il protocollo non dipende da quale strumento produca la bozza del livello A: norma, log, misura e garanzie funzionano identici. Questa indipendenza è una condizione della sua riusabilità, non un dettaglio di implementazione — un workflow che richieda un servizio commerciale per essere eseguito non è riproducibile da un terzo né rieseguibile a distanza di anni.
 
 ## 8. Integrazione con AURORA
 
