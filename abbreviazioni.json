@@ -1,0 +1,41 @@
+{
+ "Mon.rio": {
+  "expan": "Mon<ex>aste</ex>rio"
+ },
+ "Reu.do": {
+  "expan": "Reu<ex>eren</ex>do"
+ },
+ "P.re": {
+  "expan": "P<ex>ad</ex>re"
+ },
+ "R.do": {
+  "expan": "R<ex>eueren</ex>do"
+ },
+ "S.": {
+  "expan": "S<ex>an</ex>"
+ },
+ "Giou.": {
+  "expan": "Giou<ex>anni</ex>"
+ },
+ "Gio:": {
+  "expan": "Gio<ex>uan</ex>"
+ },
+ "2°": {
+  "expan": "2<ex>ond</ex>o"
+ },
+ "3°": {
+  "expan": "3<ex>z</ex>o"
+ },
+ "4°": {
+  "expan": "4<ex>t</ex>o"
+ },
+ "Sig.re": {
+  "expan": "Sig<ex>no</ex>re"
+ },
+ "Monast.o": {
+  "expan": "Monast<ex>eri</ex>o"
+ },
+ "osserua<am>¯</am>": {
+  "expan": "osserua<ex>n</ex>"
+ }
+}
