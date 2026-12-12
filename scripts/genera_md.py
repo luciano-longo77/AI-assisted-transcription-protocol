@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Genera la trascrizione diplomatica in markdown dalle stesse sorgenti del TEI.
+
+Sorgenti:  carte/<T>/*.txt · norma/abbreviazioni.json · norma/<T>-struttura.json
+           norma/<T>-md-testa.md  (regime, legenda, indice: prosa dell'editore)
+
+Convenzioni rese qui: '/' separa le righe, attaccato quando la parola e spezzata;
+'//' separa le carte; il richiamo si rende '*<richiamo: X>*'; le abbreviazioni
+si sciolgono fra tonde. Un paragrafo per div di primo livello.
+"""
+import json, re, sys
+
+def tondo(expan):
+    e = re.sub(r'<ex>(.*?)</ex>', r'(\1)', expan)
+    return re.sub(r'<hi>(.*?)</hi>', r'(\1)', e)
+
+def genera(src, T):
+    ab_raw = json.load(open(f'{src}/norma/abbreviazioni.json', encoding='utf-8'))
+    st = json.load(open(f'{src}/norma/{T}-struttura.json', encoding='utf-8'))
+    ab = {re.sub(r'<am>(.*?)</am>', r'\1', k): tondo(v['expan']) for k, v in ab_raw.items()}
+    ab = dict(sorted(ab.items(), key=lambda x: -len(x[0])))
+    testa = open(f'{src}/norma/{T}-md-testa.md', encoding='utf-8').read()
+
+    # un paragrafo per ogni div di primo livello: si apre quando non ce n'e altro aperto
+    apre = {}
+    for d in st['divisioni']:
+        apre.setdefault(d['prima_di'], []).append(d['tipo'])
+    chiude = st.get('chiudi_prima_di', {})
+
+    paragrafi, corrente, aperti = [], [], []
+    for nome in st['ordine']:
+        pb = st['pb'][nome]
+        for c in chiude.get(pb, []):
+            while aperti and aperti.pop() != c: pass
+        for t in apre.get(pb, []):
+            if not aperti and corrente:
+                paragrafi.append(corrente); corrente = []
+            aperti.append(t)
+        righe = open(f'{src}/carte/{T}/{nome}.txt', encoding='utf-8').read().split('\n')
+        if righe and righe[-1] == '': righe.pop()
+        rich = None
+        if righe and righe[-1].startswith('<richiamo:'):
+            rich = righe.pop()[10:-1].strip()
+        pezzi = ''
+        for i, r in enumerate(righe):
+            for k, v in ab.items(): r = r.replace(k, v)
+            if r.endswith('='):
+                pezzi += r[:-1] + '/'
+            else:
+                pezzi += r + (' / ' if i < len(righe)-1 else '')
+        # 'c.' solo davanti a una segnatura di carta (12r, 3v); le carte
+        # preliminari portano il proprio nome
+        etichetta = f'c. {pb}' if re.fullmatch(r'\d+[rv]', pb) else pb
+        blocco = f'**({etichetta})** {pezzi}'
+        if rich: blocco += f' *<richiamo: {rich}>*'
+        corrente.append(blocco)
+    if corrente: paragrafi.append(corrente)
+
+    fuori = []
+    for i, p in enumerate(paragrafi):
+        testo = ' // '.join(p)
+        if i < len(paragrafi) - 1: testo += ' // '
+        fuori.append(testo)
+    return testa + '\n\n'.join(fuori) + '\n'
+
+if __name__ == '__main__':
+    src, T, dest = sys.argv[1], sys.argv[2], sys.argv[3]
+    open(dest, 'w', encoding='utf-8').write(genera(src, T))
+    print(f'scritto {dest}')
