@@ -48,11 +48,13 @@ def parole(radice, testimone, facciate):
     return n
 
 def leggi_log(radice, testimone):
+    """Solo i csv che hanno la forma del log: in log/ ne vivono anche altri."""
     righe = []
     for p in sorted(glob.glob(os.path.join(radice, 'log', testimone, '*.csv'))):
-        if p.endswith('serie.csv'):
+        lettore = csv.DictReader(open(p, encoding='utf-8'))
+        if 'LIVELLO' not in (lettore.fieldnames or []):
             continue
-        righe += list(csv.DictReader(open(p, encoding='utf-8')))
+        righe += list(lettore)
     return righe
 
 def deduplica(righe):
