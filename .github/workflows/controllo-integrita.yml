@@ -1,0 +1,48 @@
+# Segnala quando un commit svuota un documento o ne cambia la forma.
+#
+# Serve contro un errore di caricamento ricorrente: si carica su GitHub una
+# copia vecchia di un file, rimasta nella cartella dei download, e il
+# repository la accetta senza che nulla lo segnali. E' successo tre volte in
+# otto giorni, e ogni volta e' stato trovato per caso.
+#
+# Questo workflow NON scrive mai nel repository: guarda e basta. Se qualcosa
+# non torna, l'esecuzione fallisce e compare una X rossa nella scheda Actions,
+# con scritto quale file e quanto ha perso.
+#
+# Per una riduzione voluta si scrive  [riduzione voluta]  nel messaggio del
+# commit, e il controllo si salta.
+
+name: Controllo di integrita
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2          # serve il commit precedente per il confronto
+
+      - name: Prepara Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installa la libreria per leggere gli xlsx
+        run: pip install --quiet openpyxl
+
+      - name: Confronta questo commit con il precedente
+        run: |
+          if [ -z "$(git rev-parse --verify -q HEAD~1)" ]; then
+            echo "Primo commit del ramo: niente da confrontare."
+            exit 0
+          fi
+          python3 scripts/controlla_integrita.py HEAD~1 HEAD
