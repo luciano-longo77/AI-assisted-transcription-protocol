@@ -43,14 +43,16 @@
 
 ## 1. Che cosa stai leggendo
 
-L'edizione pubblica **due testi dello stesso manoscritto**, entrambi citabili, che non sono due stesure ma due prodotti distinti:
+**L'edizione è una sola: la trascrizione interpretativa** (`tei/A31_interpretativa.xml`). È il testo per la lettura, e ogni sua forma è il risultato delle regole dichiarate qui sotto.
 
-- **Livello A, trascrizione diplomatica** (`Archive/tei/A31_diplomatica.xml`). Registra il testimone: grafia, abbreviazioni non sciolte, divisione di riga e di carta, segni materiali, punti dubbi. Non normalizza nulla. È la base di collazione e il luogo dove sopravvive ogni dato linguistico.
-- **Livello B, trascrizione interpretativa** (`Archive/tei/A31_interpretativa.xml`). Restituisce un testo leggibile. **Questa Nota descrive soltanto il livello B.**
+Il manoscritto però si legge a **due livelli**, e l'edizione li porta tutti e due:
 
-Chi voglia studiare la lingua della scrivente deve usare il livello A. Il livello B è il testo per la lettura, e ogni sua forma è il risultato delle regole dichiarate qui sotto: sono scritte in modo che il lettore possa, in qualunque punto, ricostruire mentalmente che cosa stava sulla carta.
+- **Livello A, trascrizione diplomatica** (`tei/A31_diplomatica.xml`). Registra il testimone: grafia, abbreviazioni non sciolte, divisione di riga e di carta, segni materiali, punti dubbi. Non normalizza nulla. **Non si pubblica da solo**: è livello di servizio, base di collazione e di verifica, e il luogo in cui sopravvive ogni dato linguistico.
+- **Livello B, trascrizione interpretativa.** Restituisce un testo leggibile applicando le nove classi di questa Nota. **Questa Nota descrive soltanto il livello B.**
 
-> **Stato del testo.** Il file `Archive/tei/A31_interpretativa.xml` è stato prodotto sotto un regime editoriale **precedente** a questa Nota, che conservava la *h* etimologica, i nessi in *-tione*, la congiunzione *et* e la maiuscola reverenziale. Va rifatto, e fino a quel momento il testo interpretativo pubblicato **non** corrisponde ai criteri descritti in questa Nota. La sua `editorialDecl` dichiara il regime sotto cui è stato prodotto.
+Nell'edizione i due livelli **stanno nello stesso file**: ogni forma normalizzata porta accanto la forma vergata, in `choice` con `orig` e `reg`. Chi legge vede il testo regolarizzato; chi studia la lingua della scrivente risale a ciò che sta sulla carta senza cambiare documento; e **nessuna normalizzazione è irreversibile**, che è la condizione posta dal § 6 del protocollo.
+
+> **Stato del testo, al 13 dicembre 2026.** `tei/A31_interpretativa.xml` copre frontespizio-c. 5r sotto questa Nota, ma è ancora **un testo piatto**: porta i soli `<pb>`, senza `lb`, senza `choice` e senza richiami. La forma descritta qui sopra, con i due livelli nello stesso file, è il bersaglio e non lo stato: si raggiunge quando il testo interpretativo sarà generato dalle sorgenti invece che scritto a mano. Il file della prima applicazione, `Archive/tei/A31_interpretativa.xml`, è stato prodotto sotto un regime **precedente** a questa Nota, che conservava la *h* etimologica, i nessi in *-tione*, la congiunzione *et* e la maiuscola reverenziale: resta citabile come documento di quella applicazione e **non** corrisponde ai criteri descritti qui.
 
 ## 2. Il criterio, e il suo costo
 
@@ -192,7 +194,16 @@ Nessuna di queste forme è stata corretta, uniformata o resa coerente. **L'oscil
 
 Le parentesi quadre hanno due valori, distinti dal contenuto: con i punti sospensivi segnalano un guasto del testimone, con del testo segnalano una congettura. La distinzione è sufficiente perché una congettura è sempre testo e un guasto è sempre e solo `[...]`.
 
-Nella codifica TEI il cambio di carta è portato da `<pb/>`: i segni di questa tabella sono la resa a stampa di quella marcatura.
+Nella codifica TEI il cambio di carta è portato da `<pb/>` e quello di riga da `<lb/>`: i segni della tabella sono la resa a stampa di quella marcatura.
+
+**La forma vergata resta accanto a quella normalizzata.** Dove la normalizzazione cambia la forma, la codifica porta tutte e due le letture:
+
+```xml
+<choice><orig>uirtù</orig><reg>virtù</reg></choice>
+<choice><abbr>Mon.rio</abbr><expan>monasterio</expan></choice>
+```
+
+`orig` è ciò che sta sulla carta, `reg` ciò che questa Nota prescrive. Il lettore vede `reg`; chi verifica, o chi studia la lingua della scrivente, legge `orig`. **Nessuna classe da N1 a N9 produce una perdita**: ogni regola applicata resta leggibile al rovescio, e un errore di normalizzazione si corregge senza tornare all'originale.
 
 ## 6. L'apparato
 
@@ -265,6 +276,7 @@ Questa Nota è **versionata e citabile**: una modifica ai criteri è una nuova v
 
 | | data | |
 |---|---|---|
+| 1.0, rev. | 2026-12-13 | Chiarito il § 1: **l'edizione è una sola**, la trascrizione interpretativa, e porta dentro di sé la forma vergata. Il livello A non si pubblica da solo ed è livello di servizio e base di verifica. Aggiunti al § 5 i segni della codifica (`choice`, `orig`, `reg`) e la condizione di reversibilità. Rimandi portati dai file di `Archive/` a quelli correnti, e dichiarato lo stato reale del testo interpretativo. **Nessun criterio modificato**: regole, esempi, conteggi, decisioni e ordine delle nove classi sono invariati. |
 | **1.0** | 2026-09-27 | Prima redazione. Criteri della *Nota al testo* del *Castello dell'anima* trasferiti al testimone A 31 ed estesi con N3 (h etimologica), N4 (nessi latinizzanti), N5 (`et`) e la revisione di N8 (maiuscola reverenziale). Formalizzazione del criterio-limite, dell'ordine di applicazione e dei casi non delegabili. |
-| 1.0, rev. | 2026-11-14 | Aggiornati i rimandi del § 10 allo stato del repository: il protocollo è alla v1.2, il log della prima applicazione è in `Archive/` e in `data/` resta lo strumento vuoto. Precisato che la densità si calcola per tipo di errore e per modello, su finestre di dieci facciate, e che le classi `N1`-`N9` sono il vocabolario della validazione e non un asse della misura. **Nessun criterio modificato.** |
+| 1.0, rev. | 2026-11-14 | Aggiornati i rimandi del § 10 allo stato del repository: il protocollo era alla v1.2, il log della prima applicazione è in `Archive/` e in `data/` resta lo strumento vuoto. Precisato che la densità si calcola per tipo di errore e per modello, su finestre di dieci facciate, e che le classi `N1`-`N9` sono il vocabolario della validazione e non un asse della misura. **Nessun criterio modificato.** |
 | 1.0, rev. | 2026-09-28 | Revisione redazionale: il documento è riscritto per il lettore dell'edizione anziché per il gruppo di lavoro. **Nessun criterio modificato**: regole, esempi, conteggi, decisioni e ordine di applicazione sono invariati. Eliminato il piano di lavoro interno; lo stato del testo interpretativo è dichiarato in apertura; l'eccezione per il latino è in testa alle classi, perché vale per due di esse; le decisioni e la divergenza sul nesso `-tione` sono argomentate anziché tabulate. Restano perciò validi senza modifiche il *Prompt B* 2.0 e la skill che lo incapsula, che dichiarano il regime della Nota **1.0**. |
