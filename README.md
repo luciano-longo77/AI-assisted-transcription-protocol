@@ -37,170 +37,76 @@ What sets it apart from a digital edition is not the text but the **measurement*
 
 ## Come funziona
 
-**L'edizione è la trascrizione interpretativa.** La diplomatica è un livello di servizio: non si pubblica, resta in archivio ed è la base su cui si verificano le trascrizioni. Si misura lo stesso, anzi si misura soprattutto lei, perché **da una diplomatica pulita esce un'interpretativa più liscia**: l'errore che non entra al livello A non va corretto al livello B.
+**L'edizione è la trascrizione interpretativa.** La diplomatica è un livello di servizio: non si pubblica, resta in archivio ed è la base su cui si verificano le trascrizioni. Si misura lo stesso, anzi si misura soprattutto lei, perché da una diplomatica pulita esce un'interpretativa più liscia: l'errore che non entra al livello A non va corretto al livello B.
 
-Nei due schemi, **i riquadri azzurri a bordo pieno sono programmi che esistono**, quelli **tratteggiati sono da costruire**, gli esagoni arancioni sono i passi umani, e il riquadro viola è ciò che si pubblica. Niente è nascosto dietro una freccia: ogni verifica automatica porta il nome del file che la esegue.
+### Un giro, su una carta
 
-Ogni schema compare due volte: come **immagine**, che si adatta alla pagina e si ingrandisce con un clic, e come **codice Mermaid** dentro una riga pieghevole, perché è quella la forma che si versiona e si corregge. Le immagini in `docs/img/` si rigenerano da quel codice.
+**1. Dall'immagine alle bozze.** La facciata va a cinque fonti sotto il Prompt A: Claude due volte e Gemini due volte in sessioni cieche, più una sessione a contesto esteso che conosce il protocollo e le unità precedenti. Cinque testi dello stesso originale.
 
-### Oggi
+**2. Collazione.** Le cinque bozze si confrontano fra loro e si tiene solo ciò su cui divergono. Sulle cc. 6v-14r, per esempio, 172 luoghi divergenti sono stati ridotti a 48 decisioni, perché una lezione vale se è sostenuta da entrambi i modelli. L'editore non rilegge cinque testi: ne legge uno e guarda 48 punti.
+
+**3. L'editore valida sull'originale.** È il passo che nessun programma fa. Da qui esce il testo attestato, che si scrive in un file per facciata, una riga per ogni riga del manoscritto:
+
+```
+carte/A31/001v.txt
+────────────────────────────────────
+si chiamò Giulia, e fù alleuata nel
+tempo della sua fanciullezza con
+...
+come anche la Madre che si chiama=
+ua Giouanna d'Afflitto, nel Battesimo
+<richiamo: si>
+```
+
+L'`=` in fondo alla riga dice che la parola continua sotto. È il solo segno che serve: tutto il resto è ciò che sta sulla pagina.
+
+**4. Da quel file esce tutto il resto.** `scripts/genera.py` e `genera_md.py` leggono la carta, il sistema abbreviativo e la struttura, e scrivono le due serializzazioni:
+
+```
+nel TEI    si chiamò Giulia, e fù alleuata nel<lb/>tempo della sua
+           che si chiama<lb break="no"/>ua Giouanna d'Afflitto
+
+nel .md    si chiamò Giulia, e fù alleuata nel / tempo della sua
+           che si chiama/ua Giouanna d'Afflitto *<richiamo: si>*
+```
+
+Lo stesso `=` diventa `<lb break="no"/>` nel TEI e barra attaccata nel markdown. **Il testo esiste in un posto solo**, e le due forme non possono divergere perché nessuno le scrive a mano.
+
+**5. La macchina controlla, e dice dove.** A ogni modifica delle sorgenti, `genera-edizione.yml` rigenera i due file, verifica che il TEI sia ben formato, poi li spoglia tutti e due della loro marcatura e confronta i testi parola per parola. Se la parola 412 non coincide, l'esecuzione fallisce scrivendo quale. In più `controlla_integrita.py` gira su ogni commit e segnala un documento che perde più di un terzo delle righe o un csv che cambia numero di colonne: serve contro il caricamento della copia sbagliata, che è già capitato tre volte.
+
+**6. La diplomatica validata va al livello B.** Prompt B applica le nove classi della *Nota al testo*, l'editore valida di nuovo, e questa è l'edizione.
+
+**7. Ogni intervento finisce nel log**, con la carta, la riga, il tipo di errore, la forma proposta dalla macchina e la correzione umana. Oggi ci finisce **a mano**: è il punto più costoso del giro.
+
+**8. A chiusura di lotto si misura.** Densità di intervento per classe, confronto con la soglia, verdetto di stabilizzazione sulle dieci facciate. Da lì escono le norme emergenti e il profilo del testimone, che diventano il terzo input dei prompt del lotto successivo: **è questa freccia all'indietro che fa scendere il costo del lotto dopo.**
+
+<details>
+<summary>Vedi lo schema del giro</summary>
 
 ![Schema del flusso di lavoro attuale](docs/img/schema-oggi.png)
 
-<details>
-<summary>Apri lo schema in Mermaid, per modificarlo</summary>
-
-```mermaid
-flowchart TD
-    IMG([immagine della facciata]) --> FONTI
-
-    FONTI["<b>cinque bozze del livello A</b><br/>Prompt A v1.8 · Claude ×2 e Gemini ×2 ciechi<br/>+ sessione primaria a contesto esteso"]
-    FONTI --> COLL["<b>collazione</b> · apparato delle sole divergenze"]
-    COLL --> EDA
-
-    EDA{{"<b>EDITORE</b> · livello A · validazione sull'originale"}}
-    EDA -->|il testo attestato| SORG
-    EDA -->|gli interventi, a mano| LOG
-    EDA ==>|la diplomatica validata| PB
-
-    PB["<b>livello B</b> · Prompt B v2.4 · due fonti"] ==> EDB
-    EDB{{"<b>EDITORE</b> · livello B · applicazione della Nota al testo"}}
-    EDB -->|gli interventi, a mano| LOG
-    EDB ==> EDIZ
-
-    subgraph SERV ["livello di servizio"]
-        SORG["<b>sorgenti</b> · carte · norma · decisioni"]
-        SORG --> G1["scripts/genera.py · genera_md.py"]
-        G1 --> DIPL["<b>diplomatica</b> · TEI e markdown<br/><i>archivio e base di verifica</i>"]
-        DIPL -.-> V1["genera-edizione.yml<br/><i>riscontro parola per parola</i>"]
-        V1 -.->|se divergono, fallisce| SORG
-    end
-
-    EDIZ[["<b>EDIZIONE</b> · trascrizione interpretativa<br/>tei/A31_interpretativa.xml<br/><i>è questa che si pubblica</i>"]]
-
-    subgraph PROTO ["si misura"]
-        LOG[("<b>log</b> · ogni intervento col suo luogo")]
-        LOG --> MIS["<b>misura</b> · D per classe · θ · finestra N · M4<br/><i>a mano</i>"]
-        MIS --> STR["<b>a chiusura di lotto</b><br/>norme emergenti · profilo del testimone"]
-    end
-
-    STR ==>|terzo input dei prompt| FONTI
-    DIPL -.->|serve a verificare la trascrizione| EDIZ
-
-    VIG["<b>controllo di integrità</b> · controlla_integrita.py<br/><i>su ogni commit</i>"]
-
-    classDef umano fill:#fde8c7,stroke:#b5651d,stroke-width:3px
-    classDef auto fill:#e8f0fe,stroke:#4a76c4
-    classDef prog fill:#dce9fb,stroke:#2d5aa0,stroke-width:2px
-    classDef dato fill:#eef3e2,stroke:#6b8e3e
-    classDef ai fill:#fdf3e0,stroke:#d2a24c
-    classDef ediz fill:#f3e8f7,stroke:#8e5aa8,stroke-width:4px
-    class EDA,EDB umano
-    class SORG,DIPL auto
-    class G1,V1,VIG prog
-    class LOG,MIS,STR dato
-    class FONTI,COLL,PB ai
-    class EDIZ ediz
-```
-
 </details>
 
-**Due passi sono umani, e sono gli stessi a ogni facciata:** la validazione del livello A sull'originale e l'applicazione della *Nota al testo* al livello B.
+### Che cosa cambia nella fase 2
 
-Il testo attestato entra nelle sorgenti, da cui `genera.py` e `genera_md.py` producono la diplomatica; `genera-edizione.yml` verifica che il TEI sia ben formato e che il testo spogliato dei due file coincida parola per parola, e **fallisce indicando la parola** se divergono. Gli interventi entrano nel log, e oggi ci entrano **a mano**: è il punto più costoso del giro.
+**Le cinque bozze diventano una.** Un modello addestrato sulle trascrizioni già validate: deterministico, senza chiavi API, rieseguibile fra dieci anni. Le trascrizioni che l'editore valida oggi sono il suo materiale di addestramento, e si producono come scarto del lavoro ordinario.
 
-Fuori dal flusso, `controlla_integrita.py` gira su ogni commit e segnala un documento che perde gran parte del contenuto o un csv che cambia forma.
+**La bozza si conserva** in `bozze/`, invece di essere scartata. È il dato grezzo dell'esperimento: permette a un terzo di rifare la misura invece di crederci sulla parola.
 
-Dalla misura, a chiusura di lotto, escono le norme emergenti e il profilo del testimone, che diventano il terzo input dei prompt del lotto successivo. **È la freccia spessa**, ed è l'unica ragione per cui il metodo scala.
+**Il log si ricava dal diff** fra la bozza conservata e il testo validato. Ogni differenza è una riga, con il suo luogo: il passo 7 smette di costare tempo, e all'editore resta solo la ragione di una decisione, dove c'è una ragione.
 
-### Fase 2, prima del rilascio
+**Anche il livello B esce dall'LLM.** Nella *Nota al testo* otto classi su nove sono sostituzioni con le loro liste d'eccezione, e i casi riservati all'editore sono marcatori riconoscibili (`// (c. ?)`, `[?]`, `[lettera incerta]`), non giudizi. Resta `N9`, la punteggiatura dove il segno decide il senso, che la norma riserva già all'editore. Il normalizzatore non sostituisce l'editore: sostituisce l'LLM fra la diplomatica validata e l'editore.
+
+**L'edizione diventa un TEI solo, con la diplomatica dentro.** Ogni forma normalizzata porta accanto la forma vergata, in `choice` con `orig` e `reg`: chi legge vede il testo regolarizzato, chi studia la lingua della scrivente risale a ciò che sta sulla carta, e nessuna normalizzazione è irreversibile.
+
+**Si entra dall'interfaccia.** Chi usa lo strumento carica l'immagine, e il caricamento avvia il giro; alla fine riceve la trascrizione **e il log della propria misura**. L'editore del disegno è lui: il passo umano non sparisce perché il manoscritto è di un altro, cambia solo chi lo compie.
+
+<details>
+<summary>Vedi lo schema della fase 2</summary>
 
 ![Schema del flusso di lavoro della fase 2](docs/img/schema-fase2.png)
 
-<details>
-<summary>Apri lo schema in Mermaid, per modificarlo</summary>
-
-```mermaid
-flowchart TD
-    IMG([chi usa lo strumento]) --> WEB
-    WEB["<b>interfaccia web</b><br/>si carica l'immagine, e il caricamento avvia il giro"]
-    WEB --> MOD
-
-    MOD["<b>modello addestrato</b> · una fonte sola, deterministica<br/><i>niente chiavi API, niente servizi</i>"]
-    MOD --> GRD["<b>guardie</b> · scripts/guardie.py"]
-    GRD --> BOZ["<b>bozza conservata</b> in bozze/<br/><i>dato grezzo dell'esperimento</i>"]
-    BOZ --> EDA
-
-    EDA{{"<b>EDITORE</b> · livello A · corregge la carta"}}
-    EDA -->|il testo attestato| SORG
-    EDA -.->|bozza contro testo validato| DIFF["<b>scripts/log_dal_diff.py</b>"]
-    DIFF --> LOG
-
-    SORG ==> NORM["<b>normalizzatore N1-N9</b> · scripts/normalizza.py<br/>regole in ordine fisso, deterministiche<br/><i>segnala i casi riservati, non li decide</i>"]
-    NORM ==> EDB{{"<b>EDITORE</b> · livello B"}}
-    EDB ==> EDIZ
-
-    subgraph SERV ["livello di servizio"]
-        SORG["<b>sorgenti</b> · carte · norma · decisioni"]
-        SORG --> G1["scripts/genera.py · genera_md.py"]
-        G1 --> DIPL["<b>diplomatica</b> · archivio e base di verifica"]
-        DIPL -.-> V1["genera-edizione.yml<br/><i>riscontro parola per parola</i>"]
-        V1 -.->|se divergono, fallisce| SORG
-    end
-
-    EDIZ[["<b>EDIZIONE</b> · TEI interpretativo<br/><b>con la diplomatica dentro</b>: choice · orig · reg<br/><i>ogni normalizzazione dichiarata e reversibile</i>"]]
-
-    subgraph PROTO ["si misura · automatico"]
-        LOG[("<b>log</b>")] --> MIS["<b>scripts/metriche.py</b> · D · θ · finestra N · M4"]
-    end
-
-    SORG --> GT["<b>scripts/ground_truth.py</b> · righe allineate all'immagine"]
-    GT --> CHIUSURA
-    MIS --> CHIUSURA["<b>a chiusura di lotto</b><br/>norme e profilo · guardie rifatte · modello riaddestrato"]
-    CHIUSURA ==>|il lotto successivo costa meno| MOD
-
-    EDIZ ==>|restituisce la trascrizione| WEB
-    MIS ==>|e il log della misura| WEB
-    EDIZ --> PUB["<b>rilascio</b> · quattro oggetti con DOI<br/>corpus · modello · protocollo · software"]
-
-    VIG["<b>controllo di integrità</b> · controlla_integrita.py"]
-
-    classDef umano fill:#fde8c7,stroke:#b5651d,stroke-width:3px
-    classDef auto fill:#e8f0fe,stroke:#4a76c4
-    classDef prog fill:#dce9fb,stroke:#2d5aa0,stroke-width:2px
-    classDef daFare fill:#f4f7fc,stroke:#2d5aa0,stroke-width:2px,stroke-dasharray:7 4
-    classDef dato fill:#eef3e2,stroke:#6b8e3e
-    classDef ai fill:#fdf9f0,stroke:#d2a24c,stroke-width:2px,stroke-dasharray:7 4
-    classDef ediz fill:#f3e8f7,stroke:#8e5aa8,stroke-width:4px
-    class EDA,EDB umano
-    class SORG,DIPL auto
-    class G1,V1,VIG,GRD prog
-    class NORM,DIFF,MIS,GT,WEB daFare
-    class LOG,CHIUSURA dato
-    class MOD,BOZ ai
-    class EDIZ,PUB ediz
-```
-
 </details>
-
-
-**L'edizione diventa un TEI solo, con la diplomatica dentro.** Ogni forma normalizzata porta accanto la forma vergata, in `choice` con `orig` e `reg`: chi legge vede il testo regolarizzato, chi verifica risale a ciò che sta sulla carta, e nessuna normalizzazione è irreversibile. È la ragione per cui il livello A, che non si pubblica, va comunque codificato bene: finisce dentro quello che si pubblica.
-
-Cambiano quattro cose, e il passo umano non è fra queste.
-
-**Il trascrittore diventa un modello addestrato** sulle trascrizioni già validate: una fonte sola invece di cinque, deterministica, senza chiavi API.
-
-**La bozza si conserva** in `bozze/`. È il dato grezzo dell'esperimento, quello che permette a un terzo di rifare la misura invece di crederci sulla parola.
-
-**Il log si ricava dal diff** fra la bozza conservata e il testo validato, e la misura diventa un programma.
-
-**Anche il livello B esce dall'LLM.** Nella *Nota al testo* otto classi su nove sono sostituzioni con le loro liste d'eccezione, e i casi riservati all'editore sono marcatori riconoscibili (`// (c. ?)`, `[?]`, `[lettera incerta]`), non giudizi. Resta `N9`, la punteggiatura dove il segno decide il senso, che la norma riserva già all'editore. Il normalizzatore **non sostituisce l'editore**: sostituisce l'LLM fra la diplomatica validata e l'editore.
-
-Al rilascio **l'LLM non c'è più da nessuna parte**: un modello di pesi, un motore di regole, due controlli automatici.
-
-**L'interfaccia non è l'uscita, è la porta.** Chi usa lo strumento non clona niente: carica l'immagine, e **il caricamento stesso avvia il giro**. Alla fine è sempre l'interfaccia che restituisce, e restituisce due cose, la trascrizione **e il log della misura**. Non solo un testo: il testo e quanto fidarsene.
-
-Nel disegno l'editore è chi sta usando lo strumento. Il passo umano non sparisce perché il manoscritto è di un altro: cambia solo chi lo compie.
 
 ## Struttura / Layout
 
