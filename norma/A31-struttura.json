@@ -168,5 +168,42 @@
   "1r": [
    "frontespizio"
   ]
- }
+ },
+ "paragrafi": [
+  {
+   "n": "1",
+   "carta": "001r",
+   "parola": 31
+  },
+  {
+   "n": "2",
+   "carta": "001v",
+   "parola": 82
+  },
+  {
+   "n": "3",
+   "carta": "002r",
+   "parola": 78
+  },
+  {
+   "n": "4",
+   "carta": "002v",
+   "parola": 89
+  },
+  {
+   "n": "5",
+   "carta": "003v",
+   "parola": 71
+  },
+  {
+   "n": "6",
+   "carta": "004r",
+   "parola": 94
+  },
+  {
+   "n": "7",
+   "carta": "005r",
+   "parola": 74
+  }
+ ]
 }
