@@ -11,6 +11,11 @@
 # norma/A31-md-testa.md; per cambiare la norma del livello B si cambia
 # norma/A31-lessico.json.
 #
+# Prima di generare, scripts/valida_sorgenti.py controlla le sorgenti: un uguale
+# fuori da fine riga, una barra rimasta da una bozza, un richiamo fuori posto o
+# una carta assente da `ordine` fermano il workflow prima che i generatori ci
+# lavorino sopra.
+#
 # Questo workflow SCRIVE nel repository: committa i file generati quando
 # differiscono da quelli presenti. Scrive solo i tre file generati, mai sulle
 # sorgenti. Ogni scrittura è un commit visibile, firmato github-actions,
@@ -33,6 +38,7 @@ on:
       - 'scripts/genera_md.py'
       - 'scripts/genera_edizione.py'
       - 'scripts/normalizza.py'
+      - 'scripts/valida_sorgenti.py'
       - '.github/workflows/genera-edizione.yml'
   workflow_dispatch:
 
@@ -54,6 +60,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Controlla le sorgenti
+        run: python3 scripts/valida_sorgenti.py A31
 
       - name: Genera il TEI diplomatico
         run: python3 scripts/genera.py . A31 tei/A31_diplomatica.xml
