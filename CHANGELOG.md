@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.17.0-niente-scritto-a-mano · 2026-12-13](#0170-niente-scritto-a-mano---2026-12-13)
 - [0.16.0-misura-prodotta · 2026-12-13](#0160-misura-prodotta---2026-12-13)
 - [0.15.0-livello-B-generato · 2026-12-13](#0150-livello-b-generato---2026-12-13)
 - [0.14.1-controllo-di-integrita · 2026-12-13](#0141-controllo-di-integrita---2026-12-13)
@@ -25,6 +26,20 @@
 - [0.3.0-protocolloA · 2026-08-25](#030-protocolloa---2026-08-25)
 - [0.2.0-rodaggio · 2026-08-25](#020-rodaggio---2026-08-25)
 - [0.1.0-setup · 2026-08](#010-setup---2026-08)
+
+---
+## [0.17.0-niente-scritto-a-mano] - 2026-12-13
+### Aggiunto
+- **Il controllo a monte dei generatori.** `scripts/valida_sorgenti.py` legge carte, struttura, lessico, intestazioni e decisioni prima che i generatori ci lavorino sopra, e il workflow lo esegue per primo: se una sorgente e malformata il giro si ferma e i file generati restano quelli buoni. Controlla l'uguale solo a fine riga, il richiamo solo in ultima posizione e uno solo, nessuna barra o marcatore di bozza finiti nella sorgente, nessun carattere invisibile, che ogni carta sul disco compaia in `ordine` e viceversa, che nessun blocco cominci oltre le righe della carta, e che nessun tipo stia insieme fra le minuscole e fra le maiuscole del lessico. Provato su dieci guasti introdotti apposta: li riconosce tutti.
+- **`scripts/ground_truth.py`: il ground truth testuale si esporta da se.** Una voce per riga di manoscritto, con il riferimento all'immagine calcolato dalla facciata, il tipo (testo o richiamo), e un manifesto con totali, licenza, alfabeto e **le convenzioni dichiarate**, compresa quella che il ground truth non copre la cartulazione perche non si trascrive. Sulle dieci facciate validate: 178 righe, 5 immagini, 5680 caratteri, 57 caratteri distinti, di cui undici visti due volte o meno. Il manifesto dichiara anche cio che manca e non va nascosto: la segmentazione delle righe sull'immagine, che e l'altra meta del ground truth.
+- **`scripts/genera_md_B.py` e `norma/A31-md-testa-B.md`: l'ultimo file di testo smette di essere scritto a mano.** Il markdown interpretativo non si redige piu: si ricava dal TEI interpretativo prendendo la lettura `reg` dentro ogni `choice`. Le due serializzazioni del livello B non possono divergere, perche la seconda e una vista sulla prima, e il workflow lo verifica parola per parola come gia faceva per il livello A: 943 parole, coincidono. **Nel repository non resta nessun file di testo redatto a mano**: cinque prodotti generati e cinque riscontri a ogni commit.
+
+### Corretto
+- **Quarto incidente da caricamento: due intestazioni scambiate.** `norma/A31-md-testa-B.md` e stato caricato sopra `norma/A31-md-testa.md`, e il workflow ha rigenerato il markdown diplomatico con l'intestazione del livello interpretativo: la trascrizione diplomatica si intitolava «Trascrizione interpretativa» e dichiarava le nove classi di normalizzazione. Il corpo del testo non era toccato. Recuperata l'intestazione dalla cronologia, il file generato e tornato identico a prima.
+- **Il controllo d'integrita non poteva vedere quell'errore**, e non e un suo difetto: il file aveva 29 righe prima e 29 dopo, e due intestazioni scambiate sono entrambe ben formate, della stessa lunghezza, e producono un file valido. Il livello dichiarato e l'unico segno che le separa. `valida_sorgenti.py` ora controlla che ciascuna delle quattro intestazioni dichiari in apertura il proprio livello, e rifiuta quella che dichiara l'altro: rifatto girare l'incidente, lo ferma prima che il workflow generi.
+
+### Deciso
+- **Il workflow genera e committa cinque prodotti**, non piu tre: i due TEI, i due markdown e `ground-truth/A31/`. Tutti si rifanno dalle sole sorgenti, e ognuno ha il suo riscontro. Resta vero per tutti il divieto di modificarli a mano, perche la prima rigenerazione ci scrive sopra.
 
 ---
 ## [0.16.0-misura-prodotta] - 2026-12-13
