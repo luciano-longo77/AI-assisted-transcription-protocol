@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.16.0-misura-prodotta · 2026-12-13](#0160-misura-prodotta---2026-12-13)
 - [0.15.0-livello-B-generato · 2026-12-13](#0150-livello-b-generato---2026-12-13)
 - [0.14.1-controllo-di-integrita · 2026-12-13](#0141-controllo-di-integrita---2026-12-13)
 - [0.14.0-sorgente-unica · 2026-12-12](#0140-sorgente-unica---2026-12-12)
@@ -24,6 +25,24 @@
 - [0.3.0-protocolloA · 2026-08-25](#030-protocolloa---2026-08-25)
 - [0.2.0-rodaggio · 2026-08-25](#020-rodaggio---2026-08-25)
 - [0.1.0-setup · 2026-08](#010-setup---2026-08)
+
+---
+## [0.16.0-misura-prodotta] - 2026-12-13
+### Aggiunto
+- **La misura smette di essere compilata e diventa prodotta.** Quattro pezzi che prima non c'erano: `bozze/` con il formato dichiarato, `scripts/registra_bozza.py`, `scripts/log_dal_diff.py` e `scripts/metriche.py`. Il log si ricava dal confronto fra la bozza registrata e la sorgente validata; all'editore restano i tre campi che nessun confronto può dedurre, la norma che emerge, l'esito nella finestra e l'aggregazione delle righe. Sul banco di prova, quattro bozze con errori noti: 20 eventi, 13 punti distinti, 13 interventi, e le tre fonti che normalizzano la stessa forma deduplicate a un intervento solo, come prescrive lo schema del log.
+- **La bozza si conserva con la sua provenienza.** Ogni bozza porta fonte, modello nella forma esatta restituita dal servizio, versione del prompt e del protocollo, data e impronta `sha256`. L'impronta lega la dichiarazione a quei byte: una bozza modificata dopo la registrazione viene intercettata. Una bozza registrata non si sovrascrive, perché una riesecuzione è un'altra passata e il ripensamento è un dato.
+- **`scripts/accuratezza.py`: `CER` e `WER` accanto a `D`.** Con due indicatori che la distanza di edizione non vede, perché al livello A ammodernare non è un errore di lettura ma una violazione della norma: quante forme intoccabili del testimone sopravvivono, e quante forme la fonte ha modernizzato di sua iniziativa. Il banco di prova mostra perché servono tutte e due le letture: una bozza con `CER` dell'1,11%, che a guardare solo quello sembra buona, perde l'11% delle forme intoccabili e ammoderna venti parole su mille, quattro volte le altre.
+- **`scripts/metriche.py` applica M4** classe per classe con le due condizioni congiuntive, `D` sotto soglia **e** nessun intervento sistematico, e con `--serie` scrive una riga per unità: è la curva su cui si legge se le decisioni validate migliorino davvero le elaborazioni successive.
+
+### Corretto
+- **`scripts/metriche.py` leggeva come log tutti i csv della cartella** e andava in errore sul primo csv di forma diversa. Difetto emerso facendo girare la catena intera prima di consegnare il pezzo seguente, non dopo.
+- **`scripts/accuratezza.py` confrontava le parole per posizione**, e una parola mancante faceva slittare tutte le altre producendo falsi ammodernamenti. È lo stesso errore già commesso sull'unità 7 e corretto allo stesso modo, con l'allineamento.
+- **`scripts/log_dal_diff.py`**: il richiamo risultava diverso pur essendo identico, perché era un token solo da una parte e due dall'altra; e una parola mancante veniva classificata come unione invece che come omissione.
+
+### Dichiarato
+- **Il `D` del livello B non misura più la stessa grandezza.** Fino al lotto 1 contava gli interventi dell'editore sulla normalizzazione di un modello, 22 interventi e `D` 23,2. Dal lotto 2 il livello B è generato da un motore deterministico e ciò che si conta sono i **rinvii della norma all'editore**: 38 luoghi su 979 parole, con **zero errori ciechi**. I due numeri non si mettono in serie, e la serie del livello B riparte dal lotto 2. Il livello A non è toccato. In [`docs/PARAMETRI.md`](docs/PARAMETRI.md), sezione *Metrica*.
+- **Il lotto 1 non ha bozze conservate**, perché la cartella non esisteva. La sua misura resta leggibile nel log ma non è rifacibile da un terzo, `FORMA_AI` è fedele ma non verificabile, e nessuna misura di accuratezza è ricostruibile per quelle dieci facciate. Resta l'unico lotto in questa condizione. Nel § 3 del protocollo, fra le garanzie, e fra le limitazioni dichiarate dei dati.
+- **Come si compila il log dal lotto 2**, in [`schema/data-dictionary.md`](schema/data-dictionary.md): quali campi produce lo script, quali propone dichiarandolo, quali restano all'editore.
 
 ---
 ## [0.15.0-livello-B-generato] - 2026-12-13
