@@ -23,7 +23,7 @@
 
 ## IT - Che cos'è
 
-Modello editoriale operativo per rendere **scalabile la trascrizione interpretativa** di manoscritti omogenei, mantenendo il controllo umano sulle decisioni normative. Un LLM opera come **acceleratore sotto supervisione**, non come decisore. Il protocollo distingue trascrizione **diplomatica (A)** e **interpretativa (B)**, registra ogni intervento in un **log** e ne astrae le **norme emergenti**.
+Modello editoriale operativo per portare **su larga scala la trascrizione interpretativa** di manoscritti omogenei, mantenendo il controllo umano sulle decisioni normative. Un LLM opera come **acceleratore sotto supervisione**, non come decisore. Il protocollo distingue trascrizione **diplomatica (A)** e **interpretativa (B)**, registra ogni intervento in un **log** e ne astrae le **norme emergenti**.
 
 Ciò che lo distingue da un'edizione digitale non è il testo, ma la **misura**: quanto intervento editoriale umano resta necessario, per classe di fenomeno, con il luogo di ciascun intervento. È la grandezza che i cataloghi di modelli non registrano, perché misurano l'errore della macchina e non il lavoro che resta all'uomo.
 
