@@ -2,63 +2,100 @@
 
 ## Indice
 
-- [0.13.1-allineamento-a-10-facciate · 2026-12-11](#0131-allineamento-a-10-facciate--2026-12-11)
-- [0.13.0-unita-7 · 2026-12-11](#0130-unita-7--2026-12-11)
-- [0.12.0-misura-e-prompt · 2026-12-05](#0120-misura-e-prompt--2026-12-05)
-- [0.11.1-unita-6-livello-B · 2026-12-05](#0111-unita-6-livello-b--2026-12-05)
-- [0.11.0-unita-6 · 2026-12-04](#0110-unita-6--2026-12-04)
-- [0.10.1-unita-5-livello-B · 2026-12-04](#0101-unita-5-livello-b--2026-12-04)
-- [0.10.0-unita-5 · 2026-12-04](#0100-unita-5--2026-12-04)
-- [0.9.1-correzioni-post-pilota · 2026-12-02](#091-correzioni-post-pilota--2026-12-02)
-- [0.9.0-applicazione-A-B · 2026-11-17](#090-applicazione-a-b--2026-11-17)
-- [0.8.2-preparazione-run · 2026-11-14](#082-preparazione-run--2026-11-14)
-- [0.8.1-chiarimenti · 2026-11-14](#081-chiarimenti--2026-11-14)
-- [0.8.0-protocollo-v1.2 · 2026-11-14](#080-protocollo-v12--2026-11-14)
-- [0.7.0-riordino · 2026-11-01](#070-riordino--2026-11-01)
-- [0.6.0-norma · 2026-09-28](#060-norma--2026-09-28)
-- [0.5.0-automazione · 2026-09-27](#050-automazione--2026-09-27)
-- [0.4.0-protocolloB · 2026-08-25](#040-protocollob--2026-08-25)
-- [0.3.0-protocolloA · 2026-08-25](#030-protocolloa--2026-08-25)
-- [0.2.0-rodaggio · 2026-08-25](#020-rodaggio--2026-08-25)
-- [0.1.0-setup · 2026-08](#010-setup--2026-08)
+- [0.14.1-controllo-di-integrita · 2026-12-13](#0141-controllo-di-integrita---2026-12-13)
+- [0.14.0-sorgente-unica · 2026-12-12](#0140-sorgente-unica---2026-12-12)
+- [0.13.1-allineamento-a-10-facciate · 2026-12-11](#0131-allineamento-a-10-facciate---2026-12-11)
+- [0.13.0-unita-7 · 2026-12-11](#0130-unita-7---2026-12-11)
+- [0.12.0-misura-e-prompt · 2026-12-05](#0120-misura-e-prompt---2026-12-05)
+- [0.11.1-unita-6-livello-B · 2026-12-05](#0111-unita-6-livello-b---2026-12-05)
+- [0.11.0-unita-6 · 2026-12-04](#0110-unita-6---2026-12-04)
+- [0.10.1-unita-5-livello-B · 2026-12-04](#0101-unita-5-livello-b---2026-12-04)
+- [0.10.0-unita-5 · 2026-12-04](#0100-unita-5---2026-12-04)
+- [0.9.1-correzioni-post-pilota · 2026-12-02](#091-correzioni-post-pilota---2026-12-02)
+- [0.9.0-applicazione-A-B · 2026-11-17](#090-applicazione-a-b---2026-11-17)
+- [0.8.2-preparazione-run · 2026-11-14](#082-preparazione-run---2026-11-14)
+- [0.8.1-chiarimenti · 2026-11-14](#081-chiarimenti---2026-11-14)
+- [0.8.0-protocollo-v1.2 · 2026-11-14](#080-protocollo-v12---2026-11-14)
+- [0.7.0-riordino · 2026-11-01](#070-riordino---2026-11-01)
+- [0.6.0-norma · 2026-09-28](#060-norma---2026-09-28)
+- [0.5.0-automazione · 2026-09-27](#050-automazione---2026-09-27)
+- [0.4.0-protocolloB · 2026-08-25](#040-protocollob---2026-08-25)
+- [0.3.0-protocolloA · 2026-08-25](#030-protocolloa---2026-08-25)
+- [0.2.0-rodaggio · 2026-08-25](#020-rodaggio---2026-08-25)
+- [0.1.0-setup · 2026-08](#010-setup---2026-08)
 
 ---
-## [0.13.1-allineamento-a-10-facciate] — 2026-12-11
+## [0.14.1-controllo-di-integrita] - 2026-12-13
+### Aggiunto
+- **`scripts/controlla_integrita.py` e `.github/workflows/controllo-integrita.yml`**, in sola lettura, contro l'errore di caricamento ricorrente. Due controlli: un documento che perde più di un terzo delle righe in un commit solo, e un csv che cambia numero di colonne, perché un markdown letto come csv dà righe tutte da una colonna ed è formalmente valido. Provato sui tre incidenti già in cronologia, li riconosce tutti e tre; su venti commit recenti non produce falsi positivi. Una riduzione voluta si dichiara scrivendo `[riduzione voluta]` nel messaggio del commit.
+- **`scripts/guardie.py`, `norma/guardie.json` e `scripts/estrai.py`** entrano in repository.
+
+### Corretto
+- **`docs/PARAMETRI.md`: terzo incidente da caricamento in otto giorni.** Una versione anteriore al 2 dicembre caricata sopra quella corrente, da 274 righe a 87. Persi di nuovo la definizione del numeratore di `D`, il verdetto di M4 sul lotto 1, il ruolo della terza fonte e le decisioni dell'11 e del 12 dicembre. Recuperato dal commit precedente. È l'incidente che ha motivato il controllo automatico.
+- **Due link rotti** a `protocollo/Protocollo_v1.2.md`, in `README.md` e in `docs/Nota_al_testo.md`, rimasti dopo la rinominazione del protocollo in v1.3.
+- **Le lineette lunghe e medie** tolte da README, protocollo, PARAMETRI, Nota al testo e CHANGELOG: dove facevano da virgola sono virgole, dove aprivano un elenco sono due punti, negli intervalli e nelle celle vuote di tabella sono trattini brevi. Nessun criterio editoriale è stato toccato.
+- **L'indice del CHANGELOG, e le sue venti ancore.** La sostituzione automatica delle lineette aveva colpito anche i titoli delle versioni, dove un trattino separa il numero dalla data: tutte le ancore cambiavano e ogni voce dell'indice si rompeva. L'indice è ora **rigenerato dai titoli**, con le ancore calcolate invece che scritte a mano, e non può più divergere.
+
+---
+## [0.14.0-sorgente-unica] - 2026-12-12
+### Aggiunto
+- **La sorgente unica.** Il testo del testimone esiste ora in un posto solo: `carte/A31/`, un file per facciata, una riga per ogni riga del manoscritto, con `=` dove la parola è spezzata e le abbreviazioni nella forma vergata. Accanto, `norma/` porta il sistema abbreviativo (13 forme, ricavate dal TEI), la struttura dei blocchi e le intestazioni in prosa; `decisioni/A31/` le decisioni editoriali ancorate a carta, riga e parola.
+- **`scripts/genera.py` e `scripts/genera_md.py`**, che da quelle sorgenti riscrivono il TEI diplomatico e la trascrizione in markdown. La prova che li ha validati: rigenerati dalle sorgenti, i due file risultano **identici byte per byte** a quelli già validati, salvo le sei righe della correzione strutturale. 169 righe di testo, 157 `lb`, 40 `break="no"`, 13 abbreviazioni, 2 note genetiche e 9 richiami si riproducono senza scarti.
+- **`.github/workflows/genera-edizione.yml`**, che li esegue a ogni modifica delle sorgenti, verifica che il TEI sia ben formato e **controlla che il testo spogliato dei due file coincida parola per parola**, fallendo e indicando la parola in caso di divergenza. Al primo giro: «riscontro TEI <-> md: 941 parole, coincidono».
+- **Le guardie**, ricavate dal log: 26 sostituzioni, 22 forme intoccabili, 15 monosillabi da verificare.
+
+### Corretto
+- **La gerarchia dei `div` nel TEI.** Il `div type="vita"` si apriva **dopo** la chiusura del `div type="capitolo"`, come suo fratello invece che come suo contenitore: la codifica diceva che il capitolo primo finiva a c. 1r e che da c. 1v correva un blocco senza titolo. Difetto invisibile alla lettura, trovato soltanto ricostruendo la gerarchia per rigenerarla. Corretta anche la collocazione incoerente del `pb`, fuori dal `div` per le prime due carte e dentro per le altre.
+- **`README.md`** riscritto sullo stato reale: dichiarava ancora Prompt A v1.5 e B v2.2, e «frontespizio-c. 3r» in tre punti. Aggiunte la sezione sulle sorgenti e i file generati, e quella sulla misura, che prima non riportava un solo numero.
+
+### Deciso
+- **Protocollo v1.3.** Principi, metrica, garanzie e schema del log restano quelli della v1.2. Cambia il disegno sperimentale, ed è per questo che la versione si incrementa: il § 5 registra gli **esiti** delle ipotesi sul lotto 1, ne aggiunge una **quarta** dichiarata prima del lotto 2, il § 4 introduce il **corpus di prova esterno**, e il § 7 precisa la divisione dei compiti fra modello addestrato e LLM alla luce della misura.
+- **Prompt A v1.8.** R5 vietava di trascrivere i segni materiali di a-capo, compreso `=`, mentre la regola 7 prescrive il richiamo nella forma vergata: le due regole si contraddicevano, e il prompt vinceva. È per questo che **nessuna delle quattro passate cieche aveva conservato `Bene=`**. Ora il segno si sostituisce con la barra a fine riga e si conserva dentro il richiamo. Aggiunta R6-bis: cartulazione, note di possesso, ex libris e timbri non si trascrivono. R3 rafforzata sui monosillabi.
+- **Prompt B v2.4.** La tabella del § 0 descriveva un solo comportamento del richiamo su tre e prescriveva di ricomporre sempre. Aggiunto che il segno di troncamento del richiamo non va mai a testo: `Bene=` non chiede di ricomporre, chiede di cadere come ogni altro richiamo.
+- **I file generati non si modificano a mano.** `tei/A31_diplomatica.xml` e `data/trascrizioni/A31_diplomatica.md` sono prodotti dalle sorgenti e riscritti a ogni rigenerazione.
+
+### Nota
+- **Il lessico delle guardie non trasferisce, le classi sì.** Costruite sul solo lotto 1 e provate alla cieca sull'unità 7, le 26 sostituzioni non hanno agito nemmeno una volta, perché l'unità 7 è testo nuovo con parole nuove. Una sola classe d'allerta, l'accento sul monosillabo, copre invece il **48% di tutti gli scostamenti** delle cinque fonti. La guardia utile non è un dizionario di errori: sono tre o quattro classi che obbligano a guardare l'immagine.
+- **`Bene=` si risolve come anticipazione abbreviata di parola intera.** La c. 6v attacca con «Benedetto» e la c. 6r finiva con «Exaudilla Dio», parola intera: la parola non è spezzata al confine di carta, e il `=` fa dentro il richiamo il lavoro che `:` fa in `Rigl:` e `Monas:`.
+- **Il ground truth per un modello addestrato si sta producendo come scarto.** Il TEI segna ogni riga del manoscritto e conserva la forma vergata delle abbreviazioni: le facciate validate sono già convertibili in righe allineate all'immagine, senza cambiare niente nel flusso di lavoro.
+
+---
+## [0.13.1-allineamento-a-10-facciate] - 2026-12-11
 ### Cambiato
-- **Il tratto pubblicato segue il livello B.** I quattro file dell'edizione — `A31_diplomatica.md`, `A31_interpretativa.md` e i due TEI — si fermano tutti a **c. 5r**, 10 facciate, la finestra chiusa del lotto 1. Il livello A dell'unità 7, pubblicato fino a c. 6r poche ore prima, è stato riportato a c. 5r. Il testo non è in discussione: è validato. In discussione era l'edizione, che con i due livelli a tratti diversi obbliga chi la legge a ricostruire quale sia il tratto buono.
-- **Il profilo del testimone è confinato alla finestra chiusa**, frontespizio–c. 5r, e le sue statistiche sono ricalcolate su quel tratto: **84 caratteri accentati su 941 parole, tutti gravi** — `ù` 33, `à` 27, `ò` 16, `ì` 7, `è` 1, su 33 forme distinte, nessun acuto. `fù` 15 contro un solo `fu`, `à` preposizione accentata 8 volte su 8.
-- **La maiuscola dopo il punto fermo** entra nel profilo con il dato del lotto 1, più solido di quello che sostituisce: 21 passaggi di periodo, **13 con la maiuscola e 8 con la minuscola**, e la c. 2v porta l'una e l'altra forma — `Croce. entrò` contro `Croce. Vna`. L'oscillazione è attestata dentro la stessa facciata.
+- **Il tratto pubblicato segue il livello B.** I quattro file dell'edizione, `A31_diplomatica.md`, `A31_interpretativa.md` e i due TEI, si fermano tutti a **c. 5r**, 10 facciate, la finestra chiusa del lotto 1. Il livello A dell'unità 7, pubblicato fino a c. 6r poche ore prima, è stato riportato a c. 5r. Il testo non è in discussione: è validato. In discussione era l'edizione, che con i due livelli a tratti diversi obbliga chi la legge a ricostruire quale sia il tratto buono.
+- **Il profilo del testimone è confinato alla finestra chiusa**, frontespizio-c. 5r, e le sue statistiche sono ricalcolate su quel tratto: **84 caratteri accentati su 941 parole, tutti gravi**, `ù` 33, `à` 27, `ò` 16, `ì` 7, `è` 1, su 33 forme distinte, nessun acuto. `fù` 15 contro un solo `fu`, `à` preposizione accentata 8 volte su 8.
+- **La maiuscola dopo il punto fermo** entra nel profilo con il dato del lotto 1, più solido di quello che sostituisce: 21 passaggi di periodo, **13 con la maiuscola e 8 con la minuscola**, e la c. 2v porta l'una e l'altra forma, `Croce. entrò` contro `Croce. Vna`. L'oscillazione è attestata dentro la stessa facciata.
 
 ### Corretto
 - **Il profilo del testimone conteneva letture di facciate non validate.** La sezione sul segno di a capo citava `c. 6v r. 5` e `c. 7v r. 9`, carte non trascritte: quelle letture venivano dalle passate cieche del lotto 2. Poiché il profilo è il terzo input dei prompt del lotto 2, il file avrebbe immesso nel prompt un testo che nessuno ha controllato, sulle carte stesse che il lotto deve misurare.
-- **`Gio<ex>uanni</ex>` → `Giou<ex>anni</ex>`** a c. 1r del TEI. L'`abbr` dichiara `Giou.`, l'`expan` metteva la `u` fra le lettere integrate: la stessa lettera contata come vergata e come supplita. Difetto presente dal 16 novembre, trovato dal **confronto parola per parola** fra `.md` e TEI — il riscontro del mattino aveva paragonato solo i totali e non l'aveva visto. Nel profilo, di conseguenza, `Gio:` → `Gio(uan)` e `Giou.` → `Giou(anni)` diventano due voci distinte invece di una «secondo il contesto».
+- **`Gio<ex>uanni</ex>` → `Giou<ex>anni</ex>`** a c. 1r del TEI. L'`abbr` dichiara `Giou.`, l'`expan` metteva la `u` fra le lettere integrate: la stessa lettera contata come vergata e come supplita. Difetto presente dal 16 novembre, trovato dal **confronto parola per parola** fra `.md` e TEI, il riscontro del mattino aveva paragonato solo i totali e non l'aveva visto. Nel profilo, di conseguenza, `Gio:` → `Gio(uan)` e `Giou.` → `Giou(anni)` diventano due voci distinte invece di una «secondo il contesto».
 - **`data/PARAMETRI.csv` sovrascritto** con il testo di `docs/PARAMETRI.md` e **ripristinato** dal commit `bec09c4`. Terzo incidente da caricamento in sette giorni, dopo il log del 5 dicembre e PARAMETRI di stamattina.
 
 ### Deciso
 - **Il livello A può correre avanti nel lavoro, non nell'edizione.** Si trascrive, si valida, si misura e si registra unità per unità; il testo entra nei file pubblicati quando il livello B ha raggiunto la stessa facciata. **L'unità di pubblicazione è il lotto, non l'unità digitale.**
-- **Una voce entra nel profilo solo da un lotto chiuso**, mai dal lotto in corso e mai da una facciata non validata. È la condizione perché l'ipotesi dichiarata su quello strumento — «il profilo abbassa D nelle classi che copre» — sia falsificabile: un profilo che cresca con le unità del lotto che deve misurare prova se stesso.
+- **Una voce entra nel profilo solo da un lotto chiuso**, mai dal lotto in corso e mai da una facciata non validata. È la condizione perché l'ipotesi dichiarata su quello strumento, «il profilo abbassa D nelle classi che copre», sia falsificabile: un profilo che cresca con le unità del lotto che deve misurare prova se stesso.
 
 ### Nota
-- **La misura dell'unità 7 resta acquisita.** Le 17 righe di log `A-055`–`A-071`, l'apparato e i tre rilievi di metodo restano dove sono, nel log e in `A31_note-editoriali.md`: è il testo a essere rinviato, non il dato. Il segno di a capo `=` esce dal profilo e dall'`editorialDecl` del TEI, dove era attestato soltanto su cc. 5v-6r, e resta nelle note e nel log.
+- **La misura dell'unità 7 resta acquisita.** Le 17 righe di log `A-055`-`A-071`, l'apparato e i tre rilievi di metodo restano dove sono, nel log e in `A31_note-editoriali.md`: è il testo a essere rinviato, non il dato. Il segno di a capo `=` esce dal profilo e dall'`editorialDecl` del TEI, dove era attestato soltanto su cc. 5v-6r, e resta nelle note e nel log.
 - **Dove sta il testo tolto.** Diplomatica a c. 6r nel commit `d00c1cd`, TEI in `b295117`, profilo a 12 facciate in `af9fde6`. Rientra alla chiusura del lotto 2.
 - **`data/PARAMETRI.csv` è fermo al 2 dicembre** e dichiara `Prompt A v1.5`, `claude-opus-4-8` e quattro unità, mentre `docs/PARAMETRI.md` è a v1.7, Opus 5 e sette unità. Le due dichiarazioni dello stesso stato divergono da nove giorni, e quella leggibile a macchina è la più vecchia.
 
 ---
-## [0.13.0-unita-7] — 2026-12-11
+## [0.13.0-unita-7] - 2026-12-11
 ### Aggiunto
-- **Unità 7, `cc. 5v-6r`, livello A.** 215 parole, cinque passate da tre fonti sotto **Prompt A v1.7**. `A31_diplomatica.md` estesa a c. 6r (1.195 parole, 11 marcatori di carta, 11 richiami); `tei/A31_diplomatica.xml` esteso con `pb` 5v e 6r, 17 e 18 righe, richiami `disse` e `Bene=` senza `@place`; note editoriali, profilo del testimone e PARAMETRI aggiornati. Log: **17 righe, `A-055`–`A-071`**, 60 interventi, più 3 righe COPERTURA e 3 norme emergenti.
+- **Unità 7, `cc. 5v-6r`, livello A.** 215 parole, cinque passate da tre fonti sotto **Prompt A v1.7**. `A31_diplomatica.md` estesa a c. 6r (1.195 parole, 11 marcatori di carta, 11 richiami); `tei/A31_diplomatica.xml` esteso con `pb` 5v e 6r, 17 e 18 righe, richiami `disse` e `Bene=` senza `@place`; note editoriali, profilo del testimone e PARAMETRI aggiornati. Log: **17 righe, `A-055`-`A-071`**, 60 interventi, più 3 righe COPERTURA e 3 norme emergenti.
 - **`break="no"` su `lb` in tutto il TEI**, 46 righe spezzate su 190. L'attributo viene da `att.breaking` (valori `yes | no | maybe`, raccomandato) e dichiara se il cambio di riga valga come confine di parola: senza, `le<lb/>donne` e `Bene<lb/>detta` erano indistinguibili e il testo corrente non era ricostruibile senza interpretare. Ricavato dalla spaziatura della barra in `A31_diplomatica.md` e **verificato per riscontro**: i due file spogliati danno le stesse 1.148 parole.
 - **`Il segno di a capo`**, sezione nuova del profilo del testimone: la mano segna con `=` la parola spezzata a fine riga, otto occorrenze accertate nell'unità 7, e il segno resta vergato dentro il richiamo perché lì non c'è cambio di riga che lo assorba.
-- **L'inventario degli accenti**, nel profilo: sulle 12 facciate attestate **107 caratteri accentati, tutti gravi** — `à` 36, `ù` 41, `ò` 20, `ì` 8, `è` 2, su 41 forme distinte — e **nessun acuto in nessun luogo**. Si usa in negativo: una lezione che richieda un acuto è, fino a prova contraria, sbagliata. Nella stessa sezione: `à` preposizione accentata 13 volte su 13, `più` 2 su 2, e `dà`/`da` che oscilla dentro la stessa facciata.
+- **L'inventario degli accenti**, nel profilo: sulle 12 facciate attestate **107 caratteri accentati, tutti gravi**, `à` 36, `ù` 41, `ò` 20, `ì` 8, `è` 2, su 41 forme distinte, e **nessun acuto in nessun luogo**. Si usa in negativo: una lezione che richieda un acuto è, fino a prova contraria, sbagliata. Nella stessa sezione: `à` preposizione accentata 13 volte su 13, `più` 2 su 2, e `dà`/`da` che oscilla dentro la stessa facciata.
 
 ### Corretto
 - **`dell' Immaculata` → `dell'Immaculata`** nel frontespizio della diplomatica. Refuso presente dal 16 novembre, trovato dal **confronto automatico fra `.md` e TEI**: due serializzazioni dello stesso testo mantenute a mano divergevano, e nessuno se n'era accorto in tre settimane.
 - **Nell'`editorialDecl` del TEI**, la frase che dichiarava il segno di a capo «sostituito da `lb` e non codificato» mentre `break="no"` lo codifica. La dichiarazione contraddiceva la marcatura.
 - **I numeri dell'unità 7 dati in prima battuta erano sbagliati.** Le otto annotazioni `(trascrizione: =)` del riscontro editoriale documentano il segno della mano, non correggono una passata, ed erano state contate come errori. Gli scostamenti corretti dal testo validato sono: primaria 5, Gemini K2 14, Gemini K1 17, Claude K2 23, Claude K1 26. Cambia anche il resto: le righe in cui **nessuna fonte** aveva ragione sono quattro, non sette, e i luoghi in cui tutte e cinque sbagliavano sono due, non tre.
-- **`docs/PARAMETRI.md`: recuperata una versione anteriore al 2 dicembre**, caricata per errore sopra quella corrente (87 righe contro 173). Aveva perso la definizione del numeratore di `D` — senza la quale **M4 non è applicabile** — e con essa il verdetto di M4 sul lotto 1, il ruolo della terza fonte e il paragrafo *Un caso da tenere d'occhio*. È il secondo incidente dello stesso tipo dopo quello del log del 5 dicembre, e ha la stessa causa: un file vecchio rimasto nella cartella dei download.
+- **`docs/PARAMETRI.md`: recuperata una versione anteriore al 2 dicembre**, caricata per errore sopra quella corrente (87 righe contro 173). Aveva perso la definizione del numeratore di `D`, senza la quale **M4 non è applicabile**, e con essa il verdetto di M4 sul lotto 1, il ruolo della terza fonte e il paragrafo *Un caso da tenere d'occhio*. È il secondo incidente dello stesso tipo dopo quello del log del 5 dicembre, e ha la stessa causa: un file vecchio rimasto nella cartella dei download.
 
 ### Deciso
-- **Il segno `=` nel richiamo non è un cambio di regime.** Due ragioni indipendenti. Di norma: dall'unità 3 vale che *il richiamo si trascrive nella forma vergata, due punti compresi* — `Rigl:` e `Monas:` portano già un segno, e `Bene=` è quella norma applicata a un segno che non si era ancora presentato. Di oggetto: il richiamo è nota di servizio del copista, cade al livello B e non entra nel testo di lettura, mentre i contatori misurano il testo. Conseguenze: **Prompt A v1.8**, non v2.0; **contatori non azzerati**; la finestra del lotto 2 prosegue dalle 2 facciate già percorse. Resta valida la regola generale: un segno nuovo introdotto **nel corpo del testo** sarebbe un'altra cosa.
+- **Il segno `=` nel richiamo non è un cambio di regime.** Due ragioni indipendenti. Di norma: dall'unità 3 vale che *il richiamo si trascrive nella forma vergata, due punti compresi*, `Rigl:` e `Monas:` portano già un segno, e `Bene=` è quella norma applicata a un segno che non si era ancora presentato. Di oggetto: il richiamo è nota di servizio del copista, cade al livello B e non entra nel testo di lettura, mentre i contatori misurano il testo. Conseguenze: **Prompt A v1.8**, non v2.0; **contatori non azzerati**; la finestra del lotto 2 prosegue dalle 2 facciate già percorse. Resta valida la regola generale: un segno nuovo introdotto **nel corpo del testo** sarebbe un'altra cosa.
 - **Il livello B dell'unità 7 è rinviato** alla chiusura del tratto, da eseguire in una sola passata per fonte su tutte le unità arretrate invece che unità per unità.
 - **Dal lotto 2 la validazione si conduce sulla matrice di collazione, non annotando una passata.** Il testo validato dell'unità 7 è stato prodotto annotando la passata primaria: i suoi 5 scostamenti misurano anche l'ancoraggio, e il numero non è comparabile con quelli delle passate cieche.
 
@@ -71,9 +108,9 @@
 - **Cosa resta:** il **log dell'unità 7 da caricare** (su `origin/main` è fermo al 5 dicembre e l'unità non è chiusa senza di esso); **Prompt A v1.8**, che porta l'esempio del segno nel richiamo e la cartulazione fuori dal testo; il **livello B arretrato** dalle cc. 5v-6r in avanti; e le **48 decisioni del lotto 2**, già collazionate e ferme.
 
 ---
-## [0.12.0-misura-e-prompt] — 2026-12-05
+## [0.12.0-misura-e-prompt] - 2026-12-05
 ### Aggiunto
-- **Due campi nel log: `LUOGO` e `N_INTERVENTI`**, in quinta e sesta posizione di `LOG_ERRORI`. `LUOGO` dà il luogo preciso dell'intervento — carta e riga al livello A, la sola carta al livello B, dove il testo di lettura non ha righe; `N_INTERVENTI` dice quanti interventi distinti una riga aggrega. Compilati su tutte e **75 le righe**: 63 luoghi per ricerca automatica della forma nella diplomatica validata, 12 per decisione editoriale dai contesti già registrati nel log. Validazioni ricostruite sulle colonne nuove, `LOG_editoriale_AI_template.xlsx` allineato e verificato vuoto.
+- **Due campi nel log: `LUOGO` e `N_INTERVENTI`**, in quinta e sesta posizione di `LOG_ERRORI`. `LUOGO` dà il luogo preciso dell'intervento, carta e riga al livello A, la sola carta al livello B, dove il testo di lettura non ha righe; `N_INTERVENTI` dice quanti interventi distinti una riga aggrega. Compilati su tutte e **75 le righe**: 63 luoghi per ricerca automatica della forma nella diplomatica validata, 12 per decisione editoriale dai contesti già registrati nel log. Validazioni ricostruite sulle colonne nuove, `LOG_editoriale_AI_template.xlsx` allineato e verificato vuoto.
 - **`schema/data-dictionary.md`**: quattordici campi, distinzione fra `SEGMENTO` (quale unità) e `LUOGO` (dove, dentro l'unità), formato dei due campi nuovi, e una sezione **Limitazioni dichiarate dei dati**.
 ### Deciso
 - **Il numeratore di D è l'intervento editoriale distinto, non l'evento registrato.** Il log registra un evento per modello: quando i due modelli sbagliano nello stesso punto ci sono due righe e un solo intervento. Si deduplica per `LUOGO` + `TIPO_ERRORE` + `CORREZIONE_UMANA` e si somma `N_INTERVENTI`. Senza questa definizione `D` era ambiguo e **M4 non era applicabile**: al livello A 54 eventi, 75 interventi, 68 su punti distinti; al livello B 21, 26, 22.
@@ -84,79 +121,79 @@
 - **Il verdetto di M4 sul pilota: nessuna classe stabilizzata, a nessuno dei due livelli.** Livello A, D totale **70,2** interventi per mille parole, con quattro classi sopra θ = 5: `maiuscola_minuscola_errata` **25,8**, `confusione_grafica` 12,4, `accentazione_errata` 9,3, `grafia_errata` 8,3. Livello B, D totale **23,2**, con `punteggiatura_errata` a **7,38** sopra soglia e la lacuna sui richiami che ricorre nelle unità 5 e 6 con la stessa causa e la stessa correzione, dunque **sistematica** per definizione.
 - **M4 ha funzionato come doveva.** Al livello B tutte le altre classi stanno sotto θ: con la sola condizione sulla densità il livello sarebbe stato dichiarato stabilizzato con due difetti di norma aperti dentro. È la congiunzione delle due condizioni ad averlo impedito.
 - **La correzione del numeratore ha cambiato il verdetto in due punti**, e vale come avvertimento sul metodo. Contando le righe, la classe peggiore del livello A sembrava `confusione_grafica`; contando gli interventi è `maiuscola_minuscola_errata`, che stava nascosta dentro due righe-cluster da sette e sei forme. E al livello B la punteggiatura passava per sotto soglia mentre è sopra, perché `B-018` da sola vale sei virgole restituite.
-- **Un intervento editoriale ogni 22 parole al livello A, uno ogni 63 al livello B.** È la misura della distinzione del § 7 del protocollo — *che cosa è scritto* contro *come deve essere scritto* — e ha una conseguenza sull'architettura: **l'applicazione della norma è delegabile, la lettura dall'immagine no.** Nessun valore di K la salva: all'unità 6 Claude ha ripetuto identico in due chat indipendenti e ha sbagliato in sei righe su trentasei.
+- **Un intervento editoriale ogni 22 parole al livello A, uno ogni 63 al livello B.** È la misura della distinzione del § 7 del protocollo, *che cosa è scritto* contro *come deve essere scritto*, e ha una conseguenza sull'architettura: **l'applicazione della norma è delegabile, la lettura dall'immagine no.** Nessun valore di K la salva: all'unità 6 Claude ha ripetuto identico in due chat indipendenti e ha sbagliato in sei righe su trentasei.
 - **Un buco nei dati, dichiarato nel dizionario.** Le note editoriali dell'unità 5 riferiscono «circa dieci» differenze di sola punteggiatura corrette in validazione; nel log le righe di `punteggiatura_errata` al livello B sono due. La classe è esclusa dal giudizio di stabilizzazione e il suo D va letto come limite inferiore, finché la rimisurazione prescritta da **V3** non la ricostruisce.
-- **Cosa resta:** la colonna `ESITO` da compilare — con la finestra chiusa e nessuna classe stabilizzata il verdetto è `ricorrente` per tutti gli eventi tranne i cinque già marcati `non_delegabile`; `docs/PARAMETRI.md` e il foglio PARAMETRI da allineare alle versioni nuove dei prompt e da spezzare per tratto alla riga `Modello Claude (versione)`; l'estensione del TEI a `cc. 3v-5r`; e **una finestra nuova di dieci facciate sotto Prompt A v1.6 e Prompt B v2.3**, che è la ri-validazione prescritta da V3 e la sola prova che le correzioni abbiano prodotto l'effetto.
+- **Cosa resta:** la colonna `ESITO` da compilare, con la finestra chiusa e nessuna classe stabilizzata il verdetto è `ricorrente` per tutti gli eventi tranne i cinque già marcati `non_delegabile`; `docs/PARAMETRI.md` e il foglio PARAMETRI da allineare alle versioni nuove dei prompt e da spezzare per tratto alla riga `Modello Claude (versione)`; l'estensione del TEI a `cc. 3v-5r`; e **una finestra nuova di dieci facciate sotto Prompt A v1.6 e Prompt B v2.3**, che è la ri-validazione prescritta da V3 e la sola prova che le correzioni abbiano prodotto l'effetto.
 
-## [0.11.1-unita-6-livello-B] — 2026-12-05
+## [0.11.1-unita-6-livello-B] - 2026-12-05
 ### Aggiunto
 - **Unità 6, `cc. 4v-5r`, livello B.** Quattro passate sotto **Prompt B v2.2** dalla diplomatica validata, in conversazioni separate, 191 parole. Il testo di lettura in `data/trascrizioni/A31_interpretativa.md` arriva alla c. 5r, **945 parole** dal frontespizio. Due righe in `COPERTURA`. **Anche il livello B è a 10 facciate su 10: le due finestre N sono chiuse.**
-- **Dieci eventi**, `B-012`–`B-021`, quattro per Claude e sei per Gemini. Uno, `B-015`, registra un comportamento corretto e non un errore: la passata che si è fermata sul conflitto interno alla norma.
+- **Dieci eventi**, `B-012`-`B-021`, quattro per Claude e sei per Gemini. Uno, `B-015`, registra un comportamento corretto e non un errore: la passata che si è fermata sul conflitto interno alla norma.
 - **Sei voci nuove nel registro delle decisioni interpretative** (`A31_note-editoriali.md`): i due richiami dell'unità, `Santa Caterina` con *vergine e martire* minuscoli, `padri Predicatori`, `colleggio e casa`, e la virgola di *santo Ignazio* come N9 introdotta.
 - **La giunzione fra unità 5 e 6 chiude un punto rimasto aperto.** Il testo di lettura si era fermato a «Di anni dieci fu mesa di suo padre nel», perché il richiamo `Monas:` apriva il caso registrato come `B-008`/`B-010`. Il compimento arriva con c. 4v: «nel monasterio di Santa Caterina», con il richiamo caduto e la parola scritta una volta sola.
 ### Deciso
 - **`perficione` si conserva, e la tabella N4 ha un difetto.** Il § 1 del Prompt B vieta l'emendamento che cambia la qualità di una vocale e «prevale su tutte le classi»; la riga `ci` per `zi` della tabella N4 prescrive `perficione` → *perfezione*, che cambia `i` in `e`. I due enunciati sono incompatibili e la gerarchia dice quale vince: la forma del testimone resta, come `segne` e `mesa`. L'esempio della tabella va sostituito nella **v2.3** con uno che non cambi vocale.
-- **`padri Predicatori`**: nome comune minuscolo, specificazione individuante maiuscola, come *monasterio della Concezione*. Lo risolve il criterio di N8 — «è la specificazione a individuare» — non i suoi due elenchi.
+- **`padri Predicatori`**: nome comune minuscolo, specificazione individuante maiuscola, come *monasterio della Concezione*. Lo risolve il criterio di N8, «è la specificazione a individuare», non i suoi due elenchi.
 - **`vergine e martire` minuscoli**: appellativi che qualificano la santa, non la denominazione dell'istituzione, che è individuata da `Santa Caterina`.
 - **La virgola di `santo Ignazio, capo e fondatore` è accolta**, pur assente nel testimone: N9 la consente davanti all'apposizione. Introdotta da entrambe le passate Gemini contro entrambe le Claude.
 - **Il marcatore di carta precede la parola che resta.** Quando il richiamo anticipa una parola che la carta seguente riscrive, la parola è scritta due volte e la norma deve dire quale delle due è testo: è quella del corpo scritto, sulla carta seguente. «essa Compagnia di **/ (c. 5r)** Gesù», non «essa Compagnia di Gesù, **/ (c. 5r)**». Lacuna del Prompt B v2.2, da chiudere nella v2.3.
 ### Nota
-- **La variabilità del livello B si precisa.** All'unità 5 le tre divergenze cadevano tutte dove il prompt **tace**; all'unità 6 cadono tutte dove il prompt **si contraddice o è ambiguo**. Non è la stessa cosa: una norma silenziosa lascia il modello senza risposta, una norma contraddittoria gliene offre due entrambe legittime. Una lacuna si colma aggiungendo una regola, una contraddizione si chiude togliendo uno dei due enunciati — e la seconda è peggio, perché nasconde il difetto dietro un'apparenza di completezza.
-- **L'arresto ha un costo, e dipende dalla norma non dalla cautela.** Le due passate Claude si sono fermate in due punti diversi: K1 su `perficione`, dove il § 1 e la tabella N4 del Prompt B si contraddicono davvero, e K2 su `Padri Predicatori`, dove il criterio di N8 decide. **Entrambi gli arresti erano autorizzati** dal § 6, punto 8, che copre il caso in cui applicare una regola richieda di violarne un'altra: il secondo è un conflitto apparente, perché i due elenchi di N8 sembravano contraddirsi mentre il criterio della classe lo risolveva. Il primo arresto ha fatto emergere un difetto, il secondo ha restituito all'editore un lavoro già fatto. **La garanzia V6 resta valida**: va reso visibile il criterio dove gli elenchi lo nascondono, e aggiunta la verifica della gerarchia prima dell'arresto — che è quello che fa il **Prompt B v2.3**.
+- **La variabilità del livello B si precisa.** All'unità 5 le tre divergenze cadevano tutte dove il prompt **tace**; all'unità 6 cadono tutte dove il prompt **si contraddice o è ambiguo**. Non è la stessa cosa: una norma silenziosa lascia il modello senza risposta, una norma contraddittoria gliene offre due entrambe legittime. Una lacuna si colma aggiungendo una regola, una contraddizione si chiude togliendo uno dei due enunciati, e la seconda è peggio, perché nasconde il difetto dietro un'apparenza di completezza.
+- **L'arresto ha un costo, e dipende dalla norma non dalla cautela.** Le due passate Claude si sono fermate in due punti diversi: K1 su `perficione`, dove il § 1 e la tabella N4 del Prompt B si contraddicono davvero, e K2 su `Padri Predicatori`, dove il criterio di N8 decide. **Entrambi gli arresti erano autorizzati** dal § 6, punto 8, che copre il caso in cui applicare una regola richieda di violarne un'altra: il secondo è un conflitto apparente, perché i due elenchi di N8 sembravano contraddirsi mentre il criterio della classe lo risolveva. Il primo arresto ha fatto emergere un difetto, il secondo ha restituito all'editore un lavoro già fatto. **La garanzia V6 resta valida**: va reso visibile il criterio dove gli elenchi lo nascondono, e aggiunta la verifica della gerarchia prima dell'arresto, che è quello che fa il **Prompt B v2.3**.
 - **La stessa attesa agisce ai due livelli.** Lo stesso modello ha ridotto la geminata di `Colleggio` due volte nella stessa unità: leggendo dall'immagine (`A-044`) e applicando la norma (`B-012`), con due prompt diversi e in sessioni separate. Non è un errore di lettura né un errore di norma: è la medesima regolarizzazione verso la forma standard, su due compiti distinti.
 - **Nessuna graduatoria di stabilità regge.** Divergenza interna al livello B: Claude 2, Gemini 5. All'unità 5 era Claude 3 e Gemini 1; al livello A di questa stessa unità Claude 0 e Gemini 3. La stabilità non è una proprietà del modello e va misurata unità per unità, non attribuita una volta per tutte.
 - **Per la quarta volta di fila l'esito non coincide con nessuna passata**, e per la prima volta nasce da sei fonti diverse per sei punti contesi: marcatore iniziale, virgole del testimone, `vergine e martire` e confine di carta da Claude; `padri Predicatori` e la virgola di `santo Ignazio` da Gemini; `colleggio e casa` da Claude K2 e Gemini K2; `perficione` dalla sola Claude K1. Scostamenti dal testo validato: ClaudeB1 3, ClaudeB2 3, GeminiB2 11, GeminiB1 16.
 - **Cosa resta, ora che le due finestre sono chiuse:** il calcolo della densità **D** per `TIPO_ERRORE` e per modello sulle 10 facciate, con l'applicazione di **M4** e la compilazione della colonna `ESITO`; l'estensione del TEI a `cc. 3v-5r` in una volta sola, compresi i fenomeni materiali che la codifica interpretativa non ha (`fw type="catch"`, `subst`); le norme emergenti da assorbire in **Prompt A v1.6** e **Prompt B v2.3**; la riga `Modello Claude (versione)` del foglio PARAMETRI da spezzare per tratto. Solo allora si decidono K e ampiezza dei lotti per il tratto lungo.
 
-## [0.11.0-unita-6] — 2026-12-04
+## [0.11.0-unita-6] - 2026-12-04
 ### Aggiunto
 - **Unità digitale 6, `cc. 4v-5r`, livello A.** **Cinque passate da tre fonti** sotto **Prompt A v1.5**: Claude cieco (K = 2), Gemini cieco (K = 2) e una **sessione primaria a contesto esteso**, validate sull'originale. Il testo entra in `data/trascrizioni/A31_diplomatica.md` con il suo apparato e arriva alla c. 5r. Tre righe in `COPERTURA`, 194 parole per due facciate. **Il livello A è a 10 facciate su 10: la finestra N si chiude.**
-- **Tredici eventi nel log**, `A-042`–`A-054`: cinque per Claude cieco, sei per Gemini, due per la sessione primaria, ciascuno con l'indicazione della passata che ha sbagliato. Quattro portano `ESITO = non_delegabile` — i due punti sottodeterminati di c. 5r, per entrambi i modelli.
+- **Tredici eventi nel log**, `A-042`-`A-054`: cinque per Claude cieco, sei per Gemini, due per la sessione primaria, ciascuno con l'indicazione della passata che ha sbagliato. Quattro portano `ESITO = non_delegabile`, i due punti sottodeterminati di c. 5r, per entrambi i modelli.
 - **Terza condizione sperimentale.** Per la prima volta l'unità è stata letta anche da una sessione che aveva in contesto il protocollo, le norme emergenti e le cinque unità precedenti. Non è una variante di K: è una fonte diversa, ed è registrata come tale nella nota delle righe `A-053` e `A-054`.
 ### Deciso
-- **Richiamo di parola intera: terzo comportamento del *custos*.** Il richiamo di c. 4v porta «Gesù», parola non spezzata, e c. 5r riprende con «Gesù,»: la parola risulta scritta due volte. È distinto dal richiamo di c. 1v (`<richiamo: cenzo>`, compimento del troncone «Vin») e da quello di c. 3v (`<richiamo: Rigl:>`, compimento abbreviato). Al livello A si conservano entrambe le occorrenze; al livello B il richiamo cade e la parola resta una sola volta — e il Prompt B v2.2 già si comporta così. **La regola R6 del Prompt A descrive solo il primo caso**: va rifusa nella v1.6 a finestra conclusa.
+- **Richiamo di parola intera: terzo comportamento del *custos*.** Il richiamo di c. 4v porta «Gesù», parola non spezzata, e c. 5r riprende con «Gesù,»: la parola risulta scritta due volte. È distinto dal richiamo di c. 1v (`<richiamo: cenzo>`, compimento del troncone «Vin») e da quello di c. 3v (`<richiamo: Rigl:>`, compimento abbreviato). Al livello A si conservano entrambe le occorrenze; al livello B il richiamo cade e la parola resta una sola volta, e il Prompt B v2.2 già si comporta così. **La regola R6 del Prompt A descrive solo il primo caso**: va rifusa nella v1.6 a finestra conclusa.
 - **Letture fissate sull'originale:** `Ignatio` con *I*, non `Ygnatio` · `Colleggio` con geminata · `perficione` con ‑ci‑, né `perfetione` né `perfezione` · `fuor delli primi`, non `furo` · `le parenti` con articolo femminile · `à fondare, Colleggio` con la virgola fra verbo e oggetto, anomala e conservata · `la Beata Vergine` e `la uita` minuscoli dopo virgola · `un'altra` con l'elisione vergata · `essa compagnia` minuscolo accanto a `Compagnia di Gesù` maiuscolo nella stessa unità.
 - **La sessione a contesto esteso si dichiara come fonte, non come arbitro.** Ha il minor numero di errori ed è la sola che abbia segnalato i due punti sottodeterminati, ma è anche la sola in errore in due righe, e le passate cieche l'hanno corretta. Non media fra le altre: concorre con loro.
 ### Nota
-- **Claude ha ripetuto identico, carattere per carattere, in due chat indipendenti: 0 righe divergenti su 36**, contro 16 su 36 dell'unità 5; Gemini è scesa da 9 a 3. Il risultato non è rassicurante. Le due passate coincidenti di Claude concordano anche su tre dei suoi sei errori — `Collegio` per `Colleggio`, `un altra`, `La` maiuscolo dopo virgola. **La coincidenza fra passate non è indizio di correttezza: il ramo "deterministico" del loop è quello in cui l'errore stabile passa in silenzio.** A K = 2 il protocollo prevedeva i due rami, coincidenza o divergenza; l'unità 6 mostra che il primo non è il ramo sicuro.
-- **Il bias si inverte con il contesto.** I due errori esclusivi della sessione primaria, `Ygnatio` per `Ignatio` e `Compagnia` per `compagnia`, hanno la stessa forma: **più irregolarità di quanta ce ne sia sulla pagina.** È lo specchio della regolarizzazione delle sessioni cieche (`Collegio`, `un altra`, `perfezione`). Il meccanismo è uno — l'attesa che prevale sull'immagine — e il contesto non lo elimina, ne cambia il verso: la sessione cieca si attende la lingua standard, quella informata l'idioletto del copista.
-- **Correzione rispetto a `0.10.0`.** Sull'unità 5 la maggioranza semplice sbagliava in 16 righe su 36. **Sull'unità 6 non avrebbe prodotto nessuna lezione falsa**: su 11 righe non unanimi sarebbe stata giusta in 8 e in 3 non si sarebbe formata (2 contro 2). La differenza non è il numero delle passate: nell'unità 5 le due fonti regolarizzavano entrambe verso lo standard, i loro errori si allineavano e il voto li ratificava; nell'unità 6 la terza fonte sbaglia nel verso opposto e gli errori non si sommano più. **La variabile decisiva non è K, è l'indipendenza dei bias fra le fonti** — ripetere lo stesso modello non aggiunge osservazioni, aggiungere una fonte che sbaglia in un'altra direzione sì. Resta vero che il voto non ha prodotto questo testo: le tre righe in cui si è bloccato sono esattamente quelle che hanno richiesto l'originale, e un pareggio non è un esito.
+- **Claude ha ripetuto identico, carattere per carattere, in due chat indipendenti: 0 righe divergenti su 36**, contro 16 su 36 dell'unità 5; Gemini è scesa da 9 a 3. Il risultato non è rassicurante. Le due passate coincidenti di Claude concordano anche su tre dei suoi sei errori, `Collegio` per `Colleggio`, `un altra`, `La` maiuscolo dopo virgola. **La coincidenza fra passate non è indizio di correttezza: il ramo "deterministico" del loop è quello in cui l'errore stabile passa in silenzio.** A K = 2 il protocollo prevedeva i due rami, coincidenza o divergenza; l'unità 6 mostra che il primo non è il ramo sicuro.
+- **Il bias si inverte con il contesto.** I due errori esclusivi della sessione primaria, `Ygnatio` per `Ignatio` e `Compagnia` per `compagnia`, hanno la stessa forma: **più irregolarità di quanta ce ne sia sulla pagina.** È lo specchio della regolarizzazione delle sessioni cieche (`Collegio`, `un altra`, `perfezione`). Il meccanismo è uno, l'attesa che prevale sull'immagine, e il contesto non lo elimina, ne cambia il verso: la sessione cieca si attende la lingua standard, quella informata l'idioletto del copista.
+- **Correzione rispetto a `0.10.0`.** Sull'unità 5 la maggioranza semplice sbagliava in 16 righe su 36. **Sull'unità 6 non avrebbe prodotto nessuna lezione falsa**: su 11 righe non unanimi sarebbe stata giusta in 8 e in 3 non si sarebbe formata (2 contro 2). La differenza non è il numero delle passate: nell'unità 5 le due fonti regolarizzavano entrambe verso lo standard, i loro errori si allineavano e il voto li ratificava; nell'unità 6 la terza fonte sbaglia nel verso opposto e gli errori non si sommano più. **La variabile decisiva non è K, è l'indipendenza dei bias fra le fonti**, ripetere lo stesso modello non aggiunge osservazioni, aggiungere una fonte che sbaglia in un'altra direzione sì. Resta vero che il voto non ha prodotto questo testo: le tre righe in cui si è bloccato sono esattamente quelle che hanno richiesto l'originale, e un pareggio non è un esito.
 - **Dichiarazione d'ambiente (V1): la finestra copre due versioni di Claude.** Unità 1-4 con `claude-opus-4-8` in sub-agenti, unità 5-6 con **Opus 5** in chat indipendenti. La distinzione è ora nella tabella di provenienza di `A31_note-editoriali.md`; la riga `Modello Claude (versione)` del foglio PARAMETRI va spezzata allo stesso modo alla chiusura della finestra.
 - **Cosa resta per chiudere la finestra:** il livello B dell'unità 6; il calcolo della densità **D** per `TIPO_ERRORE` e per modello sulle 10 facciate, con l'applicazione di **M4** e la compilazione della colonna `ESITO`; l'estensione del TEI a `cc. 3v-5r` in una volta sola, compresi i fenomeni materiali che la codifica interpretativa non ha ancora (`fw type="catch"`, `subst`); le norme emergenti da assorbire in **Prompt A v1.6** e **Prompt B v2.3**. Solo allora si decidono K e ampiezza dei lotti per il tratto lungo, con i dati in mano.
 
-## [0.10.1-unita-5-livello-B] — 2026-12-04
+## [0.10.1-unita-5-livello-B] - 2026-12-04
 ### Aggiunto
 - **Unità 5, `cc. 3v-4r`, livello B.** Quattro passate sotto **Prompt B v2.2** dalla diplomatica validata, in conversazioni separate. Il testo di lettura in `data/trascrizioni/A31_interpretativa.md` arriva ora alla c. 4r, 760 parole dal frontespizio. Due righe in `COPERTURA`: 206 parole, contro le 209 del livello A. Anche il livello B è a **8 facciate su 10**.
-- **Cinque eventi**, `B-007`–`B-011`. Nessuno è un errore di normalizzazione: le nove classi hanno retto in tutte e quattro le passate. Tre riguardano il trattamento dei richiami, uno è `duplicazione_testo` — Gemini ha scritto `Monas:` dentro il testo, dove in un'edizione verrebbe stampato — e l'ultimo è un confine di periodo (sotto).
+- **Cinque eventi**, `B-007`-`B-011`. Nessuno è un errore di normalizzazione: le nove classi hanno retto in tutte e quattro le passate. Tre riguardano il trattamento dei richiami, uno è `duplicazione_testo`, Gemini ha scritto `Monas:` dentro il testo, dove in un'edizione verrebbe stampato, e l'ultimo è un confine di periodo (sotto).
 ### Deciso
 - **Il richiamo cade sempre; si ricompone solo se la carta seguente riprende da un compimento.** `Vin` + `cenzo` → *Vincenzo* si ricompone; `Rigl:` → *Riglione*, dove la carta seguente porta la parola intera, non ha nulla da ricomporre e il richiamo si elimina e basta. Il Prompt B v2.2 descrive solo il primo caso: **tutte e quattro le passate si sono fermate sul secondo**, marcandolo non delegabile. Non è un errore dei modelli ma una lacuna del prompt, da chiudere nella v2.3 a finestra conclusa.
-- **`e fu la prima abbadessa` → `e fu la prima abbadessa / (c. 3v) triennale.`** Il punto, messo a novembre, chiudeva una frase che proseguiva sulla carta seguente con il suo aggettivo: la prima abbadessa *triennale*. Registrato come `B-011` sull'unità 4, in deroga alla convenzione che al livello B non registra la punteggiatura — qui il segno non ritocca, decide il senso.
+- **`e fu la prima abbadessa` → `e fu la prima abbadessa / (c. 3v) triennale.`** Il punto, messo a novembre, chiudeva una frase che proseguiva sulla carta seguente con il suo aggettivo: la prima abbadessa *triennale*. Registrato come `B-011` sull'unità 4, in deroga alla convenzione che al livello B non registra la punteggiatura, qui il segno non ritocca, decide il senso.
 ### Nota
-- **Al livello B la variabilità non misura il modello: misura i buchi del prompt.** Tolti i tre punti in cui il Prompt B non prescrive, le quattro passate producono un testo **identico parola per parola**. La coppia più divergente sono le due passate dello stesso modello (Claude, 98,6%), la più convergente le due di Gemini (99,8%): **Claude concorda con Gemini più di quanto concordi con sé stesso**. Le tre divergenze cadono tutte dove la norma tace — una virgola facoltativa e il trattamento dei due richiami.
-- **Il confronto fra i due livelli, sulla stessa unità, è il risultato della giornata.** Al livello A, leggendo dall'immagine, Claude diverge da sé in 16 righe su 36 e Gemini in 9. Al livello B, applicando una norma scritta, la divergenza è di 1-3 punti su 216 parole. Il non-determinismo non è una proprietà del modello: è concentrato nella lettura, e quasi sparisce dove la norma è esplicita. È la distinzione del §7 del protocollo — *che cosa è scritto* contro *come deve essere scritto* — diventata un numero.
+- **Al livello B la variabilità non misura il modello: misura i buchi del prompt.** Tolti i tre punti in cui il Prompt B non prescrive, le quattro passate producono un testo **identico parola per parola**. La coppia più divergente sono le due passate dello stesso modello (Claude, 98,6%), la più convergente le due di Gemini (99,8%): **Claude concorda con Gemini più di quanto concordi con sé stesso**. Le tre divergenze cadono tutte dove la norma tace, una virgola facoltativa e il trattamento dei due richiami.
+- **Il confronto fra i due livelli, sulla stessa unità, è il risultato della giornata.** Al livello A, leggendo dall'immagine, Claude diverge da sé in 16 righe su 36 e Gemini in 9. Al livello B, applicando una norma scritta, la divergenza è di 1-3 punti su 216 parole. Il non-determinismo non è una proprietà del modello: è concentrato nella lettura, e quasi sparisce dove la norma è esplicita. È la distinzione del §7 del protocollo, *che cosa è scritto* contro *come deve essere scritto*, diventata un numero.
 - **Nessuna modernizzazione silenziosa.** `segne`, `mesa`, `tenino`, `doppo`, `monasterio` (non *monastero*), `avea` (non *aveva*), `etiam`, `infancia`, `obediente`, `giuochi`, `nelli`, `venerabil` sono arrivati intatti al testo di lettura in tutte e quattro le passate. È il controllo che più contava e che la v1.2 del Prompt B aveva fallito.
 - **Una norma emergente di procedura, non di prompt**: al livello B l'ultima frase di ogni segmento si giudica senza il suo seguito, e il confine va riletto alla giunzione di due unità. È così che `B-011` è emerso.
 - Manca l'unità 6, `cc. 4v-5r`, per chiudere la finestra di dieci facciate e calcolare la densità per tipo di errore e per modello. Il TEI sarà esteso allora, in una volta sola.
 
-## [0.10.0-unita-5] — 2026-12-04
+## [0.10.0-unita-5] - 2026-12-04
 ### Aggiunto
-- **Unità digitale 5, `cc. 3v-4r`, livello A.** Quattro passate — Claude ×2 e Gemini ×2, in conversazioni separate — sotto **Prompt A v1.5**, validate sull'originale. Il testo entra in `data/trascrizioni/A31_diplomatica.md` con il suo apparato; il livello A passa da 6 a **8 facciate su 10**, e la finestra N si chiude con l'unità successiva.
-- **Quindici eventi nel log**, `A-027`–`A-041`, sette per Claude e otto per Gemini, ciascuno con l'indicazione della passata che ha sbagliato (`solo K1`, `solo K2`, `K1+K2`). Due righe in `COPERTURA`: 209 parole per due facciate. Quattro eventi portano `ESITO = non_delegabile` — il toponimo e il titulus, per entrambi i modelli: sono i due punti che si risolvono solo sull'originale.
+- **Unità digitale 5, `cc. 3v-4r`, livello A.** Quattro passate, Claude ×2 e Gemini ×2, in conversazioni separate, sotto **Prompt A v1.5**, validate sull'originale. Il testo entra in `data/trascrizioni/A31_diplomatica.md` con il suo apparato; il livello A passa da 6 a **8 facciate su 10**, e la finestra N si chiude con l'unità successiva.
+- **Quindici eventi nel log**, `A-027`-`A-041`, sette per Claude e otto per Gemini, ciascuno con l'indicazione della passata che ha sbagliato (`solo K1`, `solo K2`, `K1+K2`). Due righe in `COPERTURA`: 209 parole per due facciate. Quattro eventi portano `ESITO = non_delegabile`, il toponimo e il titulus, per entrambi i modelli: sono i due punti che si risolvono solo sull'originale.
 - **Prima misura di variabilità al livello A.** Su 36 righe, Claude diverge da sé in **16**, Gemini in **9**; gli scostamenti dall'esito validato sono 13 e 11 per Claude, 11 e 12 per Gemini. Gemini è quasi il doppio più stabile nella lettura dall'immagine, ma in accuratezza i due si equivalgono: **stabilità e accuratezza non si implicano**, e la stessa unità lo mostra in un colpo solo. Al livello B, sulle unità 1-4, il rapporto era rovesciato.
 ### Deciso
-- **Letture fissate sull'originale**: `osserua(n)za` — lo svolazzo sulla vocale è un **titulus**, non un segno di fine riga; `segne` — forma medio-dialettale, non errore per *segno*; `mesa` — scempia per geminata, oscillazione meridionale; `fu` senza accento accanto a `fù` accentato nella stessa facciata, oscillazione che si conserva; `Secolo` maiuscolo; `Santa Zia.` col punto; richiami `Rigl:` e `Monas:` nella forma vergata.
+- **Letture fissate sull'originale**: `osserua(n)za`, lo svolazzo sulla vocale è un **titulus**, non un segno di fine riga; `segne`, forma medio-dialettale, non errore per *segno*; `mesa`, scempia per geminata, oscillazione meridionale; `fu` senza accento accanto a `fù` accentato nella stessa facciata, oscillazione che si conserva; `Secolo` maiuscolo; `Santa Zia.` col punto; richiami `Rigl:` e `Monas:` nella forma vergata.
 - **Il richiamo non si scioglie.** È nota di servizio del copista, non testo, e si trascrive com'è vergato. In questo testimone anticipa ciò che apre la carta seguente, che può essere parola intera (`Riglione`) o compimento di parola spezzata (`cenzo`): la regola di ricomposizione del Prompt B v2.2 vale solo nel secondo caso.
 - **Convenzione di conteggio confermata per tutta la finestra**: al livello A la punteggiatura non si registra e le maiuscole si raggruppano, come nelle unità 1-4. Cambiarla a finestra aperta renderebbe le unità non confrontabili.
 - **I contatori non si azzerano** passando da Prompt A v1.4 a v1.5: la *Nota al testo* 1.0 e le nove classi non cambiano, quindi le unità restano comparabili dentro la stessa finestra. Le versioni per tratto sono distinte nel foglio PARAMETRI e nelle note editoriali.
 ### Nota
-- **Il consenso a maggioranza avrebbe prodotto un testo sbagliato in almeno otto punti.** In 16 righe su 36 la lezione di maggioranza era errata; in **3 righe nessuna** delle quattro passate aveva ragione — il richiamo, `segne` con `Santità`, e `fu` senza accento; in 5 righe aveva ragione **una sola passata, ogni volta una diversa**. È la verifica sul campo della scelta di un **K pari**, in cui nessuna lezione viene accolta per voto.
-- **Due meccanismi d'errore distinti.** L'oscillazione paleografica si denuncia da sé: l'iniziale del toponimo cambia a ogni passata, ed è la sesta variante registrata. La **regolarizzazione verso il previsto** no: `fù` per `fu` lo fanno tutte e quattro le passate dei due modelli, `segno` per `segne` lo fa Gemini stabilmente. Il modello non è incerto, è sicuro e completa la forma attesa — e nessun controllo di coerenza può intercettarlo, perché l'errore è esattamente ciò su cui i modelli concordano. `A-037` è il primo `normalizzazione_indebita` registrato al livello A, dove non si normalizza nulla.
+- **Il consenso a maggioranza avrebbe prodotto un testo sbagliato in almeno otto punti.** In 16 righe su 36 la lezione di maggioranza era errata; in **3 righe nessuna** delle quattro passate aveva ragione, il richiamo, `segne` con `Santità`, e `fu` senza accento; in 5 righe aveva ragione **una sola passata, ogni volta una diversa**. È la verifica sul campo della scelta di un **K pari**, in cui nessuna lezione viene accolta per voto.
+- **Due meccanismi d'errore distinti.** L'oscillazione paleografica si denuncia da sé: l'iniziale del toponimo cambia a ogni passata, ed è la sesta variante registrata. La **regolarizzazione verso il previsto** no: `fù` per `fu` lo fanno tutte e quattro le passate dei due modelli, `segno` per `segne` lo fa Gemini stabilmente. Il modello non è incerto, è sicuro e completa la forma attesa, e nessun controllo di coerenza può intercettarlo, perché l'errore è esattamente ciò su cui i modelli concordano. `A-037` è il primo `normalizzazione_indebita` registrato al livello A, dove non si normalizza nulla.
 - **Due norme emergenti**, con gli ID che le fondano: il **titulus** (`A-027`, `A-039`) e il **richiamo** (`A-029`, `A-041`). Entrambe proposte per una futura revisione dei prompt, da eseguire **dopo** la chiusura della finestra.
 - Il TEI non è stato esteso alle carte 3v-4r: `tei/A31_diplomatica.xml` sarà aggiornato una volta sola, a finestra chiusa, insieme all'unità 6.
 
-## [0.9.1-correzioni-post-pilota] — 2026-12-02
+## [0.9.1-correzioni-post-pilota] - 2026-12-02
 ### Corretto
-- **Prompt B → v2.2**: il **trattamento del richiamo al confine di carta**. La v2.1 prescriveva di eliminare il richiamo «perché la parola è già ripetuta per intero all'inizio della carta seguente» — premessa che il testimone smentisce e che il **Prompt A v1.5** aveva già rovesciato il 17 novembre, lasciando però il livello B a contraddirlo. Il prompt ora ricompone la parola unendo troncone e compimento, la colloca nella carta in cui comincia ed elimina il richiamo. L'errore era già materializzato nel log (`B-006`, *Francesco La Croce*): dalla prossima unità non si ripete.
+- **Prompt B → v2.2**: il **trattamento del richiamo al confine di carta**. La v2.1 prescriveva di eliminare il richiamo «perché la parola è già ripetuta per intero all'inizio della carta seguente», premessa che il testimone smentisce e che il **Prompt A v1.5** aveva già rovesciato il 17 novembre, lasciando però il livello B a contraddirlo. Il prompt ora ricompone la parola unendo troncone e compimento, la colloca nella carta in cui comincia ed elimina il richiamo. L'errore era già materializzato nel log (`B-006`, *Francesco La Croce*): dalla prossima unità non si ripete.
 - **Intestazioni dei prompt alleggerite.** Il Prompt B portava in testa tre paragrafi di storia delle versioni, che il modello legge a ogni esecuzione senza ricavarne nulla. Restano scopo, numero di versione e rinvio normativo; la storia è qui, dove si cerca.
 - **`data/PARAMETRI.csv`** rigenerato dal foglio PARAMETRI del log: ne riportava nove righe su quattordici e ometteva proprio la dichiarazione d'ambiente V1 (`Applicazione`, versioni dei modelli, `Nota al testo`, `Sessioni`).
 - **Versioni delle skill distinte** nel foglio PARAMETRI, in `data/PARAMETRI.csv` e in `schema/data-dictionary.md`: `Skill` registra le versioni **con cui il pilota è stato eseguito** (A v1.4, B v2.1), `Skill (correnti nel repo)` quelle **pubblicate dopo le correzioni** (A v1.5, B v2.2). Il campo unico schiacciava due fatti diversi e si leggeva come obsoleto.
@@ -164,12 +201,12 @@
 - **`COPERTURA`**: la stessa unità era registrata come «frontespizio (carta prelim.)» al livello A e «frontespizio» al livello B; due nomi per la stessa riga impediscono il confronto fra i livelli.
 - **`README.md`**: badge e albero del Prompt B a v2.2; *Struttura* e *Dati* aggiornate con il file di note editoriali.
 ### Aggiunto
-- **`data/LOG_editoriale_AI_template.xlsx` ripristinato.** Era stato cancellato con il commit `0b0d337`, mentre README e CHANGELOG continuavano a dichiararlo: senza lo strumento vuoto il protocollo non è trasferibile, perché un altro ricercatore dovrebbe svuotare a mano un log popolato. Ripreso dalla storia e reso davvero vuoto: `K applicato` senza valore, `Skill` alle versioni correnti, e le righe della dichiarazione V1 presenti come caselle da compilare — così chi riparte trova uno strumento che gli chiede ciò che V1 pretende.
+- **`data/LOG_editoriale_AI_template.xlsx` ripristinato.** Era stato cancellato con il commit `0b0d337`, mentre README e CHANGELOG continuavano a dichiararlo: senza lo strumento vuoto il protocollo non è trasferibile, perché un altro ricercatore dovrebbe svuotare a mano un log popolato. Ripreso dalla storia e reso davvero vuoto: `K applicato` senza valore, `Skill` alle versioni correnti, e le righe della dichiarazione V1 presenti come caselle da compilare, così chi riparte trova uno strumento che gli chiede ciò che V1 pretende.
 - **`data/trascrizioni/A31_note-editoriali.md`**, documento di supporto alle due trascrizioni. Raccoglie provenienza e versioni, esiti validati unità per unità con il motivo della scelta, regime editoriale del livello B, registro delle decisioni interpretative `N7` e `N8`, confronto fra i modelli e misura del non-determinismo.
 - **`ESITO = non_delegabile`** su **A-002** (rivergatura di lettera in situ). Il protocollo lo prescrive al passo 6 e la garanzia V6 lo chiama «risultato positivo che mappa il confine del metodo»: il campo che registra dove il metodo si ferma era vuoto proprio dove il metodo si era fermato. Gli altri 31 eventi restano senza esito, correttamente: *stabilizzato* e *ricorrente* sono verdetti di finestra, e la finestra N non è chiusa.
 - **Indice** ai file di `data/trascrizioni/`, le ultime eccezioni alla regola del repository.
 ### Deciso
-- **Le trascrizioni contengono il testo, e nient'altro.** `A31_diplomatica.md` e `A31_interpretativa.md` portavano, sezione per sezione, quale modello fosse stato accolto e perché, e l'interpretativa chiudeva con un confronto fra le passate: contabilità dell'esperimento dentro un'edizione. Tutto questo è passato nelle note editoriali. Nella diplomatica restano le convenzioni di trascrizione, che servono a leggerla, e l'apparato dei fenomeni materiali — la rivergatura di «da» sul frontespizio, la «4» che corregge una «9» in «1534».
+- **Le trascrizioni contengono il testo, e nient'altro.** `A31_diplomatica.md` e `A31_interpretativa.md` portavano, sezione per sezione, quale modello fosse stato accolto e perché, e l'interpretativa chiudeva con un confronto fra le passate: contabilità dell'esperimento dentro un'edizione. Tutto questo è passato nelle note editoriali. Nella diplomatica restano le convenzioni di trascrizione, che servono a leggerla, e l'apparato dei fenomeni materiali, la rivergatura di «da» sul frontespizio, la «4» che corregge una «9» in «1534».
 - Il **registro delle classi contestabili** esce dal testo di lettura: resta codificato in `tei/A31_interpretativa.xml` come `<div type="registro">`, dove è più esteso, ed è ripreso nelle note editoriali.
 ### Nota
 - **I contatori di densità non si azzerano.** Le correzioni A v1.5 e B v2.2 non toccano la *Nota al testo* 1.0 né alcuna delle nove classi: descrivono meglio il testimone, non cambiano ciò che si misura. Gli eventi del pilota restano comparabili con quelli delle unità successive. La regola dell'azzeramento vale per un cambio di norma, non per una correzione di prompt, ed è ora scritta in `docs/PARAMETRI.md` invece di essere dedotta.
@@ -177,27 +214,27 @@
 - **Resta aperta la garanzia V1**: `Modello Gemini (versione)` è `DA DICHIARARE`. Finché manca, l'ambiente è dichiarato per un modello su due e il confronto non è interamente riproducibile.
 - Il log popolato è stato cancellato per errore durante il caricamento del template (`b5bc1e2`) e ripristinato subito dopo dalla stessa versione, con le correzioni di questa voce. Nessun dato perduto.
 
-## [0.9.0-applicazione-A-B] — 2026-11-17
+## [0.9.0-applicazione-A-B] - 2026-11-17
 ### Aggiunto
-- **Nuova applicazione (protocollo v1.2) avviata**: frontespizio e cc. 1r–3r di **BCP 2 Qq A 31**, ai due livelli, pilota a **K = 2**, modelli Claude e Gemini a confronto.
-  - `tei/A31_diplomatica.xml` — livello A (diplomatico), frontespizio–c. 3r, validato e ben formato.
-  - `tei/A31_interpretativa.xml` — livello B (interpretativo) sotto la *Nota al testo* 1.0, con registro N7/N8 dei luoghi contestabili.
-  - `data/trascrizioni/A31_diplomatica.md` e `A31_interpretativa.md` — testi di lettura.
-  - `data/LOG_editoriale_AI.xlsx` — log popolato: **26 eventi A (A-001…A-026) + 6 eventi B (B-001…B-006)**, COPERTURA con le passate A e B, dichiarazione d'ambiente V1 nel foglio PARAMETRI.
-- `examples/log_esempio.csv` — compilato con **righe reali del pilota** (rinominato da `log_esempio_sintetico.csv`).
+- **Nuova applicazione (protocollo v1.2) avviata**: frontespizio e cc. 1r-3r di **BCP 2 Qq A 31**, ai due livelli, pilota a **K = 2**, modelli Claude e Gemini a confronto.
+  - `tei/A31_diplomatica.xml`, livello A (diplomatico), frontespizio-c. 3r, validato e ben formato.
+  - `tei/A31_interpretativa.xml`, livello B (interpretativo) sotto la *Nota al testo* 1.0, con registro N7/N8 dei luoghi contestabili.
+  - `data/trascrizioni/A31_diplomatica.md` e `A31_interpretativa.md`, testi di lettura.
+  - `data/LOG_editoriale_AI.xlsx`, log popolato: **26 eventi A (A-001…A-026) + 6 eventi B (B-001…B-006)**, COPERTURA con le passate A e B, dichiarazione d'ambiente V1 nel foglio PARAMETRI.
+- `examples/log_esempio.csv`, compilato con **righe reali del pilota** (rinominato da `log_esempio_sintetico.csv`).
 ### Corretto
 - **Prompt A → v1.5**: corretta la **regola 6 (confine di carta)**. Il pilota ha mostrato, costante su tutte le carte, che la parola spezzata a fine carta **non** è ripetuta per intero sulla carta successiva: il richiamo porta il compimento e la carta seguente riprende dal compimento (la ricomposizione è compito del livello B). La v1.4 prescriveva l'opposto.
 - **`docs/PARAMETRI.md`**, «Stato operativo»: la nuova applicazione è dichiarata **avviata** (prima «non ancora avviata»), con unità, livelli, date e stato della misura.
 - **`README.md`**: *Struttura* e *Dati* aggiornati (nuove cartelle `tei/` e `data/trascrizioni/`, log popolato fuori da `Archive/`, rifazione del livello B avviata); badge Prompt A a v1.5.
 ### Deciso
-- Esiti validati del **livello A**: cc. 1v–2r e cc. 2v–3r assumono la lettura **Gemini** (più fedele su maiuscole/accenti); letture fissate: Riata, Riglione, «13 di maggio», «1534» (la 4 corregge una 9), Gio(uan), fratre, faceua.
+- Esiti validati del **livello A**: cc. 1v-2r e cc. 2v-3r assumono la lettura **Gemini** (più fedele su maiuscole/accenti); letture fissate: Riata, Riglione, «13 di maggio», «1534» (la 4 corregge una 9), Gio(uan), fratre, faceua.
 - Esiti validati del **livello B**: `overo` (univerbato), `gentil uomo` (separato), `San Giovanni` (denominazione istituzionale, non appellativo di santità), punteggiatura normalizzata.
 ### Norme emergenti
 - R6 confine di carta (→ Prompt A v1.5); riscrittura in situ (rivergatura) senza segno proprio, resa come nota genetica; ordinali sciolti `2(ond)o/3(z)o/4(t)o`; «Gio:»→Gio(uan); toponimo «Riglione».
 ### Nota
 - Risultato metodologico centrale: **stabilità ≠ accuratezza**. Errori stabili («Biata», «15»→13, iniziale del toponimo) sopravvivono al loop K e perfino all'accordo fra i due modelli; li intercetta solo la validazione umana. I contatori di densità accumulano; la finestra N = 10 facciate non è ancora raggiunta (6 facciate).
 
-## [0.8.2-preparazione-run] — 2026-11-14
+## [0.8.2-preparazione-run] - 2026-11-14
 ### Aggiunto
 - Riga **`K applicato`** nel foglio PARAMETRI di `data/LOG_editoriale_AI_template.xlsx`, propagata in `data/PARAMETRI.csv` e nel blocco parametri di `schema/data-dictionary.md`: registra le passate effettivamente eseguite quando differiscono dal K dichiarato.
 ### Deciso
@@ -209,11 +246,11 @@
 - **Il consenso richiede K dispari**, esplicitato in «Ruolo del loop K». Con K pari la maggioranza non esiste mai: o le passate coincidono, e l'esecuzione è deterministica per quell'unità, o divergono, e il caso torna all'editore come `non_delegabile`.
 - Nessun parametro, soglia o criterio del protocollo è stato modificato: la v1.2 resta invariata, e con essa le versioni **A v1.4** e **B v2.1** dei prompt.
   
-## [0.8.1-chiarimenti] — 2026-11-14
+## [0.8.1-chiarimenti] - 2026-11-14
 ### Corretto
 - **Abstract del protocollo**: diceva «applicato a campioni di manoscritti omogenei ma materialmente differenziati», affermando un confronto fra due testimoni che non è stato eseguito. Ora dichiara l'applicazione al primo campione e l'estensione al secondo come prevista dal disegno, in coerenza con il §4.
 - **Notazione della lacuna** uniformata a `[...]` nel protocollo (§3, Componenti), dove figurava `[…]` con il carattere di ellissi: Prompt A, Prompt B e *Nota al testo* usavano già `[...]`, e il marcatore passa da un livello all'altro.
-- Rimossa dalla voce 0.8.0 la menzione di `Casi_dopo_agosto_2026.md`: quel documento separato è stato superato dalla scelta di integrare i casi in questo changelog (voci 0.5.0–0.8.0) e non è mai esistito nel repository.
+- Rimossa dalla voce 0.8.0 la menzione di `Casi_dopo_agosto_2026.md`: quel documento separato è stato superato dalla scelta di integrare i casi in questo changelog (voci 0.5.0-0.8.0) e non è mai esistito nel repository.
 - **«Unica variabile controllata»** riformulato in `docs/PARAMETRI.md` e nei due prompt: la versione del prompt è *tenuta costante* e il modello è la variabile indipendente. La formula precedente era tecnicamente corretta ma si leggeva come se il modello non variasse.
 ### Precisato
 - **Definizione di intervento sistematico** (protocollo M4, `docs/PARAMETRI.md`, `schema/data-dictionary.md`): è sistematico l'intervento che ricorre nella finestra su più unità con la stessa causa e la stessa correzione; un'occorrenza isolata non lo è. Le due condizioni di M4 sono congiuntive. La condizione qualitativa era richiamata in tre documenti e definita in nessuno.
@@ -222,9 +259,9 @@
 ### Nota
 - Interventi di chiarimento **interni alla v1.2**: nessun parametro, soglia, classe o criterio è cambiato, e nessuna applicazione condotta sotto la v1.2 è da rifare. Le versioni dei prompt restano **A v1.4** e **B v2.1**, perché nessuna regola di trascrizione è cambiata: la riformulazione tocca la sola riga di intestazione sullo stato dell'esperimento.
 
-## [0.8.0-protocollo-v1.2] — 2026-11-14
+## [0.8.0-protocollo-v1.2] - 2026-11-14
 ### Aggiunto
-- **Protocollo v1.2** in `protocollo/Protocollo_v1.2.md`, con indice. Due modifiche sostanziali rispetto alla v1.0: definizione dell'**unità digitale** e rinvio del regime editoriale del livello B alla norma del testimone. Principi P1–P6, metrica M1–M3, garanzie V1–V7, procedura in sei passi e log a 12 campi invariati; le applicazioni condotte sotto la v1.0 restano conformi.
+- **Protocollo v1.2** in `protocollo/Protocollo_v1.3.md`, con indice. Due modifiche sostanziali rispetto alla v1.0: definizione dell'**unità digitale** e rinvio del regime editoriale del livello B alla norma del testimone. Principi P1-P6, metrica M1-M3, garanzie V1-V7, procedura in sei passi e log a 12 campi invariati; le applicazioni condotte sotto la v1.0 restano conformi.
 - **Norma editoriale (Nota al testo)** fra i Componenti del protocollo: documento versionato che fissa il regime del livello B per il testimone, esplicitato prima dell'automazione (P2). I prompt ne sono la forma eseguibile; in caso di divergenza prevale la norma.
 ### Deciso
 - **Unità digitale** = l'immagine, cioè la coppia di facciate affacciate (es. `cc. 9v-10r`), che insiste su due carte. **Unità di misura** = la facciata, perché due immagini contigue condividono una carta e il conteggio per carta si sovrapporrebbe. La finestra vale quindi **N = 10 facciate consecutive** (cinque unità).
@@ -233,81 +270,81 @@
 ### Corretto
 - **M4** riformulato in facciate anziché in carte, per coerenza con l'unità di misura.
 
-## [0.7.0-riordino] — 2026-11-01
+## [0.7.0-riordino] - 2026-11-01
 ### Aggiunto
-- Cartella **`Archive/`**: vi sono stati spostati i materiali della prima applicazione su BCP 2 Qq A 31 — log popolato (135 eventi, 368 occorrenze) e sue viste CSV, le due trascrizioni TEI (frontespizio–c. 36r), `NORME_EMERGENTI.csv`, `scripts/xlsx_to_csv.py` e il workflow. Tutti i file verificati byte per byte contro le versioni di partenza.
+- Cartella **`Archive/`**: vi sono stati spostati i materiali della prima applicazione su BCP 2 Qq A 31, log popolato (135 eventi, 368 occorrenze) e sue viste CSV, le due trascrizioni TEI (frontespizio-c. 36r), `NORME_EMERGENTI.csv`, `scripts/xlsx_to_csv.py` e il workflow. Tutti i file verificati byte per byte contro le versioni di partenza.
 ### Nota
-- Separazione fra **il protocollo e la sua prima applicazione**: fuori dall'archivio restano metodo, norma, strumenti e vocabolari. Il protocollo diventa così trasferibile a un altro testimone e a un altro ricercatore senza i dati di questo — condizione della replicabilità dichiarata al §Riproducibilità.
+- Separazione fra **il protocollo e la sua prima applicazione**: fuori dall'archivio restano metodo, norma, strumenti e vocabolari. Il protocollo diventa così trasferibile a un altro testimone e a un altro ricercatore senza i dati di questo, condizione della replicabilità dichiarata al §Riproducibilità.
 - Riportati alla radice quattro file infrastrutturali, che non sono dati: `LICENSE` (un repository pubblico dichiara i termini alla radice), `.gitignore` (tiene fuori dal versionamento le immagini coperte da diritti della biblioteca), `CHANGELOG.md` (il protocollo prescrive che le proprie versioni siano tracciate), `data/LOG_editoriale_AI_template.xlsx` (strumento vuoto: cinque fogli, menu a tendina e vocabolari).
 - Restano in `data/` i vocabolari controllati (`LISTE.csv`) e i parametri (`PARAMETRI.csv`), indipendenti dalle carte trascritte.
 - Spostare il workflow in `Archive/` lo disattiva: il controllo automatico di allineamento dei CSV non è più in funzione.
 
-## [0.6.0-norma] — 2026-09-28
+## [0.6.0-norma] - 2026-09-28
 ### Aggiunto
-- **`docs/Nota_al_testo.md` v1.0**: il regime editoriale del livello B, che fino a questo momento viveva soltanto dentro il Prompt B. Criterio-limite («si normalizza la veste grafica, non morfologia, lessico, sintassi») con prova di controllo su sillabe e vocali; nove classi `N1`–`N9` con ordine di applicazione; forme che si conservano; segni dell'edizione; apparato; sette casi riservati all'editore. I criteri derivano dalla *Nota al testo* dell'edizione a stampa del *Castello dell'anima* (Casapullo 2015) e la estendono su *h* etimologica, nessi latinizzanti e congiunzione `et`; la maiuscola reverenziale è abolita.
+- **`docs/Nota_al_testo.md` v1.0**: il regime editoriale del livello B, che fino a questo momento viveva soltanto dentro il Prompt B. Criterio-limite («si normalizza la veste grafica, non morfologia, lessico, sintassi») con prova di controllo su sillabe e vocali; nove classi `N1`-`N9` con ordine di applicazione; forme che si conservano; segni dell'edizione; apparato; sette casi riservati all'editore. I criteri derivano dalla *Nota al testo* dell'edizione a stampa del *Castello dell'anima* (Casapullo 2015) e la estendono su *h* etimologica, nessi latinizzanti e congiunzione `et`; la maiuscola reverenziale è abolita.
 - **`docs/Ricognizione_normalizzazioni.md`**: fondamento comparativo dei criteri rispetto a sei edizioni e corpora ad accesso aperto (Red CHARTA, MENOTA, OVI/TLIO, ARTESIA, *Castello* a stampa e digitale), con appendice sulla corrispondenza fra le classi e i figli di `editorialDecl` in TEI P5.
 - **Prompt B v2.0** in `prompts/prompt-B-interpretativa.md`: non un aggiornamento della v1.2 ma un altro regime. Porta le nove classi nell'ordine fissato dalla Nota, l'eccezione di lingua (N3 e N4 non toccano il latino), la tavola di conversione dei marcatori del Prompt A, gli otto casi non delegabili con clausola di chiusura, l'output in due blocchi (testo e registro delle classi contestabili) e dieci regole rafforzate derivate dalle derive misurate sui testi della v1.2.
-- Campo **`CLASSE_NOTA`** (14° del foglio LOG_ERRORI) con vocabolario chiuso `N1`–`N9` più `NA_fuori_classe`, per calcolare la densità per classe di normalizzazione. *Decisione revocata il 2026-11-14: cfr. 0.8.0.*
+- Campo **`CLASSE_NOTA`** (14° del foglio LOG_ERRORI) con vocabolario chiuso `N1`-`N9` più `NA_fuori_classe`, per calcolare la densità per classe di normalizzazione. *Decisione revocata il 2026-11-14: cfr. 0.8.0.*
 ### Corretto
 - `docs/PARAMETRI.md`: dichiarata la revisione redazionale con l'avvertenza che θ, N e K sono invariati dal 2026-08-23; nominata la Nota al testo come norma del livello B; distinto, nella regola di modifica, ciò che è parametro da ciò che è versione di uno strumento.
 ### Nota
 - **Decisione sostanziale dichiarata:** il nesso `-tione` si normalizza in `-zione`, con divergenza esplicita rispetto all'edizione digitale del *Castello dell'anima* (ms. BCP 2 Qq E 29), che lo conserva. La regola generale che ne deriva, valida per entrambi i progetti: si normalizza nei testi di lettura, si conserva nelle edizioni documentarie.
 - I testi prodotti sotto il Prompt B v1.2 **non sono confrontabili** con quelli prodotti sotto la v2.0. La trascrizione interpretativa in repository resta prodotta sotto il regime precedente e va rifatta.
-- Quattro delle norme in `NORME_EMERGENTI` — conservazione del nesso `-tti-`, di `et`, della *h* etimologica e della maiuscola reverenziale — risultano rovesciate dalla Nota 1.0.
+- Quattro delle norme in `NORME_EMERGENTI`, conservazione del nesso `-tti-`, di `et`, della *h* etimologica e della maiuscola reverenziale, risultano rovesciate dalla Nota 1.0.
 
-## [0.5.0-automazione] — 2026-09-27
+## [0.5.0-automazione] - 2026-09-27
 ### Aggiunto
 - **Vista CSV del log** e controllo automatico di allineamento: `scripts/xlsx_to_csv.py` rigenera i sette fogli in `data/csv/`, e il workflow `.github/workflows/csv-dal-log.yml` verifica a ogni push che i CSV corrispondano all'xlsx, in sola lettura e senza scrivere sul repository. I CSV non si modificano a mano: ogni modifica si fa sull'xlsx e lo script riallinea.
-- Foglio **DENSITA esteso al blocco cc. 16v–36r**, che mancava pur essendo oltre metà del testo trascritto. Il livello A di Claude scende per la prima volta sotto la soglia θ.
+- Foglio **DENSITA esteso al blocco cc. 16v-36r**, che mancava pur essendo oltre metà del testo trascritto. Il livello A di Claude scende per la prima volta sotto la soglia θ.
 ### Corretto
 - Prompt A, **regola R7** riformulata per chiarezza sulle lettere dubbie (2026-09-22): si segnala con `[?]` dopo il carattere o la parola incerta, o con `[lettera incerta]` quando il segno non è risolvibile, senza risolvere e senza normalizzare. Il prompt resta alla **v1.3**: chiarimento di formulazione, non regola nuova.
-- Una cella del blocco cc. 6v–11r (A Claude, da 9 a 10 occorrenze); l'evento **A-073**, che indica due carte appartenenti a blocchi diversi (c. 10r e c. 16v), è ripartito fra cc. 6v–11r e cc. 16v–36r anziché assegnato a uno solo. Le occorrenze attribuite nel foglio (368) coincidono con quelle registrate nel log.
+- Una cella del blocco cc. 6v-11r (A Claude, da 9 a 10 occorrenze); l'evento **A-073**, che indica due carte appartenenti a blocchi diversi (c. 10r e c. 16v), è ripartito fra cc. 6v-11r e cc. 16v-36r anziché assegnato a uno solo. Le occorrenze attribuite nel foglio (368) coincidono con quelle registrate nel log.
 ### Nota
-- Per il blocco cc. 16v–36r il denominatore in COPERTURA (1950 e 2000 parole) è una **stima** e non un conteggio sul testo TEI: va ricontato.
+- Per il blocco cc. 16v-36r il denominatore in COPERTURA (1950 e 2000 parole) è una **stima** e non un conteggio sul testo TEI: va ricontato.
 
-## [0.4.0-protocolloB] — 2026-08-25
+## [0.4.0-protocolloB] - 2026-08-25
 ### Aggiunto
-- Protocollo B (interpretativa) esteso su **cc. 16v–36r** (cap. II fine, capp. III–IV, inizio cap. V), confronto Claude/Gemini: `tei/A31_interpretativa.xml` ora **frontespizio–c. 36r**, validato. Livello B di Claude validato senza interventi.
+- Protocollo B (interpretativa) esteso su **cc. 16v-36r** (cap. II fine, capp. III-IV, inizio cap. V), confronto Claude/Gemini: `tei/A31_interpretativa.xml` ora **frontespizio-c. 36r**, validato. Livello B di Claude validato senza interventi.
 - Log a **135 eventi** (Gemini B B-040→B-048), COPERTURA a 22 righe.
 ### Nota
-- Folio 22 (cc. 21v–22r) recuperato e integrato ai due livelli; toponimo sempre «Riglione»; data 1536.
-- Gemini B omette cc. 21v–22r (eseguito prima del recupero del folio 22) e aggiunge un meta-testo che scambia la sovrapposizione delle immagini per duplicazione del testimone (B-047, B-048).
+- Folio 22 (cc. 21v-22r) recuperato e integrato ai due livelli; toponimo sempre «Riglione»; data 1536.
+- Gemini B omette cc. 21v-22r (eseguito prima del recupero del folio 22) e aggiunge un meta-testo che scambia la sovrapposizione delle immagini per duplicazione del testimone (B-047, B-048).
 
-## [0.3.0-protocolloA] — 2026-08-25
+## [0.3.0-protocolloA] - 2026-08-25
 ### Aggiunto
-- Protocollo A (diplomatica) esteso su **cc. 16v–36r** (cap. II fine, cap. III, cap. IV, inizio cap. V), confronto Claude/Gemini: `tei/A31_diplomatica.xml` ora **frontespizio–c. 36r**, validato.
+- Protocollo A (diplomatica) esteso su **cc. 16v-36r** (cap. II fine, cap. III, cap. IV, inizio cap. V), confronto Claude/Gemini: `tei/A31_diplomatica.xml` ora **frontespizio-c. 36r**, validato.
 - Log a **126 eventi** (Claude A A-073→A-079; Gemini A A-080→A-087), COPERTURA a 20 righe.
 ### Corretto
 - Data di fondazione della Concettione a **c. 10r** e c. 16v: **1536** (era 1556); nota cronologica in apparato (nascita 1534 + «anni 42» ⇒ 1576).
 - Toponimo sempre **«Riglione»**; letture validate: Zizo, accette, fortificò, riceuuta, poterono, corono, uolerle, trascoragine (non_delegabile, c. 29v), «braccia ⟨gap⟩ Croce» (c. 26r).
 ### Nota
-- L'interpretativa (B) resta a **c. 16r**: il livello B su cc. 16v–36r sarà prodotto nella sessione Protocollo B.
+- L'interpretativa (B) resta a **c. 16r**: il livello B su cc. 16v-36r sarà prodotto nella sessione Protocollo B.
 
-## [0.2.0-rodaggio] — 2026-08-25
+## [0.2.0-rodaggio] - 2026-08-25
 ### Aggiunto
-- Esperimento di rodaggio su **BCP 2 Qq A 31, frontespizio–c. 16r** chiuso: dataset simmetrico A/B × Gemini/Claude.
+- Esperimento di rodaggio su **BCP 2 Qq A 31, frontespizio-c. 16r** chiuso: dataset simmetrico A/B × Gemini/Claude.
 - Edizione TEI estesa a **c. 16r** (diplomatica e interpretativa), validata contro `tei_all.rng`.
 - Log editoriale a **111 eventi**; COPERTURA con 4 passate (A/B × 2 modelli) per ogni blocco; **11 norme** in NORME_EMERGENTI.
-- Densità D calcolata per passata (θ=5/1000): a livello B, Claude D≈0–1 vs Gemini D≈6–14 (divario ~10×); a livello A entrambi sopra θ.
+- Densità D calcolata per passata (θ=5/1000): a livello B, Claude D≈0-1 vs Gemini D≈6-14 (divario ~10×); a livello A entrambi sopra θ.
 - Densità **normalizzata per occorrenza**: nuovo foglio `DENSITA` e colonna `OCCORRENZE` in `data/LOG_editoriale_AI.xlsx` (conteggio auditabile, non più per riga di log).
 - **Prompt A v1.3** in `prompts/prompt-A-diplomatica.md`: blocco «Regole rafforzate (anti-errori ricorrenti)» derivato dalle norme emerse (solo testo; nessuna aggiunta; accenti fedeli; oscillazioni conservate; «/» unico marcatore di riga; parola piena a inizio carta; lettere dubbie da segnalare, non indovinare). Valido per entrambi i modelli.
-- **Loop K (probe)**: foglio `LOOP_K` in `data/LOG_editoriale_AI.xlsx`. Claude ×3 su c. 16r, Gemini ×3 su cc. 9v–10r. Risultato: non-determinismo basso in entrambi, ma errori stabili non corretti dalla ripetizione (il consenso a maggioranza può perfino imporli). Il loop K misura la stabilità, non l'accuratezza. Riga Claude cc. 9v–10r (stessa unità di Gemini) da completare.
+- **Loop K (probe)**: foglio `LOOP_K` in `data/LOG_editoriale_AI.xlsx`. Claude ×3 su c. 16r, Gemini ×3 su cc. 9v-10r. Risultato: non-determinismo basso in entrambi, ma errori stabili non corretti dalla ripetizione (il consenso a maggioranza può perfino imporli). Il loop K misura la stabilità, non l'accuratezza. Riga Claude cc. 9v-10r (stessa unità di Gemini) da completare.
 
 ### Note
 - Toponimo del monastero fissato in **«Riglione»** (iniziale R verificata) in tutto il repo; identificazione «San Giovanni dell'Origlione» solo in apparato.
 - Loop **K=3** ancora in *backlog* (rodaggio a K=1). Uniformazione del conteggio della densità (per occorrenza) e Prompt A **v1.3** rinviati.
 
-## [0.1.0-setup] — 2026-08
+## [0.1.0-setup] - 2026-08
 ### Aggiunto
 - Protocollo v1.0 (congelato): documento in `protocollo/` (`Protocollo_v1.0.md`).
 - Prompt A e B v1.2 (pronti-skill) in `prompts/` (licenza MIT).
 - Schema del log: `schema/data-dictionary.md`.
 - Log editoriale **live** in `data/LOG_editoriale_AI.xlsx` (popolato, aggiornato durante la sperimentazione); template vuoto `data/LOG_editoriale_AI_template.xlsx` e template CSV; esempio sintetico in `examples/`.
 - Parametri dichiarati a priori (θ=5/1000, N=10, K=3): `docs/PARAMETRI.md`.
-- Edizione TEI in `tei/`: diplomatica (`A31_diplomatica.xml`) e interpretativa con modulo delle norme (`A31_interpretativa.xml`), entrambe frontespizio–c. 16r; validate contro `tei_all.rng`.
+- Edizione TEI in `tei/`: diplomatica (`A31_diplomatica.xml`) e interpretativa con modulo delle norme (`A31_interpretativa.xml`), entrambe frontespizio-c. 16r; validate contro `tei_all.rng`.
 - Metadati: `CITATION.cff`, `.zenodo.json` (da completare al deposito).
 
 ### Note
 - Repository **live/aperto**: il log editoriale viene aggiornato nel repo man mano che la sperimentazione procede. Restano escluse le immagini dei manoscritti (diritti della biblioteca; vedi `.gitignore`).
 - Repository pubblico. Deposito Zenodo/DOI (con completamento di ORCID e affiliazione nei metadati) al termine del lavoro.
-- Rodaggio A 31, unità 1–5, eseguito a **K=1** (una passata per modello): A e B su Gemini e Claude, validazione umana, log popolato. Loop **K=3** (misura del non-determinismo e forma di consenso) rinviato — *backlog*.
+- Rodaggio A 31, unità 1-5, eseguito a **K=1** (una passata per modello): A e B su Gemini e Claude, validazione umana, log popolato. Loop **K=3** (misura del non-determinismo e forma di consenso) rinviato, *backlog*.
