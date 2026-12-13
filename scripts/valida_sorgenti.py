@@ -143,15 +143,34 @@ def lessico(radice, T, e):
         if not v:
             e.errore(dove, f'abbreviazione {k!r} senza soluzione')
 
+# Ogni intestazione dichiara il livello del file che genera. Due intestazioni
+# scambiate fra loro passerebbero ogni altro controllo, perche sono entrambe
+# ben formate e della stessa lunghezza: il livello e l unico segno che le separa.
+LIVELLO_ATTESO = {
+    '{T}-teiHeader.xml': ('diplomatica', '<!--CORPO-->'),
+    '{T}-teiHeader-B.xml': ('interpretativa', '<!--CORPO-->'),
+    '{T}-md-testa.md': ('diplomatica', None),
+    '{T}-md-testa-B.md': ('interpretativa', None),
+}
+
 def intestazioni(radice, T, e):
-    for nome in (f'{T}-teiHeader.xml', f'{T}-teiHeader-B.xml'):
+    for modello, (livello, segnaposto) in LIVELLO_ATTESO.items():
+        nome = modello.format(T=T)
         p = os.path.join(radice, 'norma', nome)
         if not os.path.exists(p):
             e.avviso('norma', f'manca {nome}')
             continue
         t = open(p, encoding='utf-8').read()
-        if t.count('<!--CORPO-->') != 1:
-            e.errore(f'norma/{nome}', 'il segnaposto <!--CORPO--> manca o e ripetuto')
+        dove = f'norma/{nome}'
+        if segnaposto and t.count(segnaposto) != 1:
+            e.errore(dove, f'il segnaposto {segnaposto} manca o e ripetuto')
+        altro = 'interpretativa' if livello == 'diplomatica' else 'diplomatica'
+        testa = t[:400].lower()
+        if altro in testa and livello not in testa:
+            e.errore(dove, f'dichiara il livello {altro} ma e l intestazione del livello '
+                           f'{livello}: due intestazioni scambiate')
+        elif livello not in testa:
+            e.avviso(dove, f'non dichiara in apertura il livello {livello}')
 
 def decisioni(radice, T, e, ordine):
     for p in sorted(glob.glob(os.path.join(radice, 'decisioni', T, '*.json'))):
