@@ -1,6 +1,6 @@
 # Dalla norma editoriale al workflow AI-assistito
 
-**Un modello operativo e replicabile per scalare la trascrizione interpretativa di manoscritti omogenei**
+**Un modello operativo e replicabile per portare su larga scala la trascrizione interpretativa di manoscritti omogenei**
 
 *Protocollo di trascrizione automatizzata · versione 1.3, dicembre 2026*
 
@@ -9,7 +9,7 @@
 ## Indice
 
 - [Abstract](#abstract)
-- [1. Introduzione. Trascrizione interpretativa: un problema pratico, metodologico e scalare](#1-introduzione-trascrizione-interpretativa-un-problema-pratico-metodologico-e-scalare)
+- [1. Introduzione. Trascrizione interpretativa: un problema pratico, metodologico e di scala](#1-introduzione-trascrizione-interpretativa-un-problema-pratico-metodologico-e-di-scala)
 - [2. Dall'editing assistito al modello editoriale operativo](#2-dallediting-assistito-al-modello-editoriale-operativo)
 - [3. Il protocollo](#3-il-protocollo)
   - [Principi](#principi)
@@ -30,13 +30,13 @@
 
 ## Abstract
 
-La trascrizione interpretativa dei manoscritti costituisce una delle fasi più onerose e meno formalizzate della pratica filologica, soprattutto quando applicata a corpora ampi, storicamente coerenti e testualmente complessi. Questo contributo propone un modello editoriale operativo AI-assistito concepito per rendere scalabile la trascrizione interpretativa di manoscritti omogenei per periodo e funzione, preservando al contempo il controllo umano sulle decisioni normative, la tracciabilità del processo e la validità filologica dei risultati.
+La trascrizione interpretativa dei manoscritti costituisce una delle fasi più onerose e meno formalizzate della pratica filologica, soprattutto quando applicata a corpora ampi, storicamente coerenti e testualmente complessi. Questo contributo propone un modello editoriale operativo AI-assistito concepito per portare su larga scala la trascrizione interpretativa di manoscritti omogenei per periodo e funzione, preservando al contempo il controllo umano sulle decisioni normative, la tracciabilità del processo e la validità filologica dei risultati.
 
 L'obiettivo del lavoro non è dimostrare che l'intelligenza artificiale possa "aiutare" la trascrizione in senso generico, né produrre testi automaticamente normalizzati, ma formalizzare un workflow filologico controllato in cui uno o più Large Language Model operano come acceleratori e stabilizzatori delle decisioni editoriali ricorrenti, sotto supervisione umana esplicita. Il modello si fonda sulla distinzione tra trascrizione diplomatica e interpretativa, sull'esplicitazione preventiva del regime editoriale e su una procedura iterativa che consente di osservare quando e in che misura tali decisioni risultano delegabili.
 
 Il modello è stato applicato in via sperimentale a un primo campione, un manoscritto omogeneo per periodo e funzione, trascritto ai due livelli e con due modelli distinti, sotto un regime editoriale che la norma oggi vigente ha successivamente precisato; il disegno prevede l'estensione a un secondo testimone, materialmente differenziato, come banco di trasferibilità. Quella prima applicazione indica che è possibile ridurre la ridondanza decisionale e i costi cognitivi dell'editing senza trasferire l'autorità editoriale alla macchina, e ha prodotto il risultato che qui si consegna: non un testo finale né un gold standard, ma un protocollo replicabile, verificabile e trasferibile, pensato come fase preparatoria alla codifica TEI e come fondamento metodologico per progetti di ampia scala, come AURORA.
 
-## 1. Introduzione. Trascrizione interpretativa: un problema pratico, metodologico e scalare
+## 1. Introduzione. Trascrizione interpretativa: un problema pratico, metodologico e di scala
 
 Nel lavoro filologico sui manoscritti, la trascrizione interpretativa rappresenta un momento cruciale e al tempo stesso fragile. A differenza della trascrizione diplomatica, che mira a riprodurre il dato grafico con il massimo grado di fedeltà possibile, la trascrizione interpretativa comporta una serie continua di decisioni normative: scioglimento delle abbreviazioni, gestione delle oscillazioni grafiche, normalizzazione selettiva, trattamento dell'ambiguità, equilibrio tra leggibilità e rispetto della testualità storica.
 
@@ -44,7 +44,7 @@ Queste decisioni sono spesso consolidate nella pratica individuale dell'editore,
 
 Negli ultimi anni, lo sviluppo delle tecnologie di Handwritten Text Recognition (HTR) ha permesso di automatizzare con successo il riconoscimento grafico del manoscritto, contribuendo in modo significativo alla trascrizione diplomatica su grandi volumi di dati. Tuttavia, queste tecnologie non affrontano il problema centrale della trascrizione interpretativa: non decidono come il testo debba essere scritto, ma soltanto come venga letto a livello grafico.
 
-Il presente lavoro nasce da una constatazione pratica: in contesti in cui è necessario trascrivere centinaia di pagine manoscritte in forma interpretativa, il vero collo di bottiglia non è la lettura della grafia, ma la ripetizione non strutturata delle stesse decisioni editoriali. Questa esigenza pratica diventa qui il punto di partenza per una proposta metodologica: come rendere scalabile la trascrizione interpretativa senza rinunciare al controllo filologico.
+Il presente lavoro nasce da una constatazione pratica: in contesti in cui è necessario trascrivere centinaia di pagine manoscritte in forma interpretativa, il vero collo di bottiglia non è la lettura della grafia, ma la ripetizione non strutturata delle stesse decisioni editoriali. Questa esigenza pratica diventa qui il punto di partenza per una proposta metodologica: come portare su larga scala la trascrizione interpretativa senza rinunciare al controllo filologico.
 
 ## 2. Dall'editing assistito al modello editoriale operativo
 
@@ -149,13 +149,13 @@ Secondo, dove il testo è strutturalmente più complesso, ci si attende che i mo
 
 Terzo, nelle carte a stratificazione genetica ci si attende un punto di arresto osservabile: la norma editoriale non sarebbe più trasferibile perché il testo richiede interpretazione genetica. Il confronto A 31 → secondo testimone, quando sarà eseguito, misurerà quanto le norme formalizzate sul primo riducano l'intervento sul secondo; il confronto Gemini/Claude, già possibile sui dati di A 31, misura quanto il comportamento sia dipendente dal modello.
 
-> **Esito sul confronto fra i modelli: la variabile decisiva non è K.** Il protocollo dichiara `K = 3` ripetizioni per controllare il non-determinismo. La misura mostra che due passate dello stesso modello che coincidono **valgono come una sola osservazione**, perché condividono il medesimo bias: la ridondanza interna a un modello non produce informazione. Ciò che la produce è l'**indipendenza dei bias fra le fonti**. Ne segue un limite strutturale, non un difetto di esecuzione: **la collazione non può trovare gli errori concordi**, quelli su cui tutte le fonti sbagliano nella stessa direzione e sono i più pericolosi, perché nessun segnale li accompagna. Dal lotto 2 le fonti al livello A sono tre, e il protocollo registra questo limite invece di presumerlo risolto.
+> **Esito sul confronto fra i modelli: la variabile decisiva non è K.** Il protocollo dichiara `K = 3` ripetizioni per controllare il non-determinismo. La misura mostra che due passate dello stesso modello che coincidono **valgono come una sola osservazione**, perché condividono il medesimo bias: la ridondanza interna a un modello non produce informazione. Ciò che la produce è l'**indipendenza dei bias fra le fonti**. Da qui un limite strutturale, non un difetto di esecuzione: **la collazione non può trovare gli errori concordi**, quelli su cui tutte le fonti sbagliano nella stessa direzione e sono i più pericolosi, perché nessun segnale li accompagna. Dal lotto 2 le fonti al livello A sono tre, e il protocollo registra questo limite invece di presumerlo risolto.
 
 **Quarta ipotesi, dichiarata prima del lotto 2.** Il profilo del testimone, le abitudini della mano, con le loro attestazioni e i loro luoghi, dato ai prompt come terzo input, **abbassa D nelle classi che copre**, in primo luogo `maiuscola_minuscola_errata` (25,8 nel lotto 1) e `accentazione_errata` (9,3). Perché la verifica sia possibile il profilo contiene soltanto lotti chiusi e resta immutato per tutta la durata del lotto: un profilo che crescesse con le unità che deve misurare proverebbe se stesso. Se D non scende, lo strumento è sbagliato e lo si sa dopo un lotto invece che dopo venti.
 
 ## 6. Il guadagno rispetto ai protocolli tradizionali
 
-Il guadagno principale del modello non consiste nell'eliminare il lavoro umano, ma nel ridistribuirlo. L'editore non ripete più continuamente le stesse decisioni, ma governa il sistema che le applica. Ciò comporta una riduzione del tempo di lavoro sulle decisioni ricorrenti, un aumento della tracciabilità del processo editoriale e la possibilità di trasferire il metodo a collaboratori o a nuovi corpora omogenei. Questo rende la trascrizione interpretativa scalabile senza impoverimento.
+Il guadagno principale del modello non consiste nell'eliminare il lavoro umano, ma nel ridistribuirlo. L'editore non ripete più continuamente le stesse decisioni, ma governa il sistema che le applica. Ciò comporta una riduzione del tempo di lavoro sulle decisioni ricorrenti, un aumento della tracciabilità del processo editoriale e la possibilità di trasferire il metodo a collaboratori o a nuovi corpora omogenei. Questo rende la trascrizione interpretativa praticabile su larga scala senza impoverimento.
 
 ## 7. LLM e HTR: due livelli diversi del processo editoriale
 
@@ -163,7 +163,7 @@ Il workflow qui proposto non sostituisce i sistemi HTR, ma si colloca a un livel
 
 La misura del lotto 1 permette di dire in che modo. I due strumenti **sbagliano in modo diverso**: un modello HTR addestrato sbaglia a livello di carattere, in forme implausibili e visibili; un LLM sbaglia a livello di parola, in forme plausibili, regolarizza `segne` in *segno*, `perficione` in *perfezione*, accenta `fu` in `fù`. Il secondo è il modo di sbagliare che questo protocollo intercetta peggio, perché è anche quello su cui le fonti concordano.
 
-Ne segue una divisione dei compiti che è insieme metodologica ed economica. Il livello A, *che cosa è scritto*, è il luogo proprio di un modello addestrato sul testimone, e **le trascrizioni validate sotto questo protocollo ne sono il ground truth**: ogni facciata chiusa produce righe allineate all'immagine, e la misura dell'intervento editoriale dice quanto quel modello sia affidabile. Il livello B, *come deve essere scritto*, resta il luogo proprio di un LLM, perché applica una norma scritta a un testo già accertato, che è un compito di lingua e non di lettura.
+La divisione dei compiti che ne risulta è insieme metodologica ed economica. Il livello A, *che cosa è scritto*, è il luogo proprio di un modello addestrato sul testimone, e **le trascrizioni validate sotto questo protocollo ne sono il ground truth**: ogni facciata chiusa produce righe allineate all'immagine, e la misura dell'intervento editoriale dice quanto quel modello sia affidabile. Il livello B, *come deve essere scritto*, resta il luogo proprio di un LLM, perché applica una norma scritta a un testo già accertato, che è un compito di lingua e non di lettura.
 
 Il protocollo non dipende da quale strumento produca la bozza del livello A: norma, log, misura e garanzie funzionano identici. Questa indipendenza è una condizione della sua riusabilità, non un dettaglio di implementazione, un workflow che richieda un servizio commerciale per essere eseguito non è riproducibile da un terzo né rieseguibile a distanza di anni.
 
@@ -173,4 +173,4 @@ Questo lavoro costituisce una fase preliminare abilitante per il progetto AURORA
 
 ## Conclusioni
 
-Il lavoro mostra che la trascrizione interpretativa può essere trasformata da pratica tacita a processo controllato e scalabile, senza rinunciare alla responsabilità filologica. L'intelligenza artificiale, utilizzata come acceleratore sotto controllo umano, consente di affrontare la scala come problema scientifico e operativo, non come compromesso metodologico. Il contributo principale non è tecnologico, ma filologico: aver mostrato che la norma editoriale può essere resa operativa, verificabile e trasferibile, aprendo la strada a progetti di ampia dimensione senza perdita di rigore.
+Il lavoro mostra che la trascrizione interpretativa può essere trasformata da pratica tacita a processo controllato e sostenibile su corpora ampi, senza rinunciare alla responsabilità filologica. L'intelligenza artificiale, utilizzata come acceleratore sotto controllo umano, consente di affrontare la scala come problema scientifico e operativo, non come compromesso metodologico. Il contributo principale non è tecnologico, ma filologico: aver mostrato che la norma editoriale può essere resa operativa, verificabile e trasferibile, aprendo la strada a progetti di ampia dimensione senza perdita di rigore.
