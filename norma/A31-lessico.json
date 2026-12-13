@@ -33,12 +33,11 @@
  ],
  "apostrofo": {},
  "espressioni": {
-  "3° Vin cenzo, et": "terzo Vincenzo, ed",
-  "Don francesco LaCroce. Vna": "don Francesco La Croce. Una",
+  "3° Vin cenzo,": "terzo Vincenzo,",
+  "LaCroce.": "La Croce.",
   "Laquale": "la quale",
-  "faceua oratione, ò uero": "faceva orazione, overo",
-  "fù gentil'huomo": "fu gentil uomo",
-  "gentil'huomo": "gentil uomo"
+  "gentil'huomo": "gentil uomo",
+  "ò uero": "overo"
  },
  "forme": {
   "dell'huomini": "dell'uomini",
@@ -87,6 +86,7 @@
   "ludouico",
   "notitia",
   "nè",
+  "oratione",
   "palermo",
   "perche",
   "poiche",
@@ -114,6 +114,7 @@
   "uita",
   "uiuendo",
   "uoglia",
+  "vna",
   "vrbano",
   "à",
   "ò"
@@ -184,6 +185,7 @@
   "communione",
   "cristiana",
   "della",
+  "don",
   "fondatrice",
   "l'anno",
   "l'ordinario",
