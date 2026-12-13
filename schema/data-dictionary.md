@@ -42,6 +42,22 @@ Il log registra **ogni intervento** dell'editore sull'output di un modello; il f
 
 **`N_INTERVENTI`.** Vale 1 nella grande maggioranza dei casi. Vale più di 1 quando una riga raccoglie correzioni distinte della stessa classe nella stessa unità, per non moltiplicare gli identificativi: `A-026` ne contiene sette, `B-018` sei virgole restituite. **Non** conta le passate: se due passate dello stesso modello sbagliano nello stesso punto, l'intervento editoriale è uno e il campo vale 1 (la ripetizione si annota in `NOTE`).
 
+**Come si compila, dal lotto 2.** Le righe non si scrivono più a mano: le ricava
+[`scripts/log_dal_diff.py`](../scripts/log_dal_diff.py) dal confronto fra le bozze registrate in `bozze/`
+e la sorgente validata in `carte/`. Lo script produce `ID_ERRORE`, `LIVELLO`, `TESTIMONE`, `SEGMENTO`,
+`LUOGO`, `FORMA_AI`, `CORREZIONE_UMANA`, `MODELLO`, e propone `TIPO_ERRORE` e `AZIONE_UMANA` dichiarandolo
+in `NOTE`. Restano all'editore i tre campi che nessun confronto può dedurre: `DECISIONE_EDITORIALE`, la
+norma che emerge; `ESITO`, che dipende dalla finestra; e `N_INTERVENTI`, che vale 1 finché non è l'editore
+ad aggregare righe della stessa classe. Lo script registra anche in `NOTE` quali altre fonti sbagliano
+nello stesso punto, che è il dato su cui si fonda la deduplica del numeratore.
+
+**Il livello B non passa di qui.** Dal 2026-12-13 il testo interpretativo non lo produce un modello ma
+[`scripts/normalizza.py`](../scripts/normalizza.py): non esiste più una bozza del livello B da confrontare
+con il validato, e le righe `LIVELLO = B` del lotto 1 restano come dato storico di un regime chiuso. Ciò
+che al livello B si misura adesso sono i luoghi che la norma dichiara di non decidere, raccolti da
+[`scripts/metriche.py`](../scripts/metriche.py); la ragione per cui i due numeri non si confrontano è in
+[`docs/PARAMETRI.md`](../docs/PARAMETRI.md), sezione *Metrica*.
+
 ## Foglio `COPERTURA` (denominatore)
 TESTIMONE · UNITA · CARTE · PAROLE · DATA · MODELLO · NOTE — una riga per ogni unità processata.
 
@@ -88,3 +104,5 @@ Vanno lette prima di usare D per un giudizio di stabilizzazione.
 - **`A-013`: `SEGMENTO` errato.** La riga indica `c. 1v`, ma la forma corretta (`uare` → `rare`, «rare uirtù») è a `c. 2r, r. 11`. `LUOGO` porta il dato giusto; `SEGMENTO` è conservato come fu annotato.
 - **Due righe-cluster di sole maiuscole** (`A-026`, `A-028`) portano `(più luoghi)`: le sette e le sei forme che aggregano non sono localizzabili una per una con i dati registrati. `N_INTERVENTI` ne conserva il numero, non la posizione.
 - **I campi `LUOGO` e `N_INTERVENTI` sono stati introdotti a finestra conclusa** e compilati a posteriori su tutte e 75 le righe: 63 luoghi per ricerca automatica della forma nella diplomatica validata, 12 per decisione editoriale dai contesti già registrati nel log. Dall'unità 7 si compilano in presa diretta.
+- **Il lotto 1 non ha bozze conservate.** Le righe del primo lotto sono state compilate a mano leggendo gli output dei modelli, e quegli output non esistono più: `FORMA_AI` è una trascrizione fedele ma **non verificabile**, e nessuna delle misure di accuratezza (`CER`, `WER`, conservazione delle forme intoccabili) è ricostruibile per quel lotto. Dal lotto 2 le bozze sono registrate con la loro impronta e il dato grezzo resta.
+- **`D` del livello B cambia grandezza dopo il lotto 1.** Il valore 23,2 misura interventi su una normalizzazione prodotta da un modello; dal lotto 2 il livello B è generato e ciò che si conta sono i rinvii della norma all'editore. I due valori non si mettono in serie.
