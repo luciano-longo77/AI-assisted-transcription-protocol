@@ -19,7 +19,7 @@
   - [Metrica e criterio di stabilizzazione](#metrica-e-criterio-di-stabilizzazione)
   - [Garanzie di validità e affidabilità](#garanzie-di-validità-e-affidabilità)
   - [Riproducibilità (FAIR)](#riproducibilità-fair)
-- [4. Il perimetro sperimentale: campioni di due manoscritti](#4-il-perimetro-sperimentale-campioni-di-due-manoscritti)
+- [4. Il perimetro sperimentale: i testimoni e il loro stato](#4-il-perimetro-sperimentale-i-testimoni-e-il-loro-stato)
 - [5. Ipotesi da verificare sui campioni](#5-ipotesi-da-verificare-sui-campioni)
 - [6. Il guadagno rispetto ai protocolli tradizionali](#6-il-guadagno-rispetto-ai-protocolli-tradizionali)
 - [7. LLM e HTR: due livelli diversi del processo editoriale](#7-llm-e-htr-due-livelli-diversi-del-processo-editoriale)
@@ -124,7 +124,7 @@ Procedura, per ogni unità digitale:
 
 Rilascio di skill (prompt incapsulati e versionati), schema del log, log popolato, norme, metrica e soglie; identificatori persistenti (DOI), licenze e metadati leggibili dalla macchina; immagini con segnature/rimandi se coperte da diritti; versionamento del protocollo con changelog.
 
-## 4. Il perimetro sperimentale: campioni di due manoscritti
+## 4. Il perimetro sperimentale: i testimoni e il loro stato
 
 Il perimetro sperimentale di questo studio è volutamente ristretto. Il workflow è **progettato per essere applicato** a campioni di due manoscritti dell'archivio BCP, scelti per rappresentare un gradiente di complessità controllato e per verificare la trasferibilità del regime editoriale da un testimone all'altro. Lo stato di ciascuno è dichiarato qui di seguito e aggiornato a ogni versione del protocollo.
 
