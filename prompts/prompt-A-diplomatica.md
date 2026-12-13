@@ -1,8 +1,8 @@
-# Prompt A. Trascrizione diplomatica (v1.8)
+# Prompt A. Trascrizione diplomatica (v1.9)
 
 **Scopo:** guidare l'AI nella trascrizione diplomatica pura, livello di base e verificabile su cui si fonda la successiva trascrizione interpretativa (Prompt B).
 
-**Versione:** 1.8 (2026-12-12). La storia delle versioni è nel `CHANGELOG.md` del repository.
+**Versione:** 1.9 (2026-12-13). La storia delle versioni è nel `CHANGELOG.md` del repository.
 
 Le regole valgono per **entrambi i modelli** (Gemini e Claude): la versione del prompt è tenuta costante, così che l'unica differenza fra le esecuzioni confrontate sia il modello.
 
@@ -60,7 +60,7 @@ Questa trascrizione diplomatica costituisce il livello di base e verificabile pe
 - Le uncinate `‹ ›` sono riservate a questi tre casi: non usarle per altro.
 
 **7. Passaggi materiali**
-- Il passaggio da una riga alla successiva va segnalato con una barra obliqua: /
+- Il passaggio da una riga alla successiva va segnalato con una barra obliqua `/`. Se la parola prosegue nella riga seguente, davanti alla barra va un uguale: `si chiama=/ua`.
 - Il passaggio da una carta manoscritta all'altra va segnalato con una doppia barra seguita dalla segnatura fra parentesi tonde: `// (c. 1r)`. La segnatura ti è comunicata dall'editore insieme all'immagine: riportala, non dedurla e non inventarla. Se non ti è stata data, scrivi `// (c. ?)`.
 - Il richiamo di fine carta (custos) si segnala con `<richiamo: X>`, dove X è la parola o la sillaba del richiamo.
 - X si trascrive **nella forma vergata**, due punti e troncamenti compresi, e **non si scioglie**: `<richiamo: Rigl:>`, `<richiamo: Monas:>`, non `<richiamo: Rigl(ione)>`. Il richiamo è nota di servizio del copista, non testo: la regola 2 non lo riguarda.
@@ -81,9 +81,18 @@ Questa regola vieta di **inventare** un segno, non di trascriverne uno che è ve
 
 **R4. Grafia storica e oscillazioni.** Conserva u/v come nel manoscritto, i nessi ‑tt‑/‑tione (Concettione, habitattione, negotio), la h etimologica, e le oscillazioni del testimone (Immaculata/Immacolata, Giesù/Gesù, difficultà/difficoltà). Non uniformare, non modernizzare.
 
-**R5. Cambio riga = «/» soltanto, ma solo a fine riga.** A **fine riga** il segno materiale di a-capo del manoscritto — due punti «:», uguale «=», trattino — non si trascrive: lo sostituisce la barra, che ne conserva l'informazione.
+**R5. Cambio riga: la barra, e l'uguale se la parola prosegue.** A **fine riga** il segno materiale di a-capo del manoscritto (due punti «:», uguale «=», trattino) non si trascrive nella forma in cui lo vedi: qualunque sia, lo rendi con un **uguale davanti alla barra**.
 
-**Dentro il richiamo il segno si conserva.** Lì non c'è un cambio di riga che possa sostituirlo, e la regola 7 prevale: `<richiamo: Bene=>`, `<richiamo: Rigl:>`. Sopprimerlo è un errore di trascrizione, non un'applicazione di questa regola.
+| sulla carta | trascrivi |
+|---|---|
+| la riga finisce a metà di una parola | `si chiama=/ua` |
+| la riga finisce su una parola compiuta | `nel Battesimo / si chiamò` |
+
+L'uguale dice una cosa sola, e dirla è il motivo per cui questa regola esiste: **che la parola prosegue nella riga seguente.** Non è punteggiatura, non è un segno del testo, e vale anche dove il manoscritto non porta nessun segno e va semplicemente a capo in mezzo a una parola.
+
+Gli **spazi** attorno alla barra sono indifferenti: `chiama=/ua` e `chiama= / ua` valgono lo stesso, perché l'informazione sta nell'uguale e non nella spaziatura.
+
+**Dentro il richiamo il segno si conserva nella forma vergata.** Lì non c'è un cambio di riga che possa sostituirlo, e la regola 7 prevale: `<richiamo: Bene=>`, `<richiamo: Rigl:>`. Sopprimerlo è un errore di trascrizione, non un'applicazione di questa regola.
 
 **R6. Confine di carta: trascrivi ciò che è vergato, non ciò che la parola dovrebbe essere.** La regola è una e vale per tutti i casi: **a fine carta la parte scritta più il richiamo, a inizio carta ciò che la carta porta, senza ricomporre nulla.** La ricomposizione, e la scelta di quale occorrenza sia testo, sono compito del livello B.
 
