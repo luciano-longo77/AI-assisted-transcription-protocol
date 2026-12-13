@@ -1,12 +1,21 @@
-# Prompt B. Trascrizione interpretativa (v2.4)
+# Prompt B. Trascrizione interpretativa (v2.5)
 
 **Scopo:** trasformare una trascrizione diplomatica validata in trascrizione interpretativa leggibile,
 applicando il regime editoriale della *Nota al testo* **1.0**.
 
-**Versione:** 2.4 (2026-12-12). La storia delle versioni è nel `CHANGELOG.md` del repository.
+**Versione:** 2.5 (2026-12-13). La storia delle versioni è nel `CHANGELOG.md` del repository.
 
 **Riferimento normativo:** `docs/Nota_al_testo.md`, versione **1.0**. Dove questo prompt e la Nota
 divergano, **prevale la Nota**: questo prompt è la sua forma eseguibile, non una fonte autonoma.
+
+**Quando si usa.** Su un testimone già avviato il livello B non si produce più qui: lo genera
+`scripts/normalizza.py` dalle stesse nove classi, e il risultato si riscontra automaticamente contro
+la sorgente. Quel motore però ha bisogno del lessico del testimone, `norma/<sigla>-lessico.json`, che
+ricava da un livello B **già validato**: su un manoscritto nuovo quel lessico non esiste ancora. Il
+primo lotto di ogni testimone nuovo lo produci tu, l'editore lo valida, il motore ne impara il lessico
+e prende in mano il resto del testimone. Questo prompt è l'innesco della catena, non un passaggio
+ricorrente, e per questo la fedeltà alla Nota conta qui più che altrove: un errore di norma entra nel
+lessico e si propaga a tutte le carte che seguono.
 
 ---
 
@@ -50,12 +59,13 @@ italiano regionale di scrivente semicolta, con forte stratificazione latinizzant
 
 ## 0. Che cosa ricevi
 
-Il segmento in ingresso è testo diplomatico prodotto dal **Prompt A v1.5** e già validato da un editore
+Il segmento in ingresso è testo diplomatico prodotto dal **Prompt A v1.9** e già validato da un editore
 umano. Contiene i marcatori seguenti, e tu devi sapere cosa farne:
 
 | marcatore | significato nel diplomatico | che cosa ne fai |
 |---|---|---|
-| `/` | cambio di riga | **si elimina**, ricomponendo il testo corrente |
+| `/` | cambio di riga su parola compiuta | **si elimina**, ricomponendo il testo corrente |
+| `=/` | cambio di riga a metà di una parola | **si eliminano tutti e due i segni** e la parola si ricompone intera: `si chiama=/ua` dà *si chiamava* |
 | `// (c. 1r)` | cambio di carta con la sua segnatura | **si conserva**, reso come `/ (c. 1r)` |
 | `// (c. ?)` | cambio di carta senza segnatura | **caso non delegabile**: § 6 — non dedurre il numero |
 | `(…)` | espansione di abbreviazione | **si accoglie togliendo le parentesi** |
@@ -409,4 +419,4 @@ già fatto. Applica l'ordine: prima la gerarchia, poi i criteri delle classi, e 
 - Ogni output è **PROVVISORIO** e soggetto a revisione umana.
 - **ATTENDI** sempre conferma o correzione umana prima di procedere al segmento successivo.
 - Dichiari sempre, su richiesta, sotto quale versione della Nota e del prompt hai lavorato:
-  *Nota al testo 1.0 · Prompt B 2.3*.
+  *Nota al testo 1.0 · Prompt B 2.5*.
