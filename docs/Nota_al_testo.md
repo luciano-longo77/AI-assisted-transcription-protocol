@@ -99,11 +99,13 @@ Cade la sola *h*, non la forma: il testimone alterna `havea` (18) e `haveva` (6)
 | `-tione`, `-tioni` > `-zione`, `-zioni` | `oratione` > orazione, `devotione` > devozione, `fondatione` > fondazione | 80 (famiglia) |
 | `-ttione` > `-zione` | `Concettione` > Concezione, `perfettione` > perfezione, `mortificattione` > mortificazione | 42 |
 | `-tio` > `-zio` | `offitio` > offizio, `negotio` > negozio | 4 |
-| `ci` per `zi` | `perficione` > perfezione | 2 |
+| `ci` per `zi` | `oracione` > orazione, `gracia` > grazia | 0 |
 | `x` per `s` | `exortationi` > esortazioni, `exemplare` > esemplare | 5 |
 | `ch` per `c` | `Christiana` > cristiana, `charità` > carità | - |
 
 Si normalizza il **nesso**, non la parola. La *tt* di `-ttione` non è una geminata della scrivente: è parte della resa grafica dell'affricata e cade con il nesso. **Fuori da questo contesto le geminate del testimone si conservano**: `Doppo` resta *doppo*.
+
+La classe `ci` per `zi` vale **solo dove il nesso è l'unica differenza**, e nel segmento edito non ha attestazioni: l'unica forma candidata, `perficione`, **si conserva**, perché sostituire il nesso cambierebbe anche la qualità della vocale, e il criterio del § 2 lo vieta.
 
 ### N5 · Congiunzione `et`
 
@@ -177,6 +179,7 @@ Questa sezione ha la stessa forza della precedente. La deriva più probabile di 
 | apocopi | `venerabil`, `gentil`, `esser`, `saper` |
 | oscillazioni vocaliche | `Immaculata` / `Immacolata`, `difficultà` / `difficoltà`, `Giesù` / `Gesù` |
 | geminate e scempie fuori da N4 | `doppo` |
+| nessi la cui sostituzione cambierebbe la vocale | `perficione` (non *perfezione*) |
 | sintassi | paratassi, anacoluti, concordanze a senso, ripetizioni |
 | formule e titolature | *Vostra Reverenza*, *la venerabil madre* |
 
