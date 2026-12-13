@@ -44,6 +44,17 @@ il 2026-12-05, a chiusura del lotto 1, perché senza di essi `D` è ambiguo e **
 lotto 1 le due letture divergono sensibilmente: livello A 54 eventi, 75 interventi, 68 su punti
 distinti; livello B 21, 26, 22. Il formato dei due campi è in [`schema/data-dictionary.md`](../schema/data-dictionary.md).
 
+**Dal lotto 2 il livello B non misura più la stessa grandezza.** Fino al lotto 1 il testo interpretativo
+era prodotto da un modello, e `D` contava gli interventi dell'editore su quella normalizzazione: 22
+interventi su punti distinti, `D` = 23,2. Dal 2026-12-13 il livello B lo genera
+[`scripts/normalizza.py`](../scripts/normalizza.py), che è deterministico: non legge, quindi non commette
+errori di lettura, e non ammoderna di nascosto, perché dichiara i luoghi che non sa decidere. Il numeratore
+cambia natura: non sono più gli errori di una fonte, sono i **rinvii della norma all'editore**. Sulle
+stesse dieci facciate il motore ne dichiara 38 su 979 parole, cioè 38,8 per mille, con **zero errori
+ciechi**: nessun luogo in cui cambi una parola sbagliando senza segnalarlo. I due numeri, 23,2 e 38,8,
+**non sono confrontabili**, e la serie del livello B riparte dal lotto 2. Il livello A non è toccato: lì
+la fonte è ancora un modello e `D` significa quello che ha sempre significato.
+
 Il log classifica ogni intervento con **`TIPO_ERRORE`**, che ne descrive il **modo di fallimento**: lettura errata, omissione o duplicazione di testo, scioglimento errato, normalizzazione mancata o indebita, stratificazione non segnalata, latino normalizzato, lacuna integrata. È su questo campo che si calcola la densità per classe.
 
 Le nove classi di normalizzazione della [*Nota al testo*](Nota_al_testo.md), `N1` abbreviazioni, `N2` u/v e i/j, `N3` h etimologica, `N4` nessi latinizzanti, `N5` `et`, `N6` accenti e diacritici, `N7` unione e separazione, `N8` maiuscole, `N9` punteggiatura, sono il vocabolario con cui l'editore nomina e motiva l'intervento nel campo `DECISIONE_EDITORIALE`, non un asse della misura.
