@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.15.0-livello-B-generato · 2026-12-13](#0150-livello-b-generato---2026-12-13)
 - [0.14.1-controllo-di-integrita · 2026-12-13](#0141-controllo-di-integrita---2026-12-13)
 - [0.14.0-sorgente-unica · 2026-12-12](#0140-sorgente-unica---2026-12-12)
 - [0.13.1-allineamento-a-10-facciate · 2026-12-11](#0131-allineamento-a-10-facciate---2026-12-11)
@@ -23,6 +24,28 @@
 - [0.3.0-protocolloA · 2026-08-25](#030-protocolloa---2026-08-25)
 - [0.2.0-rodaggio · 2026-08-25](#020-rodaggio---2026-08-25)
 - [0.1.0-setup · 2026-08](#010-setup---2026-08)
+
+---
+## [0.15.0-livello-B-generato] - 2026-12-13
+### Aggiunto
+- **Il livello B passa da file a funzione.** `scripts/normalizza.py` applica le nove classi `N1`-`N9` nell'ordine fissato dalla Nota; `scripts/genera_edizione.py` ne ricava il TEI interpretativo con `choice/orig/reg`. Banco di prova le dieci facciate validate a tutti e due i livelli: 895 parole su 943 coincidono con il testo validato a mano, e i 41 luoghi residui sono **tutti dichiarati dal motore** (24 maiuscole ambigue, 11 segni di punteggiatura, 6 periodi nuovi con la maiuscola che ne consegue). **Zero errori ciechi**: non c'è un luogo in cui il motore cambi una parola sbagliando senza segnalarlo.
+- **La reversibilità diventa un controllo automatico.** Nel TEI interpretativo `orig` restituisce la sorgente attestata parola per parola (941) e `reg` il testo normalizzato (943): il livello diplomatico si ricostruisce dall'edizione senza tornare al manoscritto, che è la condizione dichiarata al § 5 della Nota e che finora nessun file manteneva. Il workflow la verifica a ogni commit e fallisce indicando la parola esatta.
+- **`norma/A31-lessico.json`**, il lessico del testimone, ricavato dal confronto fra la sorgente e il livello B validato invece che compilato a mano: 13 abbreviazioni, 18 denominazioni individuate, 51 minuscole, 39 maiuscole, 20 forme a `u` vocalica, 6 tipi ambigui, 5 espressioni di unione e separazione. Solo **tre forme** non sono spiegate né da una classe né da una categoria del lessico. Le classi stanno nel programma perché valgono per la lingua e per l'epoca, il lessico sta in `norma/` perché la prova in cieco sull'unità 7 ha mostrato che non si trasferisce.
+- **`norma/A31-teiHeader-B.xml`** e il campo **`paragrafi`** in `norma/A31-struttura.json`: i sette paragrafi dell'edizione cadono dentro le carte, mentre `blocchi` registrava solo i confini di carta, e quel dato mancava del tutto alle sorgenti.
+- **`protocollo/README.md`**, che distingue ciò che il protocollo prescrive da ciò che registra e rinvia al punto esatto del documento.
+
+### Corretto
+- **La riga `N4` della Nota al testo su `perficione`.** La norma la elencava fra i nessi `ci` per `zi`, ma sostituire il nesso cambia anche la qualità della vocale e il criterio-limite del § 2 lo vieta. Era l'unica riga della norma che autorizzava un intervento vietato dal criterio, e infatti né il testo stampato né Prompt B l'avevano mai applicata.
+- **Prompt A v1.9, regola R5.** Diceva che il segno di a capo non si trascrive e che «lo sostituisce la barra, che ne conserva l'informazione», senza dire come la conservasse: l'informazione stava nella spaziatura della barra, e un solo spazio di differenza cambiava la codifica. Ora sta in un carattere esplicito, `si chiama=/ua`, e gli spazi attorno alla barra non significano più niente. Copre anche il caso, prima scoperto, in cui il copista va a capo in mezzo a una parola senza segnare nulla.
+- **Prompt B v2.5, due rinvii.** Dichiarava il diplomatico in ingresso come prodotto dal Prompt A v1.5, e istruiva il modello a firmare «Prompt B 2.3» mentre il prompt era il 2.4: il protocollo misura per versione, e una firma sbagliata sporca il log.
+- **Il `div type="vita"` nel TEI interpretativo**, che aveva lo stesso difetto di nido corretto nel diplomatico l'11 dicembre: il file dichiarava due divisioni invece di tre.
+- **Il confine di c. 2v.** Il testo validato a mano metteva il cambio di carta dopo «La Croce», ma la parola è vergata due volte, nel richiamo di c. 2r e nel corpo di c. 2v: per la Nota resta quella del corpo e il `pb` la precede. Il file generato la mette dove la norma vuole.
+- **Il titolo del § 4 del protocollo**, che contava i manoscritti mentre la sezione ne elenca tre.
+
+### Deciso
+- **Prompt B cambia mestiere: da strumento di produzione corrente a innesco.** Su un testimone già avviato il livello B non si produce più con un modello. Ma il motore impara il lessico da un livello B già validato, che su un manoscritto nuovo non esiste: il primo lotto di ogni testimone nuovo resta compito del modello, l'editore lo valida, il motore ne impara il lessico e prende in mano il resto. Un errore di norma nel primo lotto entra nel lessico e si eredita su tutte le carte che seguono.
+- **Le maiuscole ambigue non si indovinano.** Sei tipi del lotto 1 (`casa`, `la`, `san`, `santa`, `vergine`, `predicatori`) compaiono nel testimone sia maiuscoli sia minuscoli, e non per incoerenza: il criterio che li separa è l'individuazione del referente, non la grafia. Il motore li segnala a ogni occorrenza e la decisione va scritta in `decisioni/A31/`, perché il testo resti riproducibile.
+- **`data/trascrizioni/A31_interpretativa.md` resta l'unico file di testo ancora scritto a mano**, ed è anche quello da cui il motore ha imparato il lessico. Da oggi dice una cosa diversa dal TEI generato nel punto di c. 2v.
 
 ---
 ## [0.14.1-controllo-di-integrita] - 2026-12-13
