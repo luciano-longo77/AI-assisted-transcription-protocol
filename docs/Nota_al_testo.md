@@ -6,8 +6,8 @@
 |---|---|
 | Testimone | Palermo, Biblioteca Comunale, ms. **2 Qq A 31** |
 | Opera | Suor Francesca Benedetta Corvino, *Vita della venerabil madre suor Benedetta Riggio* |
-| Porzione edita | frontespizio – c. 36r (capp. I–IV e inizio cap. V) |
-| Livello | **B — trascrizione interpretativa**, dal livello A (diplomatica validata) |
+| Porzione edita | frontespizio-c. 36r (capp. I-IV e inizio cap. V) |
+| Livello | **B, trascrizione interpretativa**, dal livello A (diplomatica validata) |
 | Versione | **1.0** · redazione 2026-09-27, revisione redazionale 2026-09-28 |
 | Licenza | CC BY 4.0 |
 
@@ -60,7 +60,7 @@ Il limite dell'intervento è fissato da un criterio unico, contro cui si misura 
 
 > **Si normalizza la *veste grafica*. Non si toccano morfologia, lessico, sintassi.**
 
-È emendabile ciò che, nel sistema della scrivente, **non corrisponde ad alcun suono** — la *h* di `havea`, la *u* di `haurebbe`, la seconda *t* di `perfettione`, la *i* di `rimedij` — oppure ciò che **rende con altra veste un suono che l'italiano scrive diversamente**: `-tione` per *-zione*, `x` per *s*, `ch` per *c*.
+È emendabile ciò che, nel sistema della scrivente, **non corrisponde ad alcun suono**, la *h* di `havea`, la *u* di `haurebbe`, la seconda *t* di `perfettione`, la *i* di `rimedij`, oppure ciò che **rende con altra veste un suono che l'italiano scrive diversamente**: `-tione` per *-zione*, `x` per *s*, `ch` per *c*.
 
 Non è emendabile ciò che implica una forma diversa. La prova di controllo è secca:
 
@@ -70,7 +70,7 @@ Così `havea` diventa *avea* e non *aveva*; `offitio` diventa *offizio* e non *u
 
 ## 3. Che cosa si normalizza
 
-Nove classi, siglate `N1`–`N9`. I conteggi si riferiscono al segmento edito, circa 6.500 parole.
+Nove classi, siglate `N1`-`N9`. I conteggi si riferiscono al segmento edito, circa 6.500 parole.
 
 > **Il latino non si normalizza.** Le classi N3 e N4 valgono per il solo testo italiano. `honoratissimi` diventa *onoratissimi*, ma `Honoratissime Pater` resta com'è; `oratione` diventa *orazione*, ma `oratio` resta `oratio`. Restano intatti anche i latinismi lessicali dell'italiano della scrivente: `etiam`, `instituto`, `infancia`, `concurso`.
 
@@ -99,7 +99,7 @@ Cade la sola *h*, non la forma: il testimone alterna `havea` (18) e `haveva` (6)
 | `-tio` > `-zio` | `offitio` > offizio, `negotio` > negozio | 4 |
 | `ci` per `zi` | `perficione` > perfezione | 2 |
 | `x` per `s` | `exortationi` > esortazioni, `exemplare` > esemplare | 5 |
-| `ch` per `c` | `Christiana` > cristiana, `charità` > carità | — |
+| `ch` per `c` | `Christiana` > cristiana, `charità` > carità | - |
 
 Si normalizza il **nesso**, non la parola. La *tt* di `-ttione` non è una geminata della scrivente: è parte della resa grafica dell'affricata e cade con il nesso. **Fuori da questo contesto le geminate del testimone si conservano**: `Doppo` resta *doppo*.
 
@@ -143,11 +143,11 @@ Il testimone usa la maiuscola come segno di rispetto e di enfasi, non come segno
 | | esempi | occ. |
 |---|---|---|
 | maiuscola reverenziale | `La`, `Le`, `Lei` riferiti alla Madre | 16 |
-| pronome di prima persona | `Io` > io | — |
+| pronome di prima persona | `Io` > io | - |
 | nomi comuni di persona religiosa | `Madre` 36, `Padre` 31, `Suoro` 18, `Monache` 14, `Reverenda` 13, `Abbadessa` 10, `Superiora` 4 | 126 |
 | nomi comuni di luogo o istituzione non individuata | `Monasterio` 63, `Città` 10, `Regola` 5, `Casa` 4 | 82 |
-| nomi astratti e aggettivi | `Religione` 3, `Divina`, `Statua` | — |
-| appellativo di santità davanti a nome proprio | `San Giovanni` > *san Giovanni* | — |
+| nomi astratti e aggettivi | `Religione` 3, `Divina`, `Statua` | - |
+| appellativo di santità davanti a nome proprio | `San Giovanni` > *san Giovanni* | - |
 
 **Alla maiuscola, conservata o introdotta:** nomi propri di persona e di luogo (Benedetta Riggio, Palermo, Roma); nomi di Dio e appellativi divini (Dio, Signore, Gesù, Spirito Santo); **denominazioni istituzionali individuate** (Casa Professa, Compagnia di Gesù, San Giovanni dell'Origlione, Santa Croce); titoli di opere.
 
@@ -188,7 +188,7 @@ Nessuna di queste forme è stata corretta, uniformata o resa coerente. **L'oscil
 | `(c. 3r)` | numero di carta, dopo la barra |
 | `[...]` | guasto materiale: lettere o parole illeggibili per danno del supporto |
 | `[parola]` | integrazione congetturale dell'editore |
-| `‹parola›` | sillabe o parole cassate dalla scrivente — **solo in apparato** |
+| `‹parola›` | sillabe o parole cassate dalla scrivente, **solo in apparato** |
 
 Le parentesi quadre hanno due valori, distinti dal contenuto: con i punti sospensivi segnalano un guasto del testimone, con del testo segnalano una congettura. La distinzione è sufficiente perché una congettura è sempre testo e un guasto è sempre e solo `[...]`.
 
@@ -229,7 +229,7 @@ Ogni decisione qui elencata era aperta, e ciascuna produce effetti su decine di 
 | **`-tione` > `-zione`** | il nesso rende con veste latina un suono che l'italiano scrive `-zi-`: è grafia, non forma | conservazione del nesso |
 | oscillazioni **non uniformate** | l'oscillazione è un dato | uniformazione alla forma maggioritaria |
 
-**Sulla decisione `-tione`.** L'edizione digitale del *Castello dell'anima* — altro autografo monastico siciliano di fine Seicento, Palermo BCP 2 Qq E 29, curato dallo stesso editore — dichiara invece che «il nesso latineggiante *-ti-* (‑*tione*) non si normalizza», e conserva `interpellatione`. La divergenza è voluta e riposa sulla differenza fra i due prodotti: quella è un'edizione **documentaria** a testo base conservativo, dove la normalizzazione vive nella marcatura e il caso dubbio si conserva; questa è un **testo di lettura**, dove ogni forma conservata è un ostacolo per il destinatario. L'edizione a stampa del *Castello* (Casapullo 2015), anch'essa testo di lettura, normalizza. La regola che ne risulta, valida per entrambi i progetti: **`-tione` si normalizza nei testi di lettura, si conserva nelle edizioni documentarie.**
+**Sulla decisione `-tione`.** L'edizione digitale del *Castello dell'anima*, altro autografo monastico siciliano di fine Seicento, Palermo BCP 2 Qq E 29, curato dallo stesso editore, dichiara invece che «il nesso latineggiante *-ti-* (‑*tione*) non si normalizza», e conserva `interpellatione`. La divergenza è voluta e riposa sulla differenza fra i due prodotti: quella è un'edizione **documentaria** a testo base conservativo, dove la normalizzazione vive nella marcatura e il caso dubbio si conserva; questa è un **testo di lettura**, dove ogni forma conservata è un ostacolo per il destinatario. L'edizione a stampa del *Castello* (Casapullo 2015), anch'essa testo di lettura, normalizza. La regola che ne risulta, valida per entrambi i progetti: **`-tione` si normalizza nei testi di lettura, si conserva nelle edizioni documentarie.**
 
 ## 9. Dove il testo porta una decisione umana
 
@@ -247,7 +247,7 @@ Sette classi di casi non sono state affidate ad alcuna procedura automatica e so
 
 Questa edizione nasce dentro un esperimento metodologico sull'uso di modelli linguistici come acceleratori sorvegliati nella trascrizione. Il regime descritto in questa Nota è la sua **norma di riferimento**: il prompt che guida il modello al livello B (`prompts/prompt-B-interpretativa.md`) non è una fonte autonoma, ne è la forma eseguibile, e in caso di divergenza prevale la Nota.
 
-Ogni intervento dell'editore sull'output del modello è registrato nel log editoriale, il cui strumento vuoto è `data/LOG_editoriale_AI_template.xlsx`; la densità di intervento si calcola per tipo di errore e per modello, su una finestra di dieci facciate consecutive. Le classi `N1`–`N9` restano il vocabolario con cui si nomina e si motiva ciascun intervento in sede di validazione, non un asse della misura. Parametri, soglie e metodo sono in [`protocollo/Protocollo_v1.2.md`](../protocollo/Protocollo_v1.2.md) e [`docs/PARAMETRI.md`](PARAMETRI.md).
+Ogni intervento dell'editore sull'output del modello è registrato nel log editoriale, il cui strumento vuoto è `data/LOG_editoriale_AI_template.xlsx`; la densità di intervento si calcola per tipo di errore e per modello, su una finestra di dieci facciate consecutive. Le classi `N1`-`N9` restano il vocabolario con cui si nomina e si motiva ciascun intervento in sede di validazione, non un asse della misura. Parametri, soglie e metodo sono in [`protocollo/Protocollo_v1.3.md`](../protocollo/Protocollo_v1.3.md) e [`docs/PARAMETRI.md`](PARAMETRI.md).
 
 Ciò che il protocollo non modifica è il § 9: i casi non delegabili restano non delegabili, e nessuna misura di stabilizzazione li rende automatizzabili.
 
@@ -257,7 +257,7 @@ I criteri derivano dalla *Nota al testo* premessa all'edizione a stampa del ***C
 
 Rispetto a quel modello questa Nota **estende** il regime in tre direzioni, sulla base dello spoglio: normalizzazione dei nessi latinizzanti (N4), della *h* etimologica (N3) e della congiunzione `et` (N5); e **rivede** il trattamento delle maiuscole, abolendo la reverenziale e la maiuscola di rispetto sui nomi comuni (N8).
 
-Il fondamento di questi criteri nella pratica delle edizioni digitali ad accesso aperto — che cosa condividono, su che cosa si scostano e con quale argomento — è in [`docs/Ricognizione_normalizzazioni.md`](Ricognizione_normalizzazioni.md).
+Il fondamento di questi criteri nella pratica delle edizioni digitali ad accesso aperto, cioè che cosa condividono, su che cosa si scostano e con quale argomento, è in [`docs/Ricognizione_normalizzazioni.md`](Ricognizione_normalizzazioni.md).
 
 ## 12. Versioni
 
@@ -266,5 +266,5 @@ Questa Nota è **versionata e citabile**: una modifica ai criteri è una nuova v
 | | data | |
 |---|---|---|
 | **1.0** | 2026-09-27 | Prima redazione. Criteri della *Nota al testo* del *Castello dell'anima* trasferiti al testimone A 31 ed estesi con N3 (h etimologica), N4 (nessi latinizzanti), N5 (`et`) e la revisione di N8 (maiuscola reverenziale). Formalizzazione del criterio-limite, dell'ordine di applicazione e dei casi non delegabili. |
-| 1.0, rev. | 2026-11-14 | Aggiornati i rimandi del § 10 allo stato del repository: il protocollo è alla v1.2, il log della prima applicazione è in `Archive/` e in `data/` resta lo strumento vuoto. Precisato che la densità si calcola per tipo di errore e per modello, su finestre di dieci facciate, e che le classi `N1`–`N9` sono il vocabolario della validazione e non un asse della misura. **Nessun criterio modificato.** |
-| 1.0, rev. | 2026-09-28 | Revisione redazionale: il documento è riscritto per il lettore dell'edizione anziché per il gruppo di lavoro. **Nessun criterio modificato** — regole, esempi, conteggi, decisioni e ordine di applicazione sono invariati. Eliminato il piano di lavoro interno; lo stato del testo interpretativo è dichiarato in apertura; l'eccezione per il latino è in testa alle classi, perché vale per due di esse; le decisioni e la divergenza sul nesso `-tione` sono argomentate anziché tabulate. Restano perciò validi senza modifiche il *Prompt B* 2.0 e la skill che lo incapsula, che dichiarano il regime della Nota **1.0**. |
+| 1.0, rev. | 2026-11-14 | Aggiornati i rimandi del § 10 allo stato del repository: il protocollo è alla v1.2, il log della prima applicazione è in `Archive/` e in `data/` resta lo strumento vuoto. Precisato che la densità si calcola per tipo di errore e per modello, su finestre di dieci facciate, e che le classi `N1`-`N9` sono il vocabolario della validazione e non un asse della misura. **Nessun criterio modificato.** |
+| 1.0, rev. | 2026-09-28 | Revisione redazionale: il documento è riscritto per il lettore dell'edizione anziché per il gruppo di lavoro. **Nessun criterio modificato**: regole, esempi, conteggi, decisioni e ordine di applicazione sono invariati. Eliminato il piano di lavoro interno; lo stato del testo interpretativo è dichiarato in apertura; l'eccezione per il latino è in testa alle classi, perché vale per due di esse; le decisioni e la divergenza sul nesso `-tione` sono argomentate anziché tabulate. Restano perciò validi senza modifiche il *Prompt B* 2.0 e la skill che lo incapsula, che dichiarano il regime della Nota **1.0**. |
