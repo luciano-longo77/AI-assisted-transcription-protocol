@@ -5,11 +5,14 @@
 # riscriverebbe sopra:
 #   tei/A31_diplomatica.xml
 #   data/trascrizioni/A31_diplomatica.md
+#   tei/A31_interpretativa.xml
 # Per cambiare il testo si cambia la carta in carte/A31/; per cambiare la
-# prosa si cambiano norma/A31-teiHeader.xml e norma/A31-md-testa.md.
+# prosa si cambiano norma/A31-teiHeader.xml, norma/A31-teiHeader-B.xml e
+# norma/A31-md-testa.md; per cambiare la norma del livello B si cambia
+# norma/A31-lessico.json.
 #
 # Questo workflow SCRIVE nel repository: committa i file generati quando
-# differiscono da quelli presenti. Scrive solo i due file generati, mai sulle
+# differiscono da quelli presenti. Scrive solo i tre file generati, mai sulle
 # sorgenti. Ogni scrittura è un commit visibile, firmato github-actions,
 # che si può annullare. Per fermarlo: scheda Actions -> «Genera l'edizione»
 # -> «...» -> Disable workflow.
@@ -28,6 +31,8 @@ on:
       - 'decisioni/**'
       - 'scripts/genera.py'
       - 'scripts/genera_md.py'
+      - 'scripts/genera_edizione.py'
+      - 'scripts/normalizza.py'
       - '.github/workflows/genera-edizione.yml'
   workflow_dispatch:
 
@@ -55,6 +60,9 @@ jobs:
 
       - name: Genera la diplomatica in markdown
         run: python3 scripts/genera_md.py . A31 data/trascrizioni/A31_diplomatica.md
+
+      - name: Genera il TEI interpretativo
+        run: python3 scripts/genera_edizione.py . A31 tei/A31_interpretativa.xml
 
       - name: Controlla il TEI e il riscontro fra i due file
         run: |
@@ -91,6 +99,44 @@ jobs:
                       sys.exit(f'TEI e md divergono alla parola {i}: {a!r} contro {c!r}')
               sys.exit(f'TEI {len(tei)} parole, md {len(md)}: lunghezze diverse')
           print(f'riscontro TEI <-> md: {len(tei)} parole, coincidono')
+          PY
+
+      - name: Controlla le due letture del TEI interpretativo
+        run: |
+          python3 - <<'PY'
+          import importlib.util, re, sys, xml.dom.minidom
+          try:
+              xml.dom.minidom.parse('tei/A31_interpretativa.xml')
+          except Exception as e:
+              sys.exit(f'XML non ben formato: {e}')
+          print('tei/A31_interpretativa.xml: ben formato')
+
+          # orig deve restituire la sorgente attestata, reg il testo normalizzato:
+          # e la condizione di reversibilita dichiarata dalla Nota al testo, § 5.
+          sp = importlib.util.spec_from_file_location('nz', 'scripts/normalizza.py')
+          nz = importlib.util.module_from_spec(sp)
+          sp.loader.exec_module(nz)
+          lex = nz.carica_lessico('A31', '.')
+          ordine, carte = nz.leggi_carte('A31', '.')
+          attestato = ' '.join(carte[c] for c in ordine).split()
+          intero, allerta = nz.normalizza((' ' + nz.CONF + ' ').join(carte[c] for c in ordine), lex)
+          normalizzato = [w for w in intero.split() if w != nz.CONF]
+
+          x = open('tei/A31_interpretativa.xml', encoding='utf-8').read()
+          corpo = x.split('<body>')[1].split('</body>')[0]
+          coppia = r'<choice><(?:orig|abbr)>(.*?)</(?:orig|abbr)><(?:reg|expan)>(.*?)</(?:reg|expan)></choice>'
+
+          for nome, quale, atteso in (('orig', 1, attestato), ('reg', 2, normalizzato)):
+              b = re.sub(coppia, lambda m, q=quale: m.group(q), corpo, flags=re.S)
+              dal_tei = re.findall(r'\S+', re.sub(r'<[^>]+>', ' ', b))
+              if dal_tei != atteso:
+                  for i, (a, c) in enumerate(zip(dal_tei, atteso)):
+                      if a != c:
+                          sys.exit(f'la lettura {nome} diverge dalla sorgente '
+                                   f'alla parola {i}: {a!r} contro {c!r}')
+                  sys.exit(f'lettura {nome}: {len(dal_tei)} parole nel TEI, {len(atteso)} attese')
+              print(f'riscontro {nome} <-> sorgente: {len(dal_tei)} parole, coincidono')
+          print(f'luoghi che la norma non decide da sola: {len(allerta)}')
           PY
 
       - name: Committa se qualcosa è cambiato
