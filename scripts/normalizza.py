@@ -170,6 +170,20 @@ def varco(chiave):
     return ponte.join(re.escape(t) for t in chiave.split())
 
 
+def ricuci(trovato, nome):
+    """Riporta il nome alla sua forma canonica lasciando dove sta il confine di carta."""
+    parti = nome.split()
+    fuori, i = [], 0
+    for pezzo in re.split(r'(\s+' + CONF + r'\s+)', trovato):
+        if pezzo.strip() == CONF:
+            fuori.append(pezzo)
+            continue
+        n = len(pezzo.split())
+        fuori.append(' '.join(parti[i:i + n]))
+        i += n
+    return ''.join(fuori)
+
+
 def normalizza(testo, lex):
     allerta = []
     for a, b in lex['espressioni'].items():
@@ -207,7 +221,7 @@ def normalizza(testo, lex):
         inizio = bool(re.search(r'[.!?»]$', p))
     reso = ' '.join(finale)
     for nome in lex['nomi']:                       # denominazioni individuate
-        reso = re.sub(r'\b' + re.escape(nome) + r'\b', nome, reso, flags=re.I)
+        reso = re.sub(varco(nome), lambda m, n=nome: ricuci(m.group(0), n), reso, flags=re.I)
     return reso, allerta
 
 # ---------------------------------------------------------------- lessico
@@ -285,13 +299,20 @@ def impara(sigla, radice, percorso_B):
                 if n and n[0].isupper() and not n.isupper() and k not in salta:
                     lex['maiuscole'].add(n.lower())
             continue
-        o, r = a[i1:i2], b[j1:j2]
+        o, r = list(a[i1:i2]), list(b[j1:j2])
+        testa_j, coda_j = j1, j2
+        if len(o) != len(r):                           # riduci il blocco ai suoi termini minimi
+            while o and r and spiegabile(o[0], r[0], lex):
+                classifica(o.pop(0), r.pop(0), lex, conto, testa_j in salta)
+                testa_j += 1
+            while len(o) > 1 and len(r) > 1 and spiegabile(o[-1], r[-1], lex):
+                coda_j -= 1
+                classifica(o.pop(), r.pop(), lex, conto, coda_j in salta)
+        if not o and not r:
+            continue
         if len(o) == len(r):
             for k, (x, y) in enumerate(zip(o, r)):
-                classifica(x, y, lex, conto, (j1 + k) in salta)
-        elif len(o) == 1 and len(r) > 1:
-            lex['espressioni'][' '.join(o)] = ' '.join(r)
-            conto['espressioni'] += 1
+                classifica(x, y, lex, conto, (testa_j + k) in salta)
         else:
             lex['espressioni'][' '.join(o)] = ' '.join(r)
             conto['espressioni'] += 1
@@ -342,6 +363,20 @@ def nomi_propri(b):
         else:
             i += 1
     return sorted(fuori)
+
+
+def spiegabile(x, y, lex):
+    """Vero se una classe, o il lessico gia noto, rende conto da sola di questa coppia:
+    serve a non accorpare in una espressione cio che le regole sanno fare."""
+    nx, ny = nudo(x), nudo(y)
+    if not nx or not ny:
+        return False
+    if nx.lower() == ny.lower():
+        return True
+    if x.strip(',;!?»\"()[]') in lex['abbreviazioni'] or nx in lex['abbreviazioni']:
+        return True
+    prova, _ = normalizza(nx, dict(lex, minuscole=set(), maiuscole=set(), espressioni={}))
+    return prova.lower() == ny.lower()
 
 
 def classifica(x, y, lex, conto, in_testa=False):
