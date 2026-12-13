@@ -41,7 +41,14 @@ What sets it apart from a digital edition is not the text but the **measurement*
 
 Nei due schemi, **i riquadri azzurri a bordo pieno sono programmi che esistono**, quelli **tratteggiati sono da costruire**, gli esagoni arancioni sono i passi umani, e il riquadro viola è ciò che si pubblica. Niente è nascosto dietro una freccia: ogni verifica automatica porta il nome del file che la esegue.
 
+Ogni schema compare due volte: come **immagine**, che si adatta alla pagina e si ingrandisce con un clic, e come **codice Mermaid** dentro una riga pieghevole, perché è quella la forma che si versiona e si corregge. Le immagini in `docs/img/` si rigenerano da quel codice.
+
 ### Oggi
+
+![Schema del flusso di lavoro attuale](docs/img/schema-oggi.png)
+
+<details>
+<summary>Apri lo schema in Mermaid, per modificarlo</summary>
 
 ```mermaid
 flowchart TD
@@ -96,6 +103,8 @@ flowchart TD
     class EDIZ ediz
 ```
 
+</details>
+
 **Due passi sono umani, e sono gli stessi a ogni facciata:** la validazione del livello A sull'originale e l'applicazione della *Nota al testo* al livello B.
 
 Il testo attestato entra nelle sorgenti, da cui `genera.py` e `genera_md.py` producono la diplomatica; `genera-edizione.yml` verifica che il TEI sia ben formato e che il testo spogliato dei due file coincida parola per parola, e **fallisce indicando la parola** se divergono. Gli interventi entrano nel log, e oggi ci entrano **a mano**: è il punto più costoso del giro.
@@ -105,6 +114,11 @@ Fuori dal flusso, `controlla_integrita.py` gira su ogni commit e segnala un docu
 Dalla misura, a chiusura di lotto, escono le norme emergenti e il profilo del testimone, che diventano il terzo input dei prompt del lotto successivo. **È la freccia spessa**, ed è l'unica ragione per cui il metodo scala.
 
 ### Fase 2, prima del rilascio
+
+![Schema del flusso di lavoro della fase 2](docs/img/schema-fase2.png)
+
+<details>
+<summary>Apri lo schema in Mermaid, per modificarlo</summary>
 
 ```mermaid
 flowchart TD
@@ -166,6 +180,8 @@ flowchart TD
     class MOD,BOZ ai
     class EDIZ,PUB ediz
 ```
+
+</details>
 
 
 **L'edizione diventa un TEI solo, con la diplomatica dentro.** Ogni forma normalizzata porta accanto la forma vergata, in `choice` con `orig` e `reg`: chi legge vede il testo regolarizzato, chi verifica risale a ciò che sta sulla carta, e nessuna normalizzazione è irreversibile. È la ragione per cui il livello A, che non si pubblica, va comunque codificato bene: finisce dentro quello che si pubblica.
