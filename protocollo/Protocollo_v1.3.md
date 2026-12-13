@@ -124,6 +124,18 @@ Procedura, per ogni unità digitale:
 
 Rilascio di skill (prompt incapsulati e versionati), schema del log, log popolato, norme, metrica e soglie; identificatori persistenti (DOI), licenze e metadati leggibili dalla macchina; immagini con segnature/rimandi se coperte da diritti; versionamento del protocollo con changelog.
 
+**La bozza si conserva.** Dal 2026-12-13 ogni bozza entra in `bozze/` con la sua provenienza, che dichiara
+fonte, modello nella forma esatta restituita dal servizio, versione del prompt e del protocollo, data e
+impronta `sha256` del testo. L'impronta lega la dichiarazione a quei byte: una bozza modificata dopo la
+registrazione viene intercettata. Senza la bozza conservata la misura di un lotto si può leggere nel log
+ma non rifare, e il log stesso va compilato a mano invece di essere ricavato dal confronto.
+
+> **Limite dichiarato: il lotto 1 non ha bozze.** Le dieci facciate del primo lotto sono state lavorate
+> prima che la cartella esistesse, e le bozze delle cinque fonti non sono state conservate. La loro misura
+> resta leggibile nel log e nelle note editoriali, ma **non è rifacibile da un terzo**: resta l'unico lotto
+> in questa condizione, e il confronto fra fonti che lo riguarda si fonda sulla registrazione, non sul dato
+> grezzo.
+
 ## 4. Il perimetro sperimentale: i testimoni e il loro stato
 
 Il perimetro sperimentale di questo studio è volutamente ristretto. Il workflow è **progettato per essere applicato** a campioni di due manoscritti dell'archivio BCP, scelti per rappresentare un gradiente di complessità controllato e per verificare la trasferibilità del regime editoriale da un testimone all'altro. Lo stato di ciascuno è dichiarato qui di seguito e aggiornato a ogni versione del protocollo.
