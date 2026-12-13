@@ -1,16 +1,16 @@
-# Trascrizione interpretativa - BCP 2 Qq A 31
+# Trascrizione diplomatica - BCP 2 Qq A 31
 
 **Vita della venerabil madre suor Benedetta Riggio** (suor Francesca Benedetta Corvino)
 
 <details>
 <summary><b>Regime di trascrizione e convenzioni</b></summary>
 
-Livello B (testo di lettura), dal diplomatico validato. **Questo file e generato** da `scripts/genera_md_B.py` a partire dal TEI interpretativo, che a sua volta si genera dalle sorgenti: non si modifica a mano, si modifica la sorgente e si rigenera.
-Il regime e la sua provenienza sono dichiarati nell'`editorialDecl` di `../../tei/A31_interpretativa.xml`; decisioni di lettura, apparato e confronto fra i modelli in [`A31_note-editoriali.md`](A31_note-editoriali.md).
+Livello A (diplomatico), frontespizio–c. 5r. Testo validato dall'editore.
+Il regime di trascrizione e la sua provenienza sono dichiarati nell'`editorialDecl` di `../../tei/A31_diplomatica.xml`; apparato, norme del testimone e confronto fra i modelli in [`A31_note-editoriali.md`](A31_note-editoriali.md).
 
-Convenzioni: `/ **(c. Nr)**` = cambio di carta, con il testo a seguire. Il cambio di riga del manoscritto **non si riporta**: il testo di lettura non ha le righe della pagina. Il richiamo (*custos*) **cade sempre**; dove la carta seguente riprende dal compimento di una parola spezzata, la parola è ricomposta e collocata nella carta in cui comincia. `[...]` = lacuna, non integrata.
+Convenzioni: abbreviazioni sciolte fra tonde `( )` (ordinali compresi: `2(ond)o`, `3(z)o`, `4(t)o`); `/` = cambio di riga, **senza spazio** quando la parola è spezzata (`Bene/detta`), **con lo spazio** quando la riga finisce su parola intera (`nel / tempo`); `// (c. Nr)` = cambio di carta, con il testo a seguire, dopo il richiamo quando c'è; u/v, grafia storica, accenti, maiuscole/minuscole e punteggiatura conservati; `‹canc. X›`, `‹canc. X›Y`, `‹agg. X›` = fenomeni materiali; `<richiamo: X>` = custos; `[...]` lacuna, `[?]` lettera dubbia.
 
-**Regime.** Normalizzata la sola veste grafica secondo le nove classi `N1`-`N9` della *Nota al testo* 1.0, nell'ordine da essa fissato; **maiuscola reverenziale abolita**. Morfologia, lessico, sintassi e oscillazioni del testimone si conservano: `delli`, `dui`, `avea`, `suoro`, `doppo`, `fratre`, `monasterio`, `offizio` (non *ufficio*), `colleggio`, `perficione`, `segne`, `mesa`. Il latino non si normalizza.
+**Confine di carta (norma del testimone, costante su tutte le carte):** la parola spezzata a fine carta non è ripetuta sulla carta seguente; il richiamo (*custos*) ne porta il compimento e la carta seguente riprende da lì — «…il 3(z)o Vin `<richiamo: cenzo>` // (c. 2r) cenzo…» = *Vincenzo*. La ricomposizione è compito del livello B.
 
 </details>
 
@@ -18,9 +18,9 @@ Convenzioni: `/ **(c. Nr)**` = cambio di carta, con il testo a seguire. Il cambi
 
 ## Indice
 
-- [Testo (frontespizio-c. 5r)](#testo-frontespizioc-5r)
+- [Testo (frontespizio–c. 5r)](#testo-frontespizioc-5r)
 
 ---
 
-## Testo (frontespizio-c. 5r)
+## Testo (frontespizio–c. 5r)
 
