@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.18.0-catena-senza-giunzioni · 2026-12-13](#0180-catena-senza-giunzioni---2026-12-13)
 - [0.17.0-niente-scritto-a-mano · 2026-12-13](#0170-niente-scritto-a-mano---2026-12-13)
 - [0.16.0-misura-prodotta · 2026-12-13](#0160-misura-prodotta---2026-12-13)
 - [0.15.0-livello-B-generato · 2026-12-13](#0150-livello-b-generato---2026-12-13)
@@ -26,6 +27,14 @@
 - [0.3.0-protocolloA · 2026-08-25](#030-protocolloa---2026-08-25)
 - [0.2.0-rodaggio · 2026-08-25](#020-rodaggio---2026-08-25)
 - [0.1.0-setup · 2026-08](#010-setup---2026-08)
+
+---
+## [0.18.0-catena-senza-giunzioni] - 2026-12-13
+### Aggiunto
+- **`scripts/bozza_a_carta.py`: l'ultimo anello manuale della catena.** Converte la bozza collazionata, in notazione del Prompt A con la barra per il cambio di riga e l'uguale dove la parola prosegue, nei file di sorgente, una riga per ogni riga del manoscritto. La prova e il giro di ritorno: rese le carte validate `001v` e `002r` nella notazione della bozza e ridate allo script, i due file che escono sono **identici byte per byte** alle sorgenti. Aggiorna anche `norma/A31-struttura.json`, dove ogni carta nuova entra in `ordine`, prende la segnatura in `pb` e un blocco `p` in `blocchi` con il suo richiamo: senza, dieci carte a lotto vorrebbero trenta voci scritte a mano, e la carta dimenticata in `ordine` sparisce in silenzio dall'edizione. Divisioni e paragrafi restano all'editore, perche dicono dove comincia un capitolo e dove un paragrafo e dal testo non si deducono. Rifiuta la bozza senza marcatore di carta, l'uguale fuori da fine riga, il richiamo in mezzo al testo, e la carta che esiste gia: una sorgente validata non si riscrive per sbaglio.
+
+### Deciso
+- **La catena non ha piu giunzioni fatte a mano.** Dalla bozza collazionata alla sorgente, dalla sorgente ai cinque prodotti, dai prodotti ai quattro riscontri, dalle bozze registrate alla misura. Quindici script in `scripts/`, e le sole cose che si scrivono sono le sorgenti: il testo attestato in `carte/`, la norma in `norma/`, il giudizio in `decisioni/`.
 
 ---
 ## [0.17.0-niente-scritto-a-mano] - 2026-12-13
