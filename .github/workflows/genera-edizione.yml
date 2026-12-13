@@ -6,6 +6,7 @@
 #   tei/A31_diplomatica.xml
 #   data/trascrizioni/A31_diplomatica.md
 #   tei/A31_interpretativa.xml
+#   ground-truth/A31/   (righe.jsonl e manifesto.json)
 # Per cambiare il testo si cambia la carta in carte/A31/; per cambiare la
 # prosa si cambiano norma/A31-teiHeader.xml, norma/A31-teiHeader-B.xml e
 # norma/A31-md-testa.md; per cambiare la norma del livello B si cambia
@@ -17,7 +18,7 @@
 # lavorino sopra.
 #
 # Questo workflow SCRIVE nel repository: committa i file generati quando
-# differiscono da quelli presenti. Scrive solo i tre file generati, mai sulle
+# differiscono da quelli presenti. Scrive solo i file generati, mai sulle
 # sorgenti. Ogni scrittura è un commit visibile, firmato github-actions,
 # che si può annullare. Per fermarlo: scheda Actions -> «Genera l'edizione»
 # -> «...» -> Disable workflow.
@@ -39,6 +40,7 @@ on:
       - 'scripts/genera_edizione.py'
       - 'scripts/normalizza.py'
       - 'scripts/valida_sorgenti.py'
+      - 'scripts/ground_truth.py'
       - '.github/workflows/genera-edizione.yml'
   workflow_dispatch:
 
@@ -72,6 +74,9 @@ jobs:
 
       - name: Genera il TEI interpretativo
         run: python3 scripts/genera_edizione.py . A31 tei/A31_interpretativa.xml
+
+      - name: Esporta il ground truth testuale
+        run: python3 scripts/ground_truth.py A31
 
       - name: Controlla il TEI e il riscontro fra i due file
         run: |
@@ -150,13 +155,13 @@ jobs:
 
       - name: Committa se qualcosa è cambiato
         run: |
-          if [ -z "$(git status --porcelain tei/ data/trascrizioni/)" ]; then
+          if [ -z "$(git status --porcelain tei/ data/trascrizioni/ ground-truth/)" ]; then
             echo "Nessuna differenza: l'edizione corrisponde gia alle sorgenti."
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tei/ data/trascrizioni/
+          git add tei/ data/trascrizioni/ ground-truth/
           git commit -m "Rigenera l'edizione dalle sorgenti"
           git push
           echo "Edizione rigenerata e committata."
