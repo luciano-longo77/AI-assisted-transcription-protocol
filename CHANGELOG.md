@@ -2,6 +2,8 @@
 
 ## Indice
 
+- [0.20.0-lotto-2-livello-B · 2026-12-14](#0200-lotto-2-livello-b---2026-12-14)
+- [0.19.0-lotto-2-livello-A · 2026-12-14](#0190-lotto-2-livello-a---2026-12-14)
 - [0.18.0-catena-senza-giunzioni · 2026-12-13](#0180-catena-senza-giunzioni---2026-12-13)
 - [0.17.0-niente-scritto-a-mano · 2026-12-13](#0170-niente-scritto-a-mano---2026-12-13)
 - [0.16.0-misura-prodotta · 2026-12-13](#0160-misura-prodotta---2026-12-13)
@@ -27,6 +29,65 @@
 - [0.3.0-protocolloA · 2026-08-25](#030-protocolloa---2026-08-25)
 - [0.2.0-rodaggio · 2026-08-25](#020-rodaggio---2026-08-25)
 - [0.1.0-setup · 2026-08](#010-setup---2026-08)
+
+---
+## [0.20.0-lotto-2-livello-B] - 2026-12-14
+### Aggiunto
+- **Livello B del lotto 2, quattro passate cieche e il testo validato.** Due passate per modello su chat indipendenti, Prompt B v2.5, profilo del lotto 1 fermo come terzo ingresso. Testo collazionato e validato in `carte/A31/livello-B/`, insieme alle quattro bozze e alla collazionata.
+- **`norma/A31-lessico.json` reimparato sulle venti facciate.** Forme 19, nomi 22, minuscole 65, maiuscole 45, u vocalica 32, espressioni 8, piu la categoria nuova `forme_ambigue`. Misura contro il B validato: **1888 parole su 1953, 96,7%, 57 luoghi residui tutti dichiarati, zero errori ciechi**. I luoghi che la norma non decide da sola scendono da 306 a 164.
+
+### Corretto
+- **`scripts/normalizza.py`: una forma resa in piu modi non e una forma.** Il motore imparava `si > si` accentato, `se > se` accentato e `ne > ne` accentato come forme fisse e le applicava a tappeto, rovinando ventiquattro pronomi `si` e sei clitici del lotto 1 gia validato: trenta errori ciechi dove il lotto 1 da solo ne aveva zero. Sono parole funzionali ambigue, `si` pronome contro `si` avverbio, `se` congiunzione contro `se` pronome, `ne` clitico contro `ne` congiunzione. Ora `impara` registra ogni resa vista per ciascuna forma attestata, e la forma che il testo validato rende in piu modi esce da `forme`, entra in `forme_ambigue` e viene segnalata all'editore invece che decisa. E la stessa regola che il lessico applicava gia alle maiuscole con `ambigue`, estesa alle forme.
+- **`scripts/normalizza.py`: `vv` e una geminata.** La regola «v vocalico > u» trattava la prima v di `avviso` accentato come vocalica, perche seguita da una consonante, che e l'altra v: `auuiso` usciva `auviso`. Ora la v seguita da v fa eccezione. Con le due correzioni gli errori ciechi passano da trenta a zero.
+
+### Misurato
+- **Al livello B il loop K misura quasi niente.** Due passate dello stesso modello sulle stesse dieci facciate divergono in **5 luoghi** per Gemini e **16** per Claude, contro i **37** e **40** del livello A su dodici facciate. Il livello B non legge un'immagine, legge un testo: l'instabilita del loop sta nel riconoscimento, non nella normalizzazione. `K = 2` al livello B e spesa quasi a vuoto, ed e un risultato che il pilota doveva produrre.
+- **Fra i modelli la divergenza e quasi tutta punteggiatura.** Gli incroci fra le due passate di Gemini e le due di Claude danno da 51 a 59 luoghi, di cui da 43 a 49 di sola punteggiatura. Sulle nove classi di normalizzazione i due modelli sono d'accordo quasi dappertutto; divergono su N9, l'unica classe in cui il Prompt B non da una regola operativa ma un criterio.
+- **Un errore condiviso da due modelli diversi, visto da una sola passata su quattro.** `Iuenale`, nome proprio attestato cosi in tutte e cinque le passate del livello A, diventa `Iuvenale` in tre passate di livello B su quattro, per emendamento verso il latino *Iuvenalis*. Solo la prima passata di Claude si ferma e lo segnala come non delegabile. Con un consenso a maggioranza sarebbe entrato nel testo tre a uno: e la dimostrazione piu pulita della ragione per cui `K` dispari e escluso.
+
+### Deciso
+- **La collazione del livello B si fa sul criterio della *Nota al testo*, non sul numero delle fonti.** N9 dice che la punteggiatura si ritocca «soltanto dove il segno e obsoleto o dove conservarlo comprometterebbe l'intelligibilita» e che si introducono le virgole «indispensabili»: i quarantanove luoghi in cui Claude aggiunge virgole di struttura restano fuori. I punti fermi del testimone dopo `1555` e `1576` restano punti fermi, perche N9 non autorizza a trasformarli in virgole, e l'editore li ha confermati sull'immagine insieme a `Iuenale`.
+
+### Note
+- **Un difetto del Prompt B documentato da una passata cieca.** La riga 182, § 2 6°, stampa il risultato del livello B come «*Exaudilla Dio* `/ (c. 6v)` *Benedetto*», con la x non normalizzata contro N4 e la maiuscola contro N8. E l'unico luogo in cui la classe della x non viene applicata dalle passate di Gemini, ed e la causa delle due divergenze interne fra le passate di Claude su `acciochè` e su `benedetto`: le passate copiano l'esempio invece di applicare la regola. La correzione e rinviata alla chiusura del lotto, perche i prompt non si cambiano a lotto aperto.
+
+### Da fare
+Il backlog per allineare il repository al trattamento del lotto 2. Non sono difetti del lotto: sono i posti in cui il repository non ha ancora una forma per quello che il lotto 2 ha prodotto.
+
+1. **Il livello B non ha provenienza.** Le quattro passate cieche stanno in `carte/A31/livello-B/` come file nudi, senza il `.json` che le lega ai byte, al modello e alla data. `registra_bozza.py` le rifiuta perche controlla la notazione del Prompt A: gli serve un `--livello B` che accetti il marcatore `/ (c. Nr)` con una barra sola e l'assenza di `=/`. Finche non ce l'ha, il livello B del lotto 2 e meno verificabile del livello A.
+2. **Niente controlla `carte/A31/livello-B/`.** `valida_sorgenti.py` ignora la sottocartella: nessuno si accorgerebbe se il B validato divergesse da quello su cui il lessico ha imparato. Il controllo dovrebbe verificare che copra tutte le carte di `ordine`, che non porti `NON DELEGABILE` non sciolti, e che il motore ci si confronti senza errori ciechi.
+3. **Il B validato del lotto 1 non e nel repository.** Era `data/trascrizioni/A31_interpretativa.md` finche si scriveva a mano; da quando `genera_md_B.py` genera quel percorso, il file validato e stato sovrascritto dal file generato, ed esiste solo nella storia di git al commit `34f2869`. E da li che il lessico ha imparato: la sorgente di una cosa pubblicata non deve stare solo nella storia.
+4. **`scripts/genera_md.py` e indietro di una versione.** Scrive `con gran/dissime` dove la sorgente ha `con gran=`, e affida alla sola spaziatura la distinzione fra `/` e `=/`, che e la convenzione che il Prompt A v1.9 ha abolito introducendo l'uguale. E la prima riga della tabella del § 0 del Prompt B, quella che decide se la parola si ricompone.
+5. **Il campo `righe` di `registra_bozza.py` conta le righe fisiche del file.** In notazione Prompt A una carta sta su una riga sola, e il numero non significa niente: le righe di manoscritto sono 36. Dovrebbe contare le barre.
+6. **Il congelamento del lessico non e dichiarato.** `PARAMETRI` dichiara che il profilo sta fermo per tutta la durata del lotto e contiene solo lotti chiusi. `norma/<T>-lessico.json` ha lo stesso ruolo per il livello B e lo stesso rischio, ma nessuna regola lo dice: va scritto accanto al paragrafo del profilo, con la stessa motivazione.
+7. **Quattro decisioni da scrivere in `decisioni/A31/`**: lo scioglimento, contrazione si e siglum no; il segno `=` dissociato come richiamo di lettura; la parola vergata due volte sul confine di carta, dove resta quella del corpo scritto e il marcatore la precede; il criterio N9 applicato nella collazione.
+8. **La riga 182 del Prompt B**, e la versione a 2.6, alla chiusura del lotto.
+9. **Il profilo del testimone**, `profili/BCP-2-Qq-A-31.md`, si aggiorna alla chiusura del lotto e non prima: vanno dentro le oscillazioni rilevate, `Ferrera`/`Ferrero`, `Giouanne`/`Giou.`, `Lauria`, e le abitudini della mano confermate su venti facciate.
+10. **Il log e ancora in `data/LOG_editoriale_AI.xlsx`.** `metriche.py` legge `log/*.csv`, e `log/` non esiste: il ponte fra i due manca, ed e a monte della misura.
+11. **La misura del lotto**: `log_dal_diff.py` sul confronto bozze-carte, `D` per classe e per modello, `accuratezza.py` per CER, WER e conservazione, il verdetto `M4`, la compilazione di `ESITO`.
+12. **Il doppio conteggio di `cc. 5v-6r`.** `PARAMETRI` dichiara l'unita 7 chiusa al livello A il 2026-12-11, con diciassette righe di log, A-055…A-071, sotto Prompt A v1.7. Oggi la stessa unita e stata ritrascritta sotto v1.9 con cinque passate nuove. Va dichiarato se le righe nuove sostituiscono quelle o si sommano: nel secondo caso la stessa facciata entra due volte nel denominatore.
+13. **`carte/A31/livello-B/ciao.md`** e un file di prova, contiene `###`, e va tolto.
+14. **Il criterio di ricalibrazione (b).** «Compare un intervento sistematico nuovo»: lo scioglimento fra parentesi lo e, in tutte e quattro le cieche e su due modelli. Va deciso se il criterio e scattato, perche in quel caso il lotto si chiude in anticipo e si corregge la norma invece di proseguire la misura.
+
+---
+## [0.19.0-lotto-2-livello-A] - 2026-12-14
+### Aggiunto
+- **Dieci facciate nuove, `cc. 5v-10r`, in `carte/A31/`.** Il lotto 2 chiude la finestra `N`: il testimone passa da dieci a venti facciate, da 178 a 366 righe, da 5680 a 11864 caratteri. `norma/A31-struttura.json` passa da dieci a venti carte, con `ordine`, `pb` e un blocco `p` per ciascuna.
+- **Le 29 bozze del livello A in `bozze/A31/`, con la provenienza e l'impronta.** Cinque fonti per unita, `primaria-1`, `claude-1`, `claude-2`, `gemini-1`, `gemini-2`, sulle unita digitali da `img012` a `img017`. **E il primo lotto il cui dato grezzo sta nel repository**: il lotto 1 non ha bozze, ed e dichiarato fra i limiti. `registra_bozza.py --verifica` da `29 bozze, tutte corrispondono alla loro impronta`.
+
+### Corretto
+- **`scripts/valida_sorgenti.py`: l'uguale dentro il richiamo.** Il controllo cercava un uguale seguito da qualsiasi carattere per intercettare l'uguale rimasto in mezzo a una parola, e in `<richiamo: Bene=>` l'uguale e seguito dall'uncinata di chiusura. Nessun richiamo del lotto 1 finisce con l'uguale, perche quella mano li usa i due punti o il punto; le carte nuove sono le prime con un richiamo spezzato, e cinque su dieci venivano respinte. Ora sulla riga del richiamo si toglie l'uncinata prima di cercare.
+- **`scripts/genera_edizione.py`: la parola spezzata sul confine di carta.** `007r` e l'unica carta del testimone la cui ultima riga finisce con l'uguale, `di uirtuosi costumi, do=`. Due lettori della sorgente la trattavano diversamente: `normalizza.py` teneva `do=`, `genera_edizione.py` toglieva il segno perche dentro la carta nessuna riga ricompone la parola. La verifica di reversibilita se ne accorgeva e fermava il workflow. Ora il segno resta attaccato, come nella sorgente.
+
+### Misurato
+- **`K` non era una proprieta del modello.** Due passate cieche dello stesso modello su dodici facciate divergono in **37 luoghi** per Claude e **40** per Gemini. All'unita 6 del lotto 1 le due passate di Claude erano uscite identiche carattere per carattere: quella coincidenza era un fatto di quell'unita, non del modello, e il dato che mancava a V7 ora c'e.
+- **La sessione a contesto esteso e la meno accurata sulla lezione.** Su dieci facciate e cinque fonti, 124 luoghi di divergenza; in **34** la primaria sta sola contro le quattro cieche, e dodici di questi sono errori di lettura veri: `haueua` per `hauea` quattro volte, `et al=` per `e l'al=`, `gentil'huomin`, `hui` per `lui` due volte, `uidendo` per `uedendo`, `prouedere` per `proueder`, `1556` per `1576`. Il contesto che da vantaggio sulla norma non ne da sulla lettura.
+- **Fra i modelli, diciassette luoghi di blocco.** Le due passate di Claude stanno da una parte e le due di Gemini dall'altra in diciassette luoghi, sei dei quali lezioni vere. Due passate dello stesso modello che coincidono valgono come una osservazione sola, perche l'errore del modello e riproducibile: il secondo modello non e ridondanza, e l'unica cosa che vede quei diciassette luoghi.
+- **La data di c. 10r corretta per via interna.** La primaria leggeva `1556`, tutte e quattro le cieche `1576`. La c. 10v, che la primaria non aveva ancora letto, dice che Benedetta entro al Riglione a ventuno anni e vi stette altri ventuno, e la riga stessa la dice di quarantadue: con la professione del 1555 la data e 1576, e col 1556 ne avrebbe ventidue.
+
+### Deciso
+- **Lo scioglimento: si scioglie la contrazione, si conserva il siglum.** Tutte e quattro le passate cieche sciolgono fra parentesi tonde, su due modelli diversi, mentre le dieci facciate del lotto 1 non portano nessuna parentesi. Il lotto 2 adotta `P(ad)ri`, `P(ad)re`, `Pal(er)mo`, `Sig(no)re`, e conserva `S.`, anche dove le due forme stanno nella stessa riga. La regola e che la parola a cui mancano lettere interne si scioglie, e il segno convenzionale che sta per se si conserva. Il lotto 1 resta come e, e la differenza va dichiarata.
+- **Il segno `=` dissociato dalle parole e un richiamo di lettura e non si trascrive**; unito alle parole e unione, come a c. 2v. I tratti doppi e gli uguali nel margine di c. 10r non entrano nel testo.
 
 ---
 ## [0.18.0-catena-senza-giunzioni] - 2026-12-13
