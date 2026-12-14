@@ -8,6 +8,7 @@
 #   tei/A31_interpretativa.xml
 #   data/trascrizioni/A31_interpretativa.md
 #   ground-truth/A31/   (righe.jsonl e manifesto.json)
+#   skills/*/SKILL.md    (generate dai prompt)
 # Per cambiare il testo si cambia la carta in carte/A31/; per cambiare la
 # prosa si cambiano norma/A31-teiHeader.xml, norma/A31-teiHeader-B.xml e
 # norma/A31-md-testa.md; per cambiare la norma del livello B si cambia
@@ -43,6 +44,9 @@ on:
       - 'scripts/valida_sorgenti.py'
       - 'scripts/ground_truth.py'
       - 'scripts/genera_md_B.py'
+      - 'scripts/genera_skill.py'
+      - 'prompts/**'
+      - 'skills/skill.json'
       - '.github/workflows/genera-edizione.yml'
   workflow_dispatch:
 
@@ -82,6 +86,9 @@ jobs:
 
       - name: Esporta il ground truth testuale
         run: python3 scripts/ground_truth.py A31
+
+      - name: Genera le skill dai prompt
+        run: python3 scripts/genera_skill.py .
 
       - name: Controlla il TEI e il riscontro fra i due file
         run: |
@@ -176,13 +183,13 @@ jobs:
 
       - name: Committa se qualcosa è cambiato
         run: |
-          if [ -z "$(git status --porcelain tei/ data/trascrizioni/ ground-truth/)" ]; then
+          if [ -z "$(git status --porcelain tei/ data/trascrizioni/ ground-truth/ skills/)" ]; then
             echo "Nessuna differenza: l'edizione corrisponde gia alle sorgenti."
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tei/ data/trascrizioni/ ground-truth/
+          git add tei/ data/trascrizioni/ ground-truth/ skills/
           git commit -m "Rigenera l'edizione dalle sorgenti"
           git push
           echo "Edizione rigenerata e committata."
