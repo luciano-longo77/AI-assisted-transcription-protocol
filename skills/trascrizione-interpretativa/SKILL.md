@@ -1,6 +1,17 @@
 ---
 name: trascrizione-interpretativa
-description: Trascrizione interpretativa di manoscritti italiani di età moderna da una diplomatica VALIDATA (Prompt B v2.5, regime della Nota al testo v1.0). Applica le nove classi di normalizzazione N1-N9 nell'ordine fisso della Nota, maiuscola reverenziale abolita. Normalizza la sola veste grafica: morfologia, lessico e sintassi si conservano, il latino non si normalizza, le lacune non si integrano, e la prova del criterio-limite prevale sugli esempi delle classi. Al confine di carta il richiamo cade sempre; dove la parola è vergata due volte resta quella del corpo scritto e il marcatore di carta la precede. Su un testimone già avviato il livello B lo genera scripts/normalizza.py: questa skill serve al primo lotto di un testimone nuovo, da cui il motore impara il lessico. Usa SEMPRE questa skill quando l'utente chiede la 'trascrizione interpretativa', il 'livello B', o di normalizzare una diplomatica già validata. NON usare per la trascrizione dall'immagine: usa trascrizione-diplomatica.
+description: >-
+  Trascrizione interpretativa di manoscritti italiani di età moderna da una diplomatica VALIDATA
+  (Prompt B v2.5, regime della Nota al testo v1.0). Applica le nove classi di normalizzazione
+  N1-N9 nell'ordine fisso della Nota, maiuscola reverenziale abolita. Normalizza la sola veste
+  grafica: morfologia, lessico e sintassi si conservano, il latino non si normalizza, le lacune
+  non si integrano, e la prova del criterio-limite prevale sugli esempi delle classi. Al confine
+  di carta il richiamo cade sempre; dove la parola è vergata due volte resta quella del corpo
+  scritto e il marcatore di carta la precede. Su un testimone già avviato il livello B lo genera
+  scripts/normalizza.py: questa skill serve al primo lotto di un testimone nuovo, da cui il motore
+  impara il lessico. Usa SEMPRE questa skill quando l'utente chiede la 'trascrizione
+  interpretativa', il 'livello B', o di normalizzare una diplomatica già validata. NON usare per
+  la trascrizione dall'immagine: usa trascrizione-diplomatica.
 ---
 
 <!-- Generato da scripts/genera_skill.py dal file prompts/prompt-B-interpretativa.md.

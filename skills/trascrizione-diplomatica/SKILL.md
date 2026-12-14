@@ -1,6 +1,17 @@
 ---
 name: trascrizione-diplomatica
-description: Trascrizione diplomatica PURA di manoscritti italiani di età moderna (Prompt A v1.9 del Protocollo di trascrizione AI-assistita, protocollo v1.3). Riproduce ciò che è scritto: non normalizza grafia, abbreviazioni, punteggiatura, accenti né separazione delle parole, e non applica nessuna delle nove classi del livello B. Scioglie le abbreviazioni solo fra parentesi tonde, titulus compreso; segna il cambio di riga con la barra, preceduta da un uguale dove la parola prosegue, e il cambio di carta con due barre più la segnatura; il richiamo si trascrive nella forma vergata e non si scioglie. Al confine di carta non si ricompone nulla. Una forma irregolare è un motivo per conservarla, non per correggerla. Usa SEMPRE questa skill quando si trascrive un manoscritto a livello diplomatico, o l'utente fornisce l'immagine di una carta e chiede la trascrizione di base, anche senza nominare 'diplomatica' o 'Prompt A'. NON usare per il livello B: usa trascrizione-interpretativa.
+description: >-
+  Trascrizione diplomatica PURA di manoscritti italiani di età moderna (Prompt A v1.9 del
+  Protocollo di trascrizione AI-assistita, protocollo v1.3). Riproduce ciò che è scritto: non
+  normalizza grafia, abbreviazioni, punteggiatura, accenti né separazione delle parole, e non
+  applica nessuna delle nove classi del livello B. Scioglie le abbreviazioni solo fra parentesi
+  tonde, titulus compreso; segna il cambio di riga con la barra, preceduta da un uguale dove la
+  parola prosegue, e il cambio di carta con due barre più la segnatura; il richiamo si trascrive
+  nella forma vergata e non si scioglie. Al confine di carta non si ricompone nulla. Una forma
+  irregolare è un motivo per conservarla, non per correggerla. Usa SEMPRE questa skill quando si
+  trascrive un manoscritto a livello diplomatico, o l'utente fornisce l'immagine di una carta e
+  chiede la trascrizione di base, anche senza nominare 'diplomatica' o 'Prompt A'. NON usare per
+  il livello B: usa trascrizione-interpretativa.
 ---
 
 <!-- Generato da scripts/genera_skill.py dal file prompts/prompt-A-diplomatica.md.
