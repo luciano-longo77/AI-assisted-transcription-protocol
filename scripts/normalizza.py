@@ -66,6 +66,9 @@ def n2_uv(p, lex, allerta):
         elif i == 0 and succ and succ not in VOC:
             pass
     for i, c in enumerate(s):
+        # vv e una geminata: la prima v non e vocalica benche seguita da consonante
+        if c in 'vV' and s[i + 1:i + 2] and s[i + 1] in 'vV':
+            continue
         if c in 'vV' and (i + 1 >= len(s) or s[i + 1] not in VOC):
             s[i] = 'u' if c == 'v' else 'U'
     out = ''.join(s).replace('j', 'i').replace('J', 'I')
@@ -193,6 +196,9 @@ def normalizza(testo, lex):
     for a, b in lex['forme'].items():
         if re.search(r'\b' + re.escape(a) + r'\b', testo):
             testo = re.sub(r'\b' + re.escape(a) + r'\b', b, testo)
+    for a in lex.get('forme_ambigue', []):
+        if re.search(r'\b' + re.escape(a) + r'\b', testo):
+            allerta.append(('N6', a, 'forma resa in piu modi nel testo validato: decide l editore'))
     parole = testo.split()
     fuori = []
     for i, p in enumerate(parole):
@@ -228,7 +234,7 @@ def normalizza(testo, lex):
 VUOTO = {'testimone': '', 'abbreviazioni': {}, 'espressioni': {}, 'forme': {},
          'u_vocalica': [], 'minuscole': [], 'maiuscole': [], 'latino': [],
          'monosillabi': {}, 'accenti': {}, 'apostrofo': {}, 'forme_viste': [],
-         'nomi': [], 'ambigue': []}
+         'nomi': [], 'ambigue': [], 'forme_ambigue': []}
 
 SEME = {
     'monosillabi': {'fù': 'fu', 'à': 'a', 'dà': 'da', 'nè': 'ne', 'ò': 'o',
@@ -291,10 +297,14 @@ def impara(sigla, radice, percorso_B):
     salta = inizio_periodo(b)
     lex['nomi'] = nomi_propri(b)
     conto = {'N1': 0, 'N8': 0, 'forme': 0, 'espressioni': 0, 'regole': 0}
+    resi = {}
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == 'equal':
             for k in range(j1, j2):
+                q = nudo(b[k])
+                if q:
+                    resi.setdefault(q, set()).add(q)
                 n = nudo(b[k])
                 if n and n[0].isupper() and not n.isupper() and k not in salta:
                     lex['maiuscole'].add(n.lower())
@@ -303,19 +313,26 @@ def impara(sigla, radice, percorso_B):
         testa_j, coda_j = j1, j2
         if len(o) != len(r):                           # riduci il blocco ai suoi termini minimi
             while o and r and spiegabile(o[0], r[0], lex):
-                classifica(o.pop(0), r.pop(0), lex, conto, testa_j in salta)
+                classifica(o.pop(0), r.pop(0), lex, conto, testa_j in salta, resi)
                 testa_j += 1
             while len(o) > 1 and len(r) > 1 and spiegabile(o[-1], r[-1], lex):
                 coda_j -= 1
-                classifica(o.pop(), r.pop(), lex, conto, coda_j in salta)
+                classifica(o.pop(), r.pop(), lex, conto, coda_j in salta, resi)
         if not o and not r:
             continue
         if len(o) == len(r):
             for k, (x, y) in enumerate(zip(o, r)):
-                classifica(x, y, lex, conto, (testa_j + k) in salta)
+                classifica(x, y, lex, conto, (testa_j + k) in salta, resi)
         else:
             lex['espressioni'][' '.join(o)] = ' '.join(r)
             conto['espressioni'] += 1
+    # una forma che il testo validato rende in piu modi non e una forma: e un luogo
+    # ambiguo, e applicarla a tappeto rovina le occorrenze in cui la resa e un altra
+    incerte = sorted(k for k in lex['forme'] if len(resi.get(k, ())) > 1)
+    for k in incerte:
+        del lex['forme'][k]
+        conto['forme'] -= 1
+    lex['forme_ambigue'] = incerte
     lex['ambigue'] = sorted(lex['minuscole'] & lex['maiuscole'])
     lex['minuscole'] -= set(lex['ambigue'])
     lex['maiuscole'] -= set(lex['ambigue'])
@@ -379,8 +396,10 @@ def spiegabile(x, y, lex):
     return prova.lower() == ny.lower()
 
 
-def classifica(x, y, lex, conto, in_testa=False):
+def classifica(x, y, lex, conto, in_testa=False, resi=None):
     nx, ny = nudo(x), nudo(y)
+    if resi is not None and nx and ny:
+        resi.setdefault(nx, set()).add(ny)
     pieno = x.strip(',;!?»\"()[]')                   # il segno di abbreviazione resta
     if not nx or not ny:
         return
@@ -433,6 +452,9 @@ def main():
               f"· espressioni {len(lex['espressioni'])} · nomi {len(lex['nomi'])}")
         print(f"  minuscole {len(lex['minuscole'])} · maiuscole {len(lex['maiuscole'])} "
               f"· u vocalica {len(lex['u_vocalica'])} · ambigue {len(lex['ambigue'])}")
+        if lex['forme_ambigue']:
+            print(f"  forme rese in piu modi, lasciate all editore: "
+                  f"{', '.join(lex['forme_ambigue'])}")
         print(f"  scostamenti spiegati dalle regole: {conto['regole']}, "
               f"dal lessico: {conto['forme'] + conto['espressioni'] + conto['N1'] + conto['N8']}")
         return
