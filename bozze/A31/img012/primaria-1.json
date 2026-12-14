@@ -1,0 +1,22 @@
+{
+ "avvisi": [],
+ "data": "2026-12-14",
+ "facciate": [
+  "005v",
+  "006r"
+ ],
+ "fonte": "primaria",
+ "immagine": "012",
+ "modello": "claude-opus-5",
+ "nota": "sessione primaria a contesto esteso, K=1: unica passata non cieca, prodotta nella conversazione che porta protocollo, norme e profilo del testimone",
+ "operatore": "Luciano Longo",
+ "parole": 242,
+ "passata": 1,
+ "prompt": "prompts/prompt-A-diplomatica.md",
+ "protocollo": "1.3",
+ "righe": 2,
+ "sha256": "eb06eea549d926bf021c9f5296ccd5ee6e84c4c04fa2bac3b81f573ddf99b1ce",
+ "testimone": "A31",
+ "versione_prompt": "1.9",
+ "via": "interfaccia"
+}

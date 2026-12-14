@@ -1,0 +1,22 @@
+{
+ "avvisi": [],
+ "data": "2026-12-14",
+ "facciate": [
+  "006v",
+  "007r"
+ ],
+ "fonte": "gemini",
+ "immagine": "013",
+ "modello": "gemini-3-pro",
+ "nota": "passata cieca, chat indipendente; segnatura non nota alla fonte, dichiarata qui in facciate.",
+ "operatore": "Luciano Longo",
+ "parole": 259,
+ "passata": 1,
+ "prompt": "prompts/prompt-A-diplomatica.md",
+ "protocollo": "1.3",
+ "righe": 40,
+ "sha256": "371fafe56b84d5264a14dedd30724300fd9d0ca07e184c780113e4fea3f968d4",
+ "testimone": "A31",
+ "versione_prompt": "1.9",
+ "via": "interfaccia"
+}

@@ -1,0 +1,22 @@
+{
+ "avvisi": [],
+ "data": "2026-12-14",
+ "facciate": [
+  "006v",
+  "007r"
+ ],
+ "fonte": "gemini",
+ "immagine": "013",
+ "modello": "DA-CONFERMARE",
+ "nota": "passata cieca, seconda chat indipendente; la fonte ha reso l apostrofo con il segno tipografico e la I maiuscola con J in Juenale, Jn, Jl, Jmmacolata; segnatura non nota alla fonte, dichiarata qui in facciate",
+ "operatore": "Luciano Longo",
+ "parole": 258,
+ "passata": 2,
+ "prompt": "prompts/prompt-A-diplomatica.md",
+ "protocollo": "1.3",
+ "righe": 40,
+ "sha256": "7e9e8a26411bef13d16e9a7f273ce8fe45cf0ab72f559d07b20eabd83104bdd0",
+ "testimone": "A31",
+ "versione_prompt": "1.9",
+ "via": "interfaccia"
+}

@@ -1,0 +1,22 @@
+{
+ "avvisi": [],
+ "data": "2026-12-14",
+ "facciate": [
+  "007v",
+  "008r"
+ ],
+ "fonte": "claude",
+ "immagine": "014",
+ "modello": "claude-opus-5",
+ "nota": "passata cieca, chat indipendente senza protocollo ne norme ne profilo; segnatura non nota alla fonte, dichiarata qui in facciate",
+ "operatore": "Luciano Longo",
+ "parole": 251,
+ "passata": 1,
+ "prompt": "prompts/prompt-A-diplomatica.md",
+ "protocollo": "1.3",
+ "righe": 40,
+ "sha256": "4e82e32f62e1d80ffeba80db99f96c928ca26c444bab9d003496c4b45704bbfd",
+ "testimone": "A31",
+ "versione_prompt": "1.9",
+ "via": "interfaccia"
+}
