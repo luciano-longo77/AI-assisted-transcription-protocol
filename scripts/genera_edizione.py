@@ -43,7 +43,10 @@ def token_carta(percorso):
         if not sospeso:
             riga_sospesa = i
     if sospeso:
-        fuori.append((sospeso, riga_sospesa))
+        # l ultima riga della carta finisce con l uguale: la parola prosegue sulla
+        # carta seguente e qui nessuna riga la ricompone, percio il segno resta
+        # attaccato, come nella sorgente
+        fuori.append((sospeso + '=', riga_sospesa))
     return fuori
 
 def gruppi(att, res, lex):
