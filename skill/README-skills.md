@@ -1,6 +1,6 @@
 # Skill
 
-Le skill non si scrivono: si generano dai prompt.
+Le skill si generano dai prompt.
 
 Una skill è un prompt più un'intestazione che dice quando usarlo. Finché è una copia, prima o poi dichiara una versione che non è la sua: è successo, e il 13 dicembre 2026 le due skill erano indietro di due versioni ciascuna mentre i prompt nel repository erano già alla v1.9 e alla v2.5.
 
