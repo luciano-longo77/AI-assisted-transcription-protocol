@@ -138,6 +138,106 @@
    ],
    "divisioni": [],
    "richiamo": "Madre"
+  },
+  "005v": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "disse"
+  },
+  "006r": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "Bene="
+  },
+  "006v": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "con"
+  },
+  "007r": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "man="
+  },
+  "007v": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "resi="
+  },
+  "008r": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "all'"
+  },
+  "008v": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "cons:"
+  },
+  "009r": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "à Dio"
+  },
+  "009v": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "La re="
+  },
+  "010r": {
+   "blocchi": [
+    [
+     0,
+     "p"
+    ]
+   ],
+   "divisioni": [],
+   "richiamo": "hauen="
   }
  },
  "ordine": [
@@ -150,7 +250,17 @@
   "003v",
   "004r",
   "004v",
-  "005r"
+  "005r",
+  "005v",
+  "006r",
+  "006v",
+  "007r",
+  "007v",
+  "008r",
+  "008v",
+  "009r",
+  "009v",
+  "010r"
  ],
  "pb": {
   "frontespizio": "frontespizio",
@@ -162,7 +272,17 @@
   "003v": "3v",
   "004r": "4r",
   "004v": "4v",
-  "005r": "5r"
+  "005r": "5r",
+  "005v": "5v",
+  "006r": "6r",
+  "006v": "6v",
+  "007r": "7r",
+  "007v": "7v",
+  "008r": "8r",
+  "008v": "8v",
+  "009r": "9r",
+  "009v": "9v",
+  "010r": "10r"
  },
  "chiudi_prima_di": {
   "1r": [
