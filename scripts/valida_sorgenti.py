@@ -57,7 +57,10 @@ def carta(p, e, ultima):
             e.errore(dove, f'r. {i}: spazi all inizio o alla fine della riga')
         if '/' in r:
             e.errore(dove, f'r. {i}: contiene una barra: notazione della bozza, non della sorgente')
-        if re.search(r'=.', r):
+        # nel richiamo l uguale sta in fondo alla forma vergata, cioe prima della
+        # uncinata di chiusura: la si toglie prima di cercare l uguale fuori posto
+        nucleo = r[:-1] if r.startswith('<richiamo:') and r.endswith('>') else r
+        if re.search(r'=.', nucleo):
             e.errore(dove, f'r. {i}: uguale fuori da fine riga: {r.strip()[-20:]!r}')
         if re.search(r'\*\*|^#{1,6} |`', r):
             e.avviso(dove, f'r. {i}: marcatura markdown')
