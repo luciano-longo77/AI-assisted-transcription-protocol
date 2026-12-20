@@ -36,15 +36,53 @@ def unita(radice, testimone):
         fuori.append((os.path.basename(cartella)[3:], meta.get('facciate', [])))
     return fuori
 
-def parole(radice, testimone, facciate):
+def carta(radice, testimone, facciata):
+    return os.path.join(radice, 'carte', testimone, f'{facciata}.txt')
+
+def perimetro(radice, testimone):
+    """Le unita che entrano nella misura e quelle escluse, con la ragione.
+
+    Un'unita entra solo se tutte le sue facciate hanno la carta validata in
+    carte/<T>/: le bozze di un'unita non ancora validata non hanno un testo
+    contro cui misurarsi, e le sue facciate non devono entrare ne nella
+    finestra ne nel conteggio delle parole. Restituisce
+    (incluse, escluse) con incluse = [(immagine, [facciate])] ed
+    escluse = [(immagine, ragione)].
+    """
+    incluse, escluse = [], []
+    for img, ff in unita(radice, testimone):
+        if not ff:
+            escluse.append((img, 'provenienza senza facciate dichiarate'))
+            continue
+        mancano = [f for f in ff if not os.path.exists(carta(radice, testimone, f))]
+        if mancano:
+            ragione = ('bozze senza carte validate' if len(mancano) == len(ff)
+                       else 'facciate senza carta validata: ' + ', '.join(mancano))
+            escluse.append((img, ragione))
+        else:
+            incluse.append((img, ff))
+    return incluse, escluse
+
+def segmento(facciate):
+    """La stessa forma che log_dal_diff.py scrive in SEGMENTO."""
+    return 'cc. ' + '-'.join(f.lstrip('0') for f in facciate) if len(facciate) > 1 \
+        else 'c. ' + facciate[0].lstrip('0')
+
+def parole(radice, testimone, facciate, contate=None):
+    """Parole validate delle facciate date. Una facciata senza carta e un errore:
+    contarla zero farebbe divergere in silenzio la finestra dal denominatore.
+    Se si passa una lista in `contate`, vi si aggiungono le facciate contate."""
     n = 0
     for f in facciate:
-        p = os.path.join(radice, 'carte', testimone, f'{f}.txt')
+        p = carta(radice, testimone, f)
         if not os.path.exists(p):
-            continue
-        for r in open(p, encoding='utf-8'):
-            if r.strip() and not r.startswith('<richiamo:'):
-                n += len(r.replace('=', '').split())
+            raise FileNotFoundError(f'{f}: nessuna carta validata in {p}')
+        with open(p, encoding='utf-8') as fh:
+            for r in fh:
+                if r.strip() and not r.startswith('<richiamo:'):
+                    n += len(r.replace('=', '').split())
+        if contate is not None:
+            contate.append(f)
     return n
 
 def leggi_log(radice, testimone):
@@ -99,21 +137,31 @@ def main():
     ap.add_argument('--serie', help='csv con una riga per unita')
     ar = ap.parse_args()
 
-    U = unita(ar.radice, ar.testimone)
+    U, escluse = perimetro(ar.radice, ar.testimone)
     facciate = [f for _, ff in U for f in ff]
-    n_parole = parole(ar.radice, ar.testimone, facciate)
+    contate = []
+    n_parole = parole(ar.radice, ar.testimone, facciate, contate)
+    if contate != facciate:
+        sys.exit('perimetro incoerente: le facciate della finestra non sono quelle contate')
     righe = leggi_log(ar.radice, ar.testimone)
     piena = len(facciate) >= ar.finestra
 
     print(f'TESTIMONE {ar.testimone} · unita {len(U)} · facciate {len(facciate)} '
           f'· parole validate {n_parole}')
+    print('unita misurate: ' + (' · '.join(f'img{i} ({"-".join(ff)})' for i, ff in U) or 'nessuna'))
+    for img, ragione in escluse:
+        print(f'img{img} esclusa: {ragione}')
     print(f'parametri dichiarati: theta {ar.theta} per mille · finestra {ar.finestra} facciate')
     if not piena:
         print(f'la finestra non e piena: {len(facciate)} facciate su {ar.finestra}, '
               f'nessuna classe puo stabilizzarsi')
 
     # ---------------------------------------------------------- livello A
-    A = [r for r in righe if r['LIVELLO'] == 'A']
+    dentro = {segmento(ff) for _, ff in U}
+    A = [r for r in righe if r['LIVELLO'] == 'A' and r['SEGMENTO'] in dentro]
+    fuori = Counter(r['SEGMENTO'] for r in righe if r['LIVELLO'] == 'A' and r['SEGMENTO'] not in dentro)
+    for seg, c in sorted(fuori.items()):
+        print(f'{seg}: {c} eventi esclusi, segmento fuori dalle unita misurate')
     distinti = deduplica(A)
     interventi = sum(int(r['N_INTERVENTI'] or 1) for r in distinti)
     sist = sistematico(distinti)
@@ -167,8 +215,7 @@ def main():
             w.writerow(['UNITA', 'FACCIATE', 'PAROLE', 'EVENTI', 'PUNTI_DISTINTI',
                         'INTERVENTI', 'D'])
             for img, ff in U:
-                seg = 'cc. ' + '-'.join(x.lstrip('0') for x in ff) if len(ff) > 1 \
-                    else 'c. ' + (ff[0].lstrip('0') if ff else '')
+                seg = segmento(ff)
                 ev = [r for r in A if r['SEGMENTO'] == seg]
                 dd = deduplica(ev)
                 n = sum(int(r['N_INTERVENTI'] or 1) for r in dd)

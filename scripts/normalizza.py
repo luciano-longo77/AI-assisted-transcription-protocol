@@ -433,6 +433,44 @@ def classifica(x, y, lex, conto, in_testa=False, resi=None):
         lex['minuscole'].add(ny.lower())
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- confronto
+def confronto(reso, atteso, segnalate):
+    """Il testo generato contro il B validato, parola per parola.
+
+    Ogni luogo in cui differiscono e dichiarato (punteggiatura N9, maiuscola N8,
+    o forma segnalata all editore) oppure cieco: un errore che il motore fa
+    senza dirlo. Restituisce (reso, atteso, uguali, residuo, visti, ciechi).
+    """
+    sm = difflib.SequenceMatcher(None, reso, atteso, autojunk=False)
+    uguali = sum(i2 - i1 for op, i1, i2, _, _ in sm.get_opcodes() if op == 'equal')
+    residuo = [(' '.join(reso[i1:i2]), ' '.join(atteso[j1:j2]))
+               for op, i1, i2, j1, j2 in sm.get_opcodes() if op != 'equal']
+    visti, ciechi = [], []
+    for o, r in residuo:
+        so, sr = nudo(o), nudo(r)
+        spoglio = (re.sub(r'[^\w\s]', '', o).lower(), re.sub(r'[^\w\s]', '', r).lower())
+        if so == sr and o != r:
+            visti.append((o, r, 'N9'))             # sola punteggiatura
+        elif so.lower() == sr.lower():
+            visti.append((o, r, 'N8'))             # sola maiuscola
+        elif spoglio[0] == spoglio[1]:
+            visti.append((o, r, 'N9+N8'))          # segno nuovo, e la maiuscola che ne segue
+        elif any(nudo(w).lower() in segnalate for w in o.split()):
+            visti.append((o, r, 'segnalato'))
+        else:
+            ciechi.append((o, r, ''))
+    return reso, atteso, uguali, residuo, visti, ciechi
+
+def confronta_validato(sigla, radice, percorso_B):
+    """Rigenera tutto il livello B dalle carte e lo confronta col B validato."""
+    lex = carica_lessico(sigla, radice)
+    ordine, carte = leggi_carte(sigla, radice)
+    intero, allerta = normalizza((' ' + CONF + ' ').join(carte[c] for c in ordine), lex)
+    reso = ' '.join(t.strip() for t in intero.split(CONF)).split()
+    segnalate = {forma.lower() for _, forma, _ in allerta}
+    segnalate |= {w.lower() for _, forma, _ in allerta for w in forma.split()}
+    return confronto(reso, testo_B(percorso_B).split(), segnalate)
+
 def main():
     ap = argparse.ArgumentParser(description='normalizzazione del livello B (classi N1-N9)')
     ap.add_argument('sigla')
@@ -473,26 +511,8 @@ def main():
     segnalate |= {w.lower() for _, forma, _ in allerta for w in forma.split()}
 
     if ar.confronta:
-        atteso = testo_B(ar.confronta).split()
-        reso = ' '.join(t for _, t in tutte).split()
-        sm = difflib.SequenceMatcher(None, reso, atteso, autojunk=False)
-        uguali = sum(i2 - i1 for op, i1, i2, _, _ in sm.get_opcodes() if op == 'equal')
-        residuo = [(' '.join(reso[i1:i2]), ' '.join(atteso[j1:j2]))
-                   for op, i1, i2, j1, j2 in sm.get_opcodes() if op != 'equal']
-        visti, ciechi = [], []
-        for o, r in residuo:
-            so, sr = nudo(o), nudo(r)
-            spoglio = (re.sub(r'[^\w\s]', '', o).lower(), re.sub(r'[^\w\s]', '', r).lower())
-            if so == sr and o != r:
-                visti.append((o, r, 'N9'))             # sola punteggiatura
-            elif so.lower() == sr.lower():
-                visti.append((o, r, 'N8'))             # sola maiuscola
-            elif spoglio[0] == spoglio[1]:
-                visti.append((o, r, 'N9+N8'))          # segno nuovo, e la maiuscola che ne segue
-            elif any(nudo(w).lower() in segnalate for w in o.split()):
-                visti.append((o, r, 'segnalato'))
-            else:
-                ciechi.append((o, r, ''))
+        reso, atteso, uguali, residuo, visti, ciechi = confronto(
+            ' '.join(t for _, t in tutte).split(), testo_B(ar.confronta).split(), segnalate)
         print(f'parole rese {len(reso)} · attese {len(atteso)} · coincidono {uguali} '
               f'({100 * uguali / len(atteso):.1f}%)')
         da_classe = {}

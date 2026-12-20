@@ -116,7 +116,7 @@ jobs:
           m = m.split('## Testo')[1].split('\n', 1)[1]
           m = re.sub(r'\*<richiamo:[^>]*>\*', ' ', m)
           m = re.sub(r'\*\*\([^)]*\)\*\*', ' ', m).replace('//', ' ')
-          m = re.sub(r'(\S)/(\S)', r'\1\2', m).replace('/', ' ')
+          m = m.replace('=/', '').replace('=', '').replace('/', ' ')
           md = re.findall(r'\S+', m)
 
           if tei != md:

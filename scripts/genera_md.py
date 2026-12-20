@@ -4,9 +4,12 @@
 Sorgenti:  carte/<T>/*.txt · norma/abbreviazioni.json · norma/<T>-struttura.json
            norma/<T>-md-testa.md  (regime, legenda, indice: prosa dell'editore)
 
-Convenzioni rese qui: '/' separa le righe, attaccato quando la parola e spezzata;
-'//' separa le carte; il richiamo si rende '*<richiamo: X>*'; le abbreviazioni
-si sciolgono fra tonde. Un paragrafo per div di primo livello.
+Convenzioni rese qui, quelle del Prompt A v1.9: ' / ' separa le righe; '=/'
+quando la parola prosegue nella riga seguente, cosi che l'informazione stia
+nell'uguale e non nella spaziatura; a fine carta l'uguale resta e la barra no,
+perche il confine e la doppia barra; '//' separa le carte; il richiamo si rende
+'*<richiamo: X>*'; le abbreviazioni si sciolgono fra tonde. Un paragrafo per
+div di primo livello.
 """
 import json, re, sys
 
@@ -44,10 +47,11 @@ def genera(src, T):
         pezzi = ''
         for i, r in enumerate(righe):
             for k, v in ab.items(): r = r.replace(k, v)
+            ultima = i == len(righe) - 1
             if r.endswith('='):
-                pezzi += r[:-1] + '/'
+                pezzi += r + ('' if ultima else '/')
             else:
-                pezzi += r + (' / ' if i < len(righe)-1 else '')
+                pezzi += r + ('' if ultima else ' / ')
         # 'c.' solo davanti a una segnatura di carta (12r, 3v); le carte
         # preliminari portano il proprio nome
         etichetta = f'c. {pb}' if re.fullmatch(r'\d+[rv]', pb) else pb

@@ -9,7 +9,7 @@ e il primo a vederli e il TEI generato male. Questo controllo sta a monte.
 
 Esce 1 se trova un errore, 0 se trova solo avvisi.
 """
-import argparse, glob, json, os, re, sys, unicodedata
+import argparse, glob, hashlib, importlib.util, json, os, re, sys, unicodedata
 
 NOME = re.compile(r'^(\d{3}[rv]|frontespizio|guardia\d*|[a-z]+)$')
 INVISIBILI = {'\t': 'tabulazione', ' ': 'spazio insecabile', '​': 'spazio a larghezza nulla',
@@ -186,6 +186,89 @@ def decisioni(radice, T, e, ordine):
             if campo not in d:
                 e.errore(dove, f'manca il campo {campo}')
 
+# ---------------------------------------------------------------- livello B
+NON_DELEGABILE = re.compile(r'NON\s+DELEGABILE')
+
+def motore(radice):
+    sp = importlib.util.spec_from_file_location('nz', os.path.join(radice, 'scripts', 'normalizza.py'))
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+def marcatori_B(testo):
+    """Le carte che il B validato dichiara, nell ordine: (frontespizio) e (c. Nr)."""
+    return [m.group(1) or m.group(2) for m in
+            re.finditer(r'\*\*\((frontespizio)\)\*\*|/ \*\*\(c\. (\d+[rv])\)\*\*', testo)]
+
+def livello_B(radice, T, e, st):
+    """Il B validato e la sorgente da cui il lessico impara: va controllato come una sorgente.
+
+    Copre tutte le carte di `ordine` e nell ordine; non porta casi NON DELEGABILE
+    non sciolti; il motore lo riproduce senza errori ciechi. Le passate lasciate
+    nella cartella senza provenienza sono segnalate.
+    """
+    cartella = os.path.join(radice, 'carte', T, 'livello-B')
+    dove_c = f'carte/{T}/livello-B'
+    if not os.path.isdir(cartella):
+        e.avviso(dove_c, 'cartella assente: il livello B validato non e controllato')
+        return
+    validati = sorted(glob.glob(os.path.join(cartella, 'B-validato*.md')))
+    if not validati:
+        e.errore(dove_c, 'nessun B validato (B-validato*.md): il lessico non ha sorgente')
+        return
+    if len(validati) > 1:
+        e.errore(dove_c, 'piu di un B validato: ' + ', '.join(os.path.basename(v) for v in validati))
+        return
+    p = validati[0]
+    dove = f'{dove_c}/{os.path.basename(p)}'
+    testo = open(p, encoding='utf-8').read()
+
+    ordine, pb = st.get('ordine', []), st.get('pb', {})
+    attese = [pb.get(c, c) for c in ordine]
+    trovate = marcatori_B(testo)
+    for c, s in zip(ordine, attese):
+        if s not in trovate:
+            e.errore(dove, f'manca la carta {c} ({s}): il B validato non copre tutto ordine')
+    for s in trovate:
+        if s not in attese:
+            e.errore(dove, f'marcatore ({s}) che non corrisponde a nessuna carta di ordine')
+    doppie = sorted({s for s in trovate if trovate.count(s) > 1})
+    if doppie:
+        e.errore(dove, f'carte dichiarate piu volte: {doppie}')
+    elif set(trovate) == set(attese) and trovate != attese:
+        e.errore(dove, 'le carte non sono nell ordine di ordine')
+
+    for i, r in enumerate(testo.split('\n'), 1):
+        if NON_DELEGABILE.search(r):
+            e.errore(dove, f'r. {i}: caso NON DELEGABILE non sciolto')
+
+    # le passate cieche hanno provenienza quando una bozza identica, byte per byte,
+    # e registrata in bozze/<T>/livello-B/; la collazionata e un prodotto di lavoro
+    # dell editore, non una passata, e non ne richiede
+    registrate = set()
+    for j in glob.glob(os.path.join(radice, 'bozze', T, 'livello-B', '**', '*.json'), recursive=True):
+        registrate.add(json.load(open(j, encoding='utf-8')).get('sha256'))
+    for t in sorted(glob.glob(os.path.join(cartella, '*.txt'))):
+        if os.path.basename(t).startswith('collazionata'):
+            continue
+        sha = hashlib.sha256(open(t, encoding='utf-8').read().encode('utf-8')).hexdigest()
+        if sha not in registrate:
+            e.avviso(f'{dove_c}/{os.path.basename(t)}', 'passata senza provenienza: '
+                     'registrala con registra_bozza.py --livello B')
+
+    if not os.path.exists(os.path.join(radice, 'norma', f'{T}-lessico.json')):
+        return
+    if set(trovate) != set(attese):
+        e.avviso(dove, 'confronto col motore non eseguito: la copertura e incompleta')
+        return
+    try:
+        _, atteso, uguali, _, _, ciechi = motore(radice).confronta_validato(T, radice, p)
+    except SystemExit as x:
+        e.errore(dove, f'il motore non si avvia: {x}')
+        return
+    for o, r, _ in ciechi:
+        e.errore(dove, f'errore cieco del motore: reso {o!r}, atteso {r!r}')
+
 def main():
     ap = argparse.ArgumentParser(description='controlla le sorgenti prima dei generatori')
     ap.add_argument('testimone')
@@ -205,6 +288,7 @@ def main():
     lessico(ar.radice, ar.testimone, e)
     intestazioni(ar.radice, ar.testimone, e)
     decisioni(ar.radice, ar.testimone, e, st.get('ordine', []))
+    livello_B(ar.radice, ar.testimone, e, st)
 
     for dove, che in e.avvisi:
         print(f'  avviso · {dove}: {che}')

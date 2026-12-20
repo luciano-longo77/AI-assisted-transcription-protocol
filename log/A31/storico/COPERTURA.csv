@@ -1,0 +1,29 @@
+TESTIMONE,UNITA,CARTE,PAROLE,DATA,MODELLO,NOTE
+BCP 2 Qq A 31,frontespizio,1 facc.,76,2026-11-16,Claude,Passata A
+BCP 2 Qq A 31,frontespizio,1 facc.,76,2026-11-16,Gemini,"Passata A, K=2"
+BCP 2 Qq A 31,c. 1r,1 facc.,78,2026-11-16,Claude,Passata A
+BCP 2 Qq A 31,c. 1r,1 facc.,78,2026-11-16,Gemini,"Passata A, K=2"
+BCP 2 Qq A 31,cc. 1v-2r,2 facc.,200,2026-11-16,Claude,Passata A
+BCP 2 Qq A 31,cc. 1v-2r,2 facc.,200,2026-11-16,Gemini,"Passata A, K=2"
+BCP 2 Qq A 31,cc. 2v-3r,2 facc.,212,2026-11-16,Claude,Passata A
+BCP 2 Qq A 31,cc. 2v-3r,2 facc.,212,2026-11-16,Gemini,"Passata A, K=2"
+BCP 2 Qq A 31,frontespizio,1 facc.,75,2026-11-17,Claude,Passata B; esito validato = Claude
+BCP 2 Qq A 31,frontespizio,1 facc.,75,2026-11-17,Gemini,"Passata B, K=2; confronto"
+BCP 2 Qq A 31,c. 1r,1 facc.,76,2026-11-17,Claude,Passata B; esito validato = Claude
+BCP 2 Qq A 31,c. 1r,1 facc.,76,2026-11-17,Gemini,"Passata B, K=2; confronto"
+BCP 2 Qq A 31,cc. 1v-2r,2 facc.,196,2026-11-17,Claude,Passata B; esito validato = Claude
+BCP 2 Qq A 31,cc. 1v-2r,2 facc.,196,2026-11-17,Gemini,"Passata B, K=2; confronto"
+BCP 2 Qq A 31,cc. 2v-3r,2 facc.,205,2026-11-17,Claude,Passata B; esito validato = Claude
+BCP 2 Qq A 31,cc. 2v-3r,2 facc.,205,2026-11-17,Gemini,"Passata B, K=2; confronto"
+BCP 2 Qq A 31,cc. 3v-4r,2 facc.,209,2026-12-04,Claude,"Passata A, K=2"
+BCP 2 Qq A 31,cc. 3v-4r,2 facc.,209,2026-12-04,Gemini,"Passata A, K=2; esito validato dall'editore sull'originale"
+BCP 2 Qq A 31,cc. 3v-4r,2 facc.,206,2026-12-04,Claude,"Passata B, K=2; esito validato"
+BCP 2 Qq A 31,cc. 3v-4r,2 facc.,206,2026-12-04,Gemini,"Passata B, K=2; confronto"
+BCP 2 Qq A 31,cc. 4v-5r,2 facc.,194,2026-12-04,Claude,"Passata A, K=2 (sessioni cieche); K1 e K2 identiche"
+BCP 2 Qq A 31,cc. 4v-5r,2 facc.,194,2026-12-04,Gemini,"Passata A, K=2 (sessioni cieche)"
+BCP 2 Qq A 31,cc. 4v-5r,2 facc.,194,2026-12-04,Claude,"Passata A, sessione primaria (contesto esteso); esito validato dall'editore sull'originale"
+BCP 2 Qq A 31,cc. 4v-5r,2 facc.,191,2026-12-05,Claude,"Passata B, K=2; divergenza interna 2 punti"
+BCP 2 Qq A 31,cc. 4v-5r,2 facc.,191,2026-12-05,Gemini,"Passata B, K=2; divergenza interna 5 punti"
+BCP 2 Qq A 31,cc. 5v-6r,2 facc.,215,2026-12-05,Claude,"Passata A, K=2 (sessioni cieche); 26 e 23 luoghi di scostamento dal testo validato"
+BCP 2 Qq A 31,cc. 5v-6r,2 facc.,215,2026-12-05,Gemini,"Passata A, K=2 (sessioni cieche); 17 e 14 luoghi di scostamento dal testo validato"
+BCP 2 Qq A 31,cc. 5v-6r,2 facc.,215,2026-12-05,Claude,"Passata A, sessione primaria (contesto esteso); 5 luoghi di scostamento; esito validato dall'editore sull'originale"
