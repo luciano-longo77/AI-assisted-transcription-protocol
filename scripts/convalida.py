@@ -90,14 +90,14 @@ def vocabolario(radice):
 
 def dubbio(tipo, correzione, forme, livello='A', modelli=()):
     """Le proposte che il confronto fa per un criterio troppo grosso e, al livello B,
-    i punti in cui due modelli diversi concordano contro un riferimento non validato."""
+    i punti in cui due modelli diversi concordano contro il riferimento."""
     if tipo in ('omissione_testo', 'duplicazione_testo') and correzione.strip() \
             and any(f.strip() for f in forme):
         return ('classe proposta perché cambia il numero delle parole, ma la forma c\'è: '
                 'elisione, separazione o grafia, da decidere')
     if livello == 'B' and {'Claude', 'Gemini'} <= set(modelli):
-        return ('Claude e Gemini concordano contro il testo B di riferimento, che non è ancora '
-                'validato: da decidere sul diplomatico prima della classe')
+        return ('Claude e Gemini concordano contro il testo B di riferimento: '
+                'da decidere sul diplomatico prima della classe')
     return ''
 
 def nome_foglio(lotto, livello='A'):

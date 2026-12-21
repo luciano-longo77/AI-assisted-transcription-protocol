@@ -293,13 +293,16 @@ class Repository(unittest.TestCase):
         self.assertTrue(all(x['MODALITA'] == convalida.VERIFICATO for x in r[:35]))
 
     def test_foglio_B_del_lotto_2(self):
-        """Il foglio B, ancora da compilare: 70 punti, 18 da verificare, 4 dubbi in testa."""
+        """Il foglio B, ancora da compilare, sul testo B validato fino a c. 10r: 70 punti,
+        15 da verificare, un solo dubbio in testa (1555. Sotto, c. 9v)."""
         if not os.path.exists(os.path.join(RADICE, 'log', 'A31', 'convalida-lotto-2-B.xlsx')):
             self.skipTest('foglio B del lotto 2 assente')
         r = convalida.leggi_foglio(RADICE, 'A31', 'lotto-2', 'B')
         self.assertEqual(len(r), len(convalida.punti(RADICE, 'A31', 'B')))
-        self.assertEqual(sum(x['MODALITA'] == convalida.VERIFICATO for x in r), 18)
-        self.assertTrue(all(x['MOTIVO'].startswith('caso dubbio') for x in r[:4]))
+        self.assertEqual(sum(x['MODALITA'] == convalida.VERIFICATO for x in r), 15)
+        self.assertTrue(r[0]['MOTIVO'].startswith('caso dubbio'))
+        self.assertEqual(r[0]['CORREZIONE_UMANA'], '1555. Sotto')
+        self.assertFalse(r[1]['MOTIVO'].startswith('caso dubbio'))
 
     def test_csv_portano_il_foglio(self):
         per_id, errori, _ = convalida.scelte(RADICE, 'A31', 'lotto-2')

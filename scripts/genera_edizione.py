@@ -21,9 +21,13 @@ def motore(src):
     sp.loader.exec_module(m)
     return m
 
-def token_carta(percorso):
-    """[(parola, riga)] con la riga in cui la parola comincia; = ricompone."""
-    righe = [r.rstrip('\n').strip() for r in open(percorso, encoding='utf-8')]
+def token_carta(percorso, letture=(), nz=None):
+    """[(parola, riga)] con la riga in cui la parola comincia; = ricompone.
+    Con le decisioni di lettura, la parola decisa al posto di quella attestata."""
+    righe = [r.rstrip('\n') for r in open(percorso, encoding='utf-8')]
+    if letture:
+        righe = nz.applica_letture(righe, letture, os.path.basename(percorso)[:-4])
+    righe = [r.strip() for r in righe]
     righe = [r for r in righe if r and not r.startswith('<richiamo:')]
     fuori, sospeso, riga_sospesa = [], '', 0
     for i, r in enumerate(righe):
@@ -105,12 +109,15 @@ def genera(src, T):
     abbrev = set(lex['abbreviazioni'])
 
     carte = {c: token_carta(f'{src}/carte/{T}/{c}.txt') for c in st['ordine']}
+    letture = nz.carica_letture(T, src)
+    decise = {c: token_carta(f'{src}/carte/{T}/{c}.txt', letture.get(c, ()), nz)
+              for c in st['ordine']}
     att, dove = [], []
     for c in st['ordine']:
         for k, (w, riga) in enumerate(carte[c]):
             att.append(w)
             dove.append((c, riga, k))
-    testi = {c: ' '.join(w for w, _ in carte[c]) for c in st['ordine']}
+    testi = {c: ' '.join(w for w, _ in decise[c]) for c in st['ordine']}
     intero, _ = nz.normalizza((' ' + nz.CONF + ' ').join(testi[c] for c in st['ordine']), lex)
     res = [w for w in intero.split() if w != nz.CONF]
 

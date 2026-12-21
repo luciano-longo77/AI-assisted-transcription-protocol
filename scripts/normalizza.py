@@ -11,7 +11,7 @@ testimone sta in norma/, perche non si trasferisce da un manoscritto all'altro:
 e il risultato della prova in cieco sull'unita 7, dove nessuno scostamento fu
 corretto dal lessico del lotto 1 e il 48% cadde invece in una classe d'allerta.
 """
-import argparse, difflib, json, os, re, sys
+import argparse, difflib, glob, json, os, re, sys
 
 VOC = 'aeiouàèéìòóùAEIOUÀÈÉÌÒÓÙ'
 PUNT = '.,;:!?«»"()[]'
@@ -259,12 +259,46 @@ def carica_lessico(sigla, radice):
     return lex
 
 # ---------------------------------------------------------------- sorgente
-def leggi_carte(sigla, radice):
+def carica_letture(sigla, radice):
+    """{carta: [decisione]}: le decisioni di lettura dell'editore, in decisioni/<T>/.
+
+    Una decisione di lettura e ancorata come una nota (riga del manoscritto e
+    parola nella riga, contate da 1) e porta la forma attestata e la lezione del
+    livello B: vale per quel luogo solo, dove il lessico varrebbe per ogni
+    occorrenza. Le decisioni senza `reg` sono note genetiche e qui non contano."""
+    fuori = {}
+    for p in sorted(glob.glob(os.path.join(radice, 'decisioni', sigla, '*.json'))):
+        d = json.load(open(p, encoding='utf-8'))
+        for x in (d if isinstance(d, list) else [d]):
+            if 'reg' in x:
+                fuori.setdefault(os.path.basename(p)[:-5], []).append(x)
+    return fuori
+
+def applica_letture(righe, letture, carta=''):
+    """Le righe della carta, come nel file, con le decisioni di lettura applicate."""
+    righe = list(righe)
+    for d in letture:
+        i, k = d['riga'] - 1, d['parola'] - 1
+        pz = righe[i].split() if 0 <= i < len(righe) else []
+        if not 0 <= k < len(pz) or pz[k] != d['forma']:
+            trovata = pz[k] if 0 <= k < len(pz) else None
+            raise SystemExit(f'decisioni/{carta}: riga {d["riga"]}, parola {d["parola"]}: '
+                             f'attesa {d["forma"]!r}, trovata {trovata!r}')
+        pz[k] = d['reg']
+        righe[i] = ' '.join(pz)
+    return righe
+
+def leggi_carte(sigla, radice, letture=False):
+    """{carta: testo}. Con letture=True il testo porta le decisioni di lettura
+    dell'editore: e il testo da normalizzare, non piu quello attestato."""
     st = json.load(open(os.path.join(radice, 'norma', f'{sigla}-struttura.json'), encoding='utf-8'))
+    dec = carica_letture(sigla, radice) if letture else {}
     fuori = {}
     for c in st['ordine']:
-        righe = [r.rstrip('\n').strip() for r in
+        righe = [r.rstrip('\n') for r in
                  open(os.path.join(radice, 'carte', sigla, f'{c}.txt'), encoding='utf-8')]
+        righe = applica_letture(righe, dec.get(c, []), c)
+        righe = [r.strip() for r in righe]
         righe = [r for r in righe if r and not r.startswith('<richiamo:')]
         t = ''
         for r in righe:
@@ -282,7 +316,7 @@ def testo_B(percorso):
 
 # ---------------------------------------------------------------- impara
 def impara(sigla, radice, percorso_B):
-    ordine, carte = leggi_carte(sigla, radice)
+    ordine, carte = leggi_carte(sigla, radice, letture=True)
     a = ' '.join(carte[c] for c in ordine).split()
     b = testo_B(percorso_B).split()
     lex = dict(VUOTO, testimone=sigla)
@@ -464,7 +498,7 @@ def confronto(reso, atteso, segnalate):
 def confronta_validato(sigla, radice, percorso_B):
     """Rigenera tutto il livello B dalle carte e lo confronta col B validato."""
     lex = carica_lessico(sigla, radice)
-    ordine, carte = leggi_carte(sigla, radice)
+    ordine, carte = leggi_carte(sigla, radice, letture=True)
     intero, allerta = normalizza((' ' + CONF + ' ').join(carte[c] for c in ordine), lex)
     reso = ' '.join(t.strip() for t in intero.split(CONF)).split()
     segnalate = {forma.lower() for _, forma, _ in allerta}
@@ -498,7 +532,7 @@ def main():
         return
 
     lex = carica_lessico(ar.sigla, ar.radice)
-    ordine, carte = leggi_carte(ar.sigla, ar.radice)
+    ordine, carte = leggi_carte(ar.sigla, ar.radice, letture=True)
     intero, allerta = normalizza((' ' + CONF + ' ').join(carte[c] for c in ordine), lex)
     pezzi = [t.strip() for t in intero.split(CONF)]
     tutte = [(c, t) for c, t in zip(ordine, pezzi) if not ar.carta or c == ar.carta]

@@ -12,7 +12,8 @@
 # Per cambiare il testo si cambia la carta in carte/A31/; per cambiare la
 # prosa si cambiano norma/A31-teiHeader.xml, norma/A31-teiHeader-B.xml e
 # norma/A31-md-testa.md; per cambiare la norma del livello B si cambia
-# norma/A31-lessico.json.
+# norma/A31-lessico.json; per una lettura decisa su un luogo solo si scrive
+# decisioni/A31/<carta>.json (riga, parola, forma, reg).
 #
 # Prima di generare, scripts/valida_sorgenti.py controlla le sorgenti: un uguale
 # fuori da fine riga, una barra rimasta da una bozza, un richiamo fuori posto o
@@ -145,7 +146,9 @@ jobs:
           lex = nz.carica_lessico('A31', '.')
           ordine, carte = nz.leggi_carte('A31', '.')
           attestato = ' '.join(carte[c] for c in ordine).split()
-          intero, allerta = nz.normalizza((' ' + nz.CONF + ' ').join(carte[c] for c in ordine), lex)
+          # reg si confronta col testo normalizzato dopo le decisioni di lettura
+          _, decise = nz.leggi_carte('A31', '.', letture=True)
+          intero, allerta = nz.normalizza((' ' + nz.CONF + ' ').join(decise[c] for c in ordine), lex)
           normalizzato = [w for w in intero.split() if w != nz.CONF]
 
           x = open('tei/A31_interpretativa.xml', encoding='utf-8').read()

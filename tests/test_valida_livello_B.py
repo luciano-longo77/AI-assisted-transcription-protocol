@@ -72,6 +72,62 @@ class Costruito(unittest.TestCase):
         self.assertIn('passata senza provenienza', avvisi[0])
 
 
+class DecisioniDiLettura(unittest.TestCase):
+    """Una decisione di lettura in decisioni/<T>/: ancorata a riga e parola, vale per quel luogo solo."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        for d in ('carte/T1', 'decisioni/T1', 'norma'):
+            os.makedirs(os.path.join(self.dir, d))
+        json.dump({'ordine': ['001r']}, open(os.path.join(self.dir, 'norma', 'T1-struttura.json'), 'w'))
+        open(os.path.join(self.dir, 'carte', 'T1', '001r.txt'), 'w', encoding='utf-8').write(
+            'si ritiro in Camera\nil ritiro della madre\n<richiamo: altro>\n')
+        self.nz = script('normalizza')
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def decidi(self, **d):
+        json.dump(dict({'riga': 1, 'parola': 2, 'forma': 'ritiro', 'reg': 'ritirò', 'nota': 'n'}, **d),
+                  open(os.path.join(self.dir, 'decisioni', 'T1', '001r.json'), 'w', encoding='utf-8'))
+
+    def errori_decisioni(self):
+        e = vs.Esito()
+        vs.decisioni(self.dir, 'T1', e, ['001r'])
+        return [che for _, che in e.errori]
+
+    def test_vale_per_il_luogo_solo(self):
+        self.decidi()
+        _, deciso = self.nz.leggi_carte('T1', self.dir, letture=True)
+        self.assertEqual(deciso['001r'], 'si ritirò in Camera il ritiro della madre')
+
+    def test_attestato_intatto(self):
+        self.decidi()
+        _, attestato = self.nz.leggi_carte('T1', self.dir)
+        self.assertEqual(attestato['001r'], 'si ritiro in Camera il ritiro della madre')
+
+    def test_valida(self):
+        self.decidi()
+        self.assertEqual(self.errori_decisioni(), [])
+
+    def test_forma_diversa(self):
+        self.decidi(parola=3)
+        self.assertTrue(any("trovata 'in'" in x for x in self.errori_decisioni()))
+        with self.assertRaises(SystemExit):
+            self.nz.leggi_carte('T1', self.dir, letture=True)
+
+    def test_campi_mancanti(self):
+        json.dump({'riga': 1, 'reg': 'ritirò'},
+                  open(os.path.join(self.dir, 'decisioni', 'T1', '001r.json'), 'w', encoding='utf-8'))
+        self.assertTrue(any('parola, forma' in x for x in self.errori_decisioni()))
+
+    def test_nota_genetica_resta_nota(self):
+        json.dump({'riga': 1, 'dopo_parola': 1, 'nota': 'n'},
+                  open(os.path.join(self.dir, 'decisioni', 'T1', '001r.json'), 'w', encoding='utf-8'))
+        self.assertEqual(self.errori_decisioni(), [])
+        self.assertEqual(self.nz.carica_letture('T1', self.dir), {})
+
+
 class Repository(unittest.TestCase):
 
     def test_A31_valido(self):
@@ -97,3 +153,10 @@ class Repository(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+    def test_ritiro_deciso_a_c_8r(self):
+        """«ritirò» viene da decisioni/A31/008r.json, non dal lessico: il TEI porta le due letture."""
+        lex = json.load(open(os.path.join(RADICE, 'norma', 'A31-lessico.json'), encoding='utf-8'))
+        self.assertNotIn('ritiro', json.dumps(lex, ensure_ascii=False))
+        tei = open(os.path.join(RADICE, 'tei', 'A31_interpretativa.xml'), encoding='utf-8').read()
+        self.assertIn('<choice><orig>ritiro</orig><reg>ritirò</reg></choice>', tei)

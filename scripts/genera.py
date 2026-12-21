@@ -58,7 +58,7 @@ def genera(src, T, nome_pb):
             for j in range(inizio, fine):
                 r = riga_tei(righe[j], ab)
                 d = dec.get(nome)
-                if d and d['riga'] == j+1:
+                if d and 'dopo_parola' in d and d['riga'] == j+1:
                     k = d['dopo_parola']
                     pz = r.split(' ')
                     nota = f'<note type="genetica">{d["nota"]}</note>'

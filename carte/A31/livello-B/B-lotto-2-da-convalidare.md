@@ -2,6 +2,8 @@
 
 Il testo di riferimento del livello B per le cc. 5v-10r sta in `B-validato-20-facciate.md`, da `/ **(c. 5v)**` alla fine. È la collazione delle quattro passate cieche del lotto 2 (`collazionata.txt`), con i tre casi «non delegabile» sciolti; la testata del file lo dichiara validato solo fino a c. 5r. Questo documento elenca i luoghi da guardare per dichiararlo validato fino a c. 10r. Fuori da questi luoghi la lezione è sostenuta da due vie indipendenti, la normalizzazione del motore sul diplomatico validato e la collazione delle passate, che coincidono.
 
+**Convalidato dall'editore il 2026-12-21.** Le scelte stanno nella colonna «scelta»; quattro cambiano il riferimento (ritirò, 1555. Sotto, 1576, essendo, 42,) e sono riportate in `B-validato-20-facciate.md`, la cui testata dice ora «frontespizio–c. 10r». Le tabelle e il testo qui sotto restano come erano prima della convalida.
+
 **Luoghi da guardare: 21**, di cui alcuni compaiono in più di una tabella. La posizione `p.` è il numero della parola nella carta del testo di riferimento.
 
 **Come si chiude.** Si controllano i luoghi sul diplomatico (`carte/A31/<carta>.txt`) e sulla *Nota al testo*; dove la lezione cambia si corregge `B-validato-20-facciate.md`; poi si aggiorna la riga della testata a «frontespizio–c. 10r». Se cambia una lezione si rigenerano il log B e il suo foglio:
@@ -20,22 +22,22 @@ Il motore riproduce 992 parole su 1010. Ogni divergenza è dichiarata: N8 è la 
 
 | luogo | motore | riferimento | classe | scelta |
 |---|---|---|---|---|
-| c. 5v, p. 1 | Madre, si | madre, sì | segnalato | |
-| c. 5v, p. 74 | Vita | vita | N8 | |
-| c. 5v, p. 83 | Compagnia | compagnia | N8 | |
-| c. 6r, p. 8 | Vita | vita | N8 | |
-| c. 6v, p. 1 | Benedetto, | benedetto, | N8 | |
-| c. 6v, p. 21 | ne | né | segnalato | |
-| c. 6v, p. 36 | Vita | vita | N8 | |
-| c. 6v, p. 78 | se | sé | segnalato | |
-| c. 9r, p. 74 | dall'Arcivescovo | dall'arcivescovo | N8 | |
-| c. 9v, p. 80 | Sotto | sotto | N8 | |
-| c. 9v, p. 85 | San | san | N8 | |
-| c. 9v, p. 90 | professione: | professione, | N9 | |
-| c. 10r, p. 22 | Nostra | nostra | N8 | |
-| c. 10r, p. 42 | abbadessa. Nel | abbadessa, nel | N9+N8 | |
-| c. 10r, p. 88 | Nostra | nostra | N8 | |
-| c. 10r, p. 91 | Essendo | essendo | N8 | |
+| c. 5v, p. 1 | Madre, si | madre, sì | segnalato | madre, sì («sì ben», non concessivo) |
+| c. 5v, p. 74 | Vita | vita | N8 | vita |
+| c. 5v, p. 83 | Compagnia | compagnia | N8 | compagnia (rimanda a «essi padri») |
+| c. 6r, p. 8 | Vita | vita | N8 | vita |
+| c. 6v, p. 1 | Benedetto, | benedetto, | N8 | benedetto, (aggettivo di Dio) |
+| c. 6v, p. 21 | ne | né | segnalato | né |
+| c. 6v, p. 36 | Vita | vita | N8 | vita |
+| c. 6v, p. 78 | se | sé | segnalato | sé |
+| c. 9r, p. 74 | dall'Arcivescovo | dall'arcivescovo | N8 | dall'arcivescovo |
+| c. 9v, p. 80 | Sotto | sotto | N8 | Sotto (vedi 1555., tabella 2) |
+| c. 9v, p. 85 | San | san | N8 | san (padre san Benedetto) |
+| c. 9v, p. 90 | professione: | professione, | N9 | professione, |
+| c. 10r, p. 22 | Nostra | nostra | N8 | nostra |
+| c. 10r, p. 42 | abbadessa. Nel | abbadessa, nel | N9+N8 | abbadessa, nel (relativa) |
+| c. 10r, p. 88 | Nostra | nostra | N8 | nostra |
+| c. 10r, p. 91 | Essendo | essendo | N8 | essendo (vedi 1576., tabella 2) |
 
 ## 2. Claude e Gemini concordano contro il riferimento (4 luoghi)
 
@@ -43,18 +45,18 @@ Sono i casi dubbi in testa al foglio `log/A31/convalida-lotto-2-B.xlsx` (P-001�
 
 | luogo | passate | riferimento | modelli | eventi | scelta |
 |---|---|---|---|---|---|
-| c. 8r, p. 19 | ritirò | ritiro | Claude, Gemini | 3 | |
-| c. 9v, p. 79 | 1555, | 1555. | Claude, Gemini | 3 | |
-| c. 10r, p. 90 | 1576, | 1576. | Claude, Gemini | 4 | |
-| c. 10r, p. 96 | 42 / 42, | 42. | Claude, Gemini | 4 | |
+| c. 8r, p. 19 | ritirò | ritiro | Claude, Gemini | 3 | ritirò (passato remoto; decisione in `decisioni/A31/008r.json`) |
+| c. 9v, p. 79 | 1555, | 1555. | Claude, Gemini | 3 | 1555. Sotto (cambia il soggetto: due periodi) |
+| c. 10r, p. 90 | 1576, | 1576. | Claude, Gemini | 4 | 1576, essendo (il periodo prosegue a c. 10v) |
+| c. 10r, p. 96 | 42 / 42, | 42. | Claude, Gemini | 4 | 42, (il periodo prosegue a c. 10v) |
 
 ## 3. Casi «non delegabile» sciolti nella collazione (3 luoghi)
 
 | luogo | riferimento intorno al segnale | scelta |
 |---|---|---|
-| c. 5v, p. 78 | … il padre Iuenale Botero padre … | |
-| c. 9v, p. 79 | … del Signore 1555. sotto la … | |
-| c. 10r, p. 90 | … nostra salute 1576. essendo essa … | |
+| c. 5v, p. 78 | … il padre Iuenale Botero padre … | Iuenale (nome come nel manoscritto; «Iuvenale» è integrazione) |
+| c. 9v, p. 79 | … del Signore 1555. sotto la … | 1555. Sotto |
+| c. 10r, p. 90 | … nostra salute 1576. essendo essa … | 1576, essendo |
 
 ## Il testo
 

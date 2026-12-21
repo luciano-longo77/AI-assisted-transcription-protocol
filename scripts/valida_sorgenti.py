@@ -182,9 +182,25 @@ def decisioni(radice, T, e, ordine):
         if nome not in ordine:
             e.errore(dove, f'{nome} non e una carta in ordine')
         d = json.load(open(p, encoding='utf-8'))
-        for campo in ('riga', 'dopo_parola'):
-            if campo not in d:
-                e.errore(dove, f'manca il campo {campo}')
+        if 'reg' not in d:                             # nota genetica
+            for campo in ('riga', 'dopo_parola'):
+                if campo not in d:
+                    e.errore(dove, f'manca il campo {campo}')
+            continue
+        mancano = [c for c in ('riga', 'parola', 'forma', 'reg') if c not in d]
+        if mancano:                                    # decisione di lettura
+            e.errore(dove, f'decisione di lettura senza i campi {", ".join(mancano)}')
+            continue
+        if len(d['reg'].split()) != 1:
+            e.errore(dove, f'la lezione {d["reg"]!r} non e una parola sola')
+        f = os.path.join(radice, 'carte', T, f'{nome}.txt')
+        righe = open(f, encoding='utf-8').read().split('\n') if os.path.exists(f) else []
+        i, k = d['riga'] - 1, d['parola'] - 1
+        pz = righe[i].split() if 0 <= i < len(righe) else []
+        trovata = pz[k] if 0 <= k < len(pz) else None
+        if trovata != d['forma']:
+            e.errore(dove, f'riga {d["riga"]}, parola {d["parola"]}: attesa {d["forma"]!r}, '
+                           f'trovata {trovata!r}')
 
 # ---------------------------------------------------------------- livello B
 NON_DELEGABILE = re.compile(r'NON\s+DELEGABILE')
