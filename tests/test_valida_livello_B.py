@@ -166,6 +166,16 @@ class DecisioniDiLettura(unittest.TestCase):
         self.assertTrue(any('ripetuto' in x for x in err))
         self.assertEqual(self.nz.carica_letture('T1', self.dir), {})
 
+    def test_regime_vale_da_e_sigla(self):
+        p = os.path.join(self.dir, 'decisioni', 'T1', 'regime.json')
+        voce = {'id': 'R1', 'data': 'd', 'decisione': 'd', 'motivazione': 'm'}
+        json.dump([dict(voce, vale_da='001r', sigla=['S.'])], open(p, 'w', encoding='utf-8'))
+        self.assertEqual(self.errori_decisioni(), [])
+        json.dump([dict(voce, vale_da='009z', sigla=['S.'])], open(p, 'w', encoding='utf-8'))
+        self.assertTrue(any('non e una carta' in x for x in self.errori_decisioni()))
+        json.dump([dict(voce, sigla=['S.'])], open(p, 'w', encoding='utf-8'))
+        self.assertTrue(any('vanno insieme' in x for x in self.errori_decisioni()))
+
 
 class Repository(unittest.TestCase):
 

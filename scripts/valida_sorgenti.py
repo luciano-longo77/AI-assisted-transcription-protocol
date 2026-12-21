@@ -194,6 +194,13 @@ def decisioni(radice, T, e, ordine):
                     e.errore(dove, f'decisione di regime senza i campi {", ".join(mancano)}')
                 if d.get('id') in visti:
                     e.errore(dove, f'identificativo ripetuto: {d.get("id")}')
+                if 'vale_da' in d and d['vale_da'] not in ordine:
+                    e.errore(dove, f'{d.get("id")}: vale_da {d["vale_da"]!r} non e una carta in ordine')
+                if 'sigla' in d and not (isinstance(d['sigla'], list)
+                                         and all(isinstance(x, str) and x for x in d['sigla'])):
+                    e.errore(dove, f'{d.get("id")}: sigla deve essere una lista di forme')
+                if ('sigla' in d) != ('vale_da' in d):
+                    e.errore(dove, f'{d.get("id")}: sigla e vale_da vanno insieme')
                 visti.add(d.get('id'))
             continue
         if nome not in ordine:

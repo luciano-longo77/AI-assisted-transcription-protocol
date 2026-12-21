@@ -2,16 +2,31 @@
 """Genera la trascrizione diplomatica in markdown dalle stesse sorgenti del TEI.
 
 Sorgenti:  carte/<T>/*.txt · norma/abbreviazioni.json · norma/<T>-struttura.json
+           decisioni/<T>/regime.json (R1: da quale carta il siglum resta)
            norma/<T>-md-testa.md  (regime, legenda, indice: prosa dell'editore)
 
 Convenzioni rese qui, quelle del Prompt A v1.9: ' / ' separa le righe; '=/'
 quando la parola prosegue nella riga seguente, cosi che l'informazione stia
 nell'uguale e non nella spaziatura; a fine carta l'uguale resta e la barra no,
 perche il confine e la doppia barra; '//' separa le carte; il richiamo si rende
-'*<richiamo: X>*'; le abbreviazioni si sciolgono fra tonde. Un paragrafo per
-div di primo livello.
+'*<richiamo: X>*'; le abbreviazioni si sciolgono fra tonde, tranne il siglum
+nelle carte in cui vale la decisione di regime R1. Un paragrafo per div di
+primo livello.
 """
-import json, re, sys
+import json, os, re, sys
+
+def sigla_conservati(src, T, ordine):
+    """{carta: sigla che restano nella forma vergata}: la decisione di regime che
+    dichiara `sigla` e `vale_da` li conserva da quella carta in poi."""
+    p = f'{src}/decisioni/{T}/regime.json'
+    fuori = {c: set() for c in ordine}
+    if not os.path.exists(p):
+        return fuori
+    for d in json.load(open(p, encoding='utf-8')):
+        if d.get('sigla') and d.get('vale_da') in ordine:
+            for c in ordine[ordine.index(d['vale_da']):]:
+                fuori[c] |= set(d['sigla'])
+    return fuori
 
 def tondo(expan):
     e = re.sub(r'<ex>(.*?)</ex>', r'(\1)', expan)
@@ -23,6 +38,7 @@ def genera(src, T):
     ab = {re.sub(r'<am>(.*?)</am>', r'\1', k): tondo(v['expan']) for k, v in ab_raw.items()}
     ab = dict(sorted(ab.items(), key=lambda x: -len(x[0])))
     testa = open(f'{src}/norma/{T}-md-testa.md', encoding='utf-8').read()
+    resta = sigla_conservati(src, T, st['ordine'])
 
     # un paragrafo per ogni div di primo livello: si apre quando non ce n'e altro aperto
     apre = {}
@@ -46,7 +62,8 @@ def genera(src, T):
             rich = righe.pop()[10:-1].strip()
         pezzi = ''
         for i, r in enumerate(righe):
-            for k, v in ab.items(): r = r.replace(k, v)
+            for k, v in ab.items():
+                if k not in resta[nome]: r = r.replace(k, v)
             ultima = i == len(righe) - 1
             if r.endswith('='):
                 pezzi += r + ('' if ultima else '/')

@@ -2,15 +2,22 @@
 """Genera il TEI diplomatico dalle sorgenti.
 Sorgenti:  carte/<T>/*.txt · norma/abbreviazioni.json · norma/<T>-struttura.json
            decisioni/<T>/*.json · norma/<T>-teiHeader.xml (testa e coda, prosa)
+Il siglum che la decisione di regime R1 conserva si codifica abbr senza expan.
 Il TEI non si modifica a mano: si modifica la sorgente e si rigenera."""
-import json, re, sys, os, glob
+import importlib.util, json, re, sys, os, glob
+
+_sp = importlib.util.spec_from_file_location(
+    'genera_md', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'genera_md.py'))
+_gm = importlib.util.module_from_spec(_sp)
+_sp.loader.exec_module(_gm)
 
 def carica(src, T):
     ab = json.load(open(f'{src}/norma/abbreviazioni.json', encoding='utf-8'))
     st = json.load(open(f'{src}/norma/{T}-struttura.json', encoding='utf-8'))
     dec = {}
     for p in glob.glob(f'{src}/decisioni/{T}/*.json'):
-        dec[os.path.basename(p)[:-5]] = json.load(open(p, encoding='utf-8'))
+        if os.path.basename(p) != 'regime.json':
+            dec[os.path.basename(p)[:-5]] = json.load(open(p, encoding='utf-8'))
     return ab, st, dec
 
 def piano(ab):
@@ -25,14 +32,15 @@ def piano(ab):
 # vergata non e nelle carte, percio il luogo porta expan senza abbr
 SCIOLTO = re.compile(r"(?<![\w<>/])(\w*)\((\w+)\)(\w*)")
 
-def riga_tei(r, ab):
+def riga_tei(r, ab, resta=()):
     for chiave, markup in ab.items():
-        r = r.replace(chiave, markup)
+        r = r.replace(chiave, f'<abbr>{chiave}</abbr>' if chiave in resta else markup)
     return SCIOLTO.sub(lambda m: f'<expan>{m.group(1)}<ex>{m.group(2)}</ex>{m.group(3)}</expan>', r)
 
 def genera(src, T, nome_pb):
     ab_raw, st, dec = carica(src, T)
     ab = piano(ab_raw)
+    resta = _gm.sigla_conservati(src, T, st['ordine'])
     testa, coda = open(f'{src}/norma/{T}-teiHeader.xml', encoding='utf-8').read().split('<!--CORPO-->')
     fuori = [testa.rstrip('\n')]
     aperti = []
@@ -60,7 +68,7 @@ def genera(src, T, nome_pb):
             fine = blocchi[i+1][0] if i+1 < len(blocchi) else len(righe)
             pezzi = []
             for j in range(inizio, fine):
-                r = riga_tei(righe[j], ab)
+                r = riga_tei(righe[j], ab, resta[nome])
                 d = dec.get(nome)
                 voci = d if isinstance(d, list) else [d] if d else []
                 note = sorted((x for x in voci if 'dopo_parola' in x and x['riga'] == j+1),

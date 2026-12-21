@@ -3,6 +3,10 @@
   "id": "R1",
   "data": "2026-12-21",
   "decisione": "Lo scioglimento: si scioglie la contrazione, si conserva il siglum. La parola a cui mancano lettere interne si scioglie fra parentesi tonde al livello A (P(ad)ri, P(ad)re, Pal(er)mo, Sig(no)re); il segno convenzionale che sta per sé si conserva (S.), anche dove le due forme stanno nella stessa riga.",
+  "vale_da": "005v",
+  "sigla": [
+   "S."
+  ],
   "motivazione": "Le quattro passate cieche del livello A del lotto 2, su due modelli, sciolgono fra parentesi la contrazione e non il siglum: la regola rende esplicita la distinzione che le passate applicano. Il lotto 1 non porta parentesi e resta com'è; la differenza è dichiarata in docs/PARAMETRI.md.",
   "esempi": [
    "c. 9v r. 10: dell'ordine del P(ad)re S. Bene=",
