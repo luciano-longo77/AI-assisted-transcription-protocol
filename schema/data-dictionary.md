@@ -2,6 +2,8 @@
 
 Il log registra **ogni intervento** dell'editore sull'output di un modello; il foglio COPERTURA fornisce i **denominatori**; PARAMETRI dichiara le soglie; NORME_EMERGENTI astrae le regole; LISTE contiene i vocabolari controllati.
 
+**Dove stanno i dati.** I fogli descritti qui sono quelli di `data/LOG_editoriale_AI.xlsx`, che è **fermo al lotto 1**, con l'unità 7 sotto Prompt A v1.7: `scripts/log_da_xlsx.py` ne rigenera e ne verifica le viste in `log/A31/storico/`. Dal lotto 2 il log sta nei csv di `log/A31/`, con gli stessi 14 campi di `LOG_ERRORI`; i vocabolari controllati stanno in `data/LISTE.csv`, i parametri correnti in `data/PARAMETRI.csv` e in [`docs/PARAMETRI.md`](../docs/PARAMETRI.md).
+
 ---
 
 ## Indice
@@ -33,7 +35,7 @@ Il log registra **ogni intervento** dell'editore sull'output di un modello; il f
 | 10 | AZIONE_UMANA | Tipo di intervento | menu |
 | 11 | DECISIONE_EDITORIALE | Norma generale che emerge | testo |
 | 12 | ESITO | stabilizzato / ricorrente / non_delegabile | menu |
-| 13 | MODELLO | Modello che ha prodotto FORMA_AI | menu: Gemini, Claude |
+| 13 | MODELLO | Fonte che ha prodotto FORMA_AI | menu: Gemini, Claude, Primaria |
 | 14 | NOTE | Annotazioni libere | testo |
 
 **`SEGMENTO` e `LUOGO` non sono la stessa cosa.** `SEGMENTO` dice *quale unità* si stava lavorando; `LUOGO` dice *dove*, dentro l'unità, cade l'intervento. Senza il secondo la deduplica fra modelli è impossibile, perché due righe che correggono lo stesso punto non si distinguono da due righe che correggono punti diversi con la stessa forma.
@@ -58,6 +60,19 @@ che al livello B si misura adesso sono i luoghi che la norma dichiara di non dec
 [`scripts/metriche.py`](../scripts/metriche.py); la ragione per cui i due numeri non si confrontano è in
 [`docs/PARAMETRI.md`](../docs/PARAMETRI.md), sezione *Metrica*.
 
+**Precisazione del 2026-12-21: le passate cieche del livello B passano di qui.** Il lotto 2 ha misurato
+anche i modelli al livello B, con quattro passate cieche sotto Prompt B v2.5. Le loro righe, in
+`log/A31/B-lotto-2.csv`, le ricava `log_dal_diff.py --livello B` dal confronto fra le passate e il testo
+B convalidato, `carte/A31/livello-B/B-validato-20-facciate.md`. Al livello B `LUOGO` è la carta.
+
+**La convalida per eccezioni.** Dal lotto 2 la classe proposta dallo script la conferma l'editore su un
+foglio preparato da [`scripts/convalida.py`](../scripts/convalida.py), uno per livello
+(`log/A31/convalida-lotto-2.xlsx`, `log/A31/convalida-lotto-2-B.xlsx`). Il foglio ha un punto per riga,
+cioè un intervento distinto con gli eventi che lo compongono, e porta due campi con vocabolario proprio:
+`MODALITA` (`verificato dall'editore`, `accettato in blocco`), che dice se il punto è stato guardato uno
+per uno, e `NON_DELEGABILE` (`sì`, `no`). `convalida.py applica` riporta nei csv la classe confermata e
+la modalità, e `convalida.py verifica` controlla che csv e foglio coincidano.
+
 ## Foglio `COPERTURA` (denominatore)
 TESTIMONE · UNITA · CARTE · PAROLE · DATA · MODELLO · NOTE — una riga per ogni unità processata.
 
@@ -67,9 +82,9 @@ TESTIMONE · UNITA · CARTE · PAROLE · DATA · MODELLO · NOTE — una riga pe
 - **Unità** = immagine (coppia di facciate affacciate); misura per facciata
 - **K (loop)** = 3 ripetizioni per modello — valore dichiarato del protocollo
 - **K applicato** = passate effettivamente eseguite, se diverse dal K dichiarato; lo scostamento è motivato in [`docs/PARAMETRI.md`](../docs/PARAMETRI.md)
-- Modelli = Gemini; Claude · Protocollo = v1.2 · Decodifica = deterministica ove possibile
-- **Skill** = versioni dei prompt con cui l'applicazione corrente è stata eseguita (pilota di novembre: Prompt A v1.4; Prompt B v2.1)
-- **Skill (correnti nel repo)** = versioni pubblicate dopo le correzioni emerse dal pilota: Prompt A v1.5; Prompt B v2.2
+- Modelli = Gemini; Claude · Protocollo = v1.2 nel foglio del lotto 1, v1.3 dal lotto 2 · Decodifica = deterministica ove possibile
+- **Skill** = versioni dei prompt con cui l'applicazione è stata eseguita (pilota di novembre: Prompt A v1.4; Prompt B v2.1; lotto 2: Prompt A v1.9; Prompt B v2.5)
+- **Skill (correnti nel repo)** = versioni pubblicate dopo le correzioni emerse dall'applicazione; al 2026-12-21 Prompt A v1.9 e Prompt B v2.6, in `data/PARAMETRI.csv`
 - **Applicazione**, **Modello Claude (versione)**, **Modello Gemini (versione)**, **Nota al testo**, **Sessioni** = dichiarazione d'ambiente prescritta dalla garanzia V1, da compilare all'avvio dell'applicazione
 
 ## Foglio `NORME_EMERGENTI`
@@ -86,7 +101,11 @@ abbreviazione_non_riconosciuta, abbreviazione_espansione_errata, grafia_errata, 
 
 **ESITO:** stabilizzato, ricorrente, non_delegabile
 
-**MODELLO:** Gemini, Claude
+**MODELLO:** Gemini, Claude, Primaria (la sessione a contesto esteso, fonte del livello A dal lotto 2)
+
+**MODALITA** (fogli di convalida): verificato dall'editore, accettato in blocco
+
+**NON_DELEGABILE** (fogli di convalida): sì, no
 
 ## Metrica
 Densità di intervento **D = interventi ÷ (parole/1000)**, calcolata sul totale, per classe TIPO_ERRORE e per modello.

@@ -6,7 +6,7 @@
 <summary><b>Regime di trascrizione e convenzioni</b></summary>
 
 Livello B (testo di lettura), frontespizio–c. 10r, dal diplomatico validato. Testo validato dall'editore.
-Il regime e la sua provenienza sono dichiarati nell'`editorialDecl` di `../../tei/A31_interpretativa.xml`; decisioni di lettura, apparato e confronto fra i modelli in [`A31_note-editoriali.md`](A31_note-editoriali.md).
+Il regime e la sua provenienza sono dichiarati nell'`editorialDecl` di `../../tei/A31_interpretativa.xml`; decisioni di lettura, apparato e confronto fra i modelli in [`A31_note-editoriali.md`](../../../data/trascrizioni/A31_note-editoriali.md).
 
 Convenzioni: `/ **(c. Nr)**` = cambio di carta, con il testo a seguire. Il cambio di riga del manoscritto **non si riporta**: il testo di lettura non ha le righe della pagina. Il richiamo (*custos*) **cade sempre**; dove la carta seguente riprende dal compimento di una parola spezzata, la parola è ricomposta e collocata nella carta in cui comincia. `[...]` = lacuna, non integrata.
 

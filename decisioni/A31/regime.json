@@ -43,6 +43,11 @@
   "esempi": [
    "c. 9v r. 16: 1555. sotto → B: 1555. Sotto (punto del testimone conservato)"
   ],
-  "fonte": "CHANGELOG 0.20.0, Deciso"
+  "fonte": "CHANGELOG 0.20.0, Deciso",
+  "revisione": {
+   "data": "2026-12-21",
+   "nota": "Con la 0.21.0 la decisione sui numeri di c. 9v e c. 10r è stata rivista sull'immagine, sul periodo intero: dopo 1555 resta il punto fermo, perché il periodo cambia soggetto (1555. Sotto); dopo 1576 e dopo 42 va la virgola, perché il periodo prosegue a c. 10v con la principale «Venne à fondare» (1576, essendo; 42,). La motivazione qui sopra, che teneva il punto anche dopo 1576, resta come fu scritta.",
+   "fonte": "CHANGELOG 0.21.0, Deciso; carte/A31/livello-B/B-lotto-2-da-convalidare.md"
+  }
  }
 ]

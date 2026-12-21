@@ -28,7 +28,8 @@ Il documento fa due cose diverse, e conviene saperlo prima di leggerlo.
 | come si misura: densità di intervento, soglia, finestra, criterio di stabilizzazione | [§ 3, *Metrica*](Protocollo_v1.3.md#metrica-e-criterio-di-stabilizzazione) |
 | i quattordici campi del log, e perché due di essi reggono la metrica | [§ 3, *Componenti*](Protocollo_v1.3.md#componenti) |
 | a che punto è il lavoro su ciascun testimone | [§ 4](Protocollo_v1.3.md#4-il-perimetro-sperimentale-i-testimoni-e-il-loro-stato) |
-| che cosa ci si aspettava, e che cosa è venuto fuori | [§ 5](Protocollo_v1.3.md#5-ipotesi-da-verificare-sui-campioni) |
+| che cosa ci si aspettava, e che cosa è venuto fuori | [§ 5](Protocollo_v1.3.md#5-ipotesi-da-verificare-sui-campioni), con gli esiti del lotto 1 |
+| gli esiti dopo il lotto 1, dal lotto 2 in poi | [`../docs/PARAMETRI.md`](../docs/PARAMETRI.md#stato-operativo), *Stato operativo*: il testo di una versione del protocollo non si modifica, e gli esiti successivi si registrano lì |
 | perché serve un modello addestrato e non un LLM per il livello A | [§ 7](Protocollo_v1.3.md#7-llm-e-htr-due-livelli-diversi-del-processo-editoriale) |
 
 ## Valori dichiarati a priori

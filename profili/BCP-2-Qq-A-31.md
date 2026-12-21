@@ -3,7 +3,7 @@
 **Testimone:** Biblioteca Comunale di Palermo, 2 Qq A 31 · *Vita della venerabil madre suor Benedetta Riggio*, di suor Francesca Benedetta Corvino.
 **Tratto attestato in questo profilo:** frontespizio–c. 10r (20 facciate, 11 unità digitali, 1952 parole del diplomatico), esiti validati dall'editore sull'originale. Sono i due lotti chiusi: il lotto 1, frontespizio–c. 5r (10 facciate, 941 parole), e il lotto 2, cc. 5v–10r (10 facciate, 1011 parole). Dove serve, i conteggi danno i due lotti separati.
 **Confine deliberato:** il profilo non contiene nulla che venga dalla c. 10v in poi, nemmeno di già validato. È il terzo input dei prompt del lotto 3: ciò che il lotto 3 deve misurare non può stare qui, o la misura prova se stessa.
-**Aggiornato al:** 2026-12-21, alla chiusura del lotto 2 · **Norma di riferimento:** protocollo v1.3, *Nota al testo* 1.0, decisioni di regime in `decisioni/A31/regime.json`. Il lotto 1 è stato trascritto sotto Prompt A v1.4 (frontespizio–c. 3r) e v1.5 (cc. 3v–5r), livello B sotto Prompt B v2.3; il lotto 2 sotto Prompt A v1.9 e Prompt B v2.5.
+**Aggiornato al:** 2026-12-21, alla chiusura del lotto 2 · **Norma di riferimento:** protocollo v1.3, *Nota al testo* 1.0, decisioni di regime in `decisioni/A31/regime.json`. Il lotto 1 è stato trascritto sotto Prompt A v1.4 (frontespizio–c. 3r) e v1.5 (cc. 3v–5r), livello B sotto Prompt B v2.1 (frontespizio–c. 3r) e v2.2 (cc. 3v–5r); il lotto 2 sotto Prompt A v1.9 e Prompt B v2.5.
 **Provenienza dei dati:** ogni conteggio si ricava dalle carte di `carte/A31/` e dal testo B convalidato; le parole spezzate a fine riga si contano una volta, i richiami no.
 
 ---

@@ -11,13 +11,14 @@ Documento di supporto alle trascrizioni `A31_diplomatica.md` (livello A) e `A31_
 - [Apparato del livello A](#apparato-del-livello-a)
 - [Regime editoriale del livello B](#regime-editoriale-del-livello-b)
 - [Registro delle decisioni di lettura (N7, N8, N9)](#registro-delle-decisioni-di-lettura-n7-n8-n9)
+- [Lotto 2: le decisioni dell'editore](#lotto-2-le-decisioni-delleditore)
 - [Confronto dei modelli e non-determinismo (V7)](#confronto-dei-modelli-e-non-determinismo-v7)
 
 ---
 
 ## Provenienza e versioni
 
-Nuova applicazione del protocollo **v1.2**, contatori di densità ripartiti da zero (la prima applicazione è in `Archive/`).
+Nuova applicazione del protocollo **v1.2** per il lotto 1 e **v1.3** per il lotto 2, contatori di densità ripartiti da zero (la prima applicazione è in `Archive/`).
 
 | | |
 |---|---|
@@ -26,7 +27,11 @@ Nuova applicazione del protocollo **v1.2**, contatori di densità ripartiti da z
 | Livello A, unità 7 | **Prompt A v1.7**, sessione del 2026-12-05 |
 | Livello B, unità 1-4 | **Prompt B v2.1**, regime della *Nota al testo* **1.0**, sessione del 2026-11-17 |
 | Livello B, unità 5-6 | **Prompt B v2.2**, stesso regime, sessioni del 2026-12-04 e del 2026-12-05 |
-| Livello B, unità 7 | **non eseguito.** Rinviato alla chiusura del tratto, da svolgere in una sola passata per fonte su tutte le unità arretrate |
+| Livello B, unità 7 | **non eseguito.** Rinviato alla chiusura del tratto, da svolgere in una sola passata per fonte su tutte le unità arretrate; eseguito poi con il lotto 2, righe seguenti |
+| Livello A, lotto 2 (unità 7-11, cc. 5v-10r) | **Prompt A v1.9**; le cc. 5v-6r ritrascritte, e le righe A-055…A-071 sotto v1.7 restano nello storico, fuori dalla misura |
+| Livello B, lotto 2 | quattro passate cieche sotto **Prompt B v2.5**, due per modello, sulle dieci facciate; il testo dell'edizione è generato da `scripts/normalizza.py` e coincide con il testo B convalidato dall'editore il 2026-12-21 |
+| Fonti, lotto 2 | livello A: Claude cieco (K = 2), Gemini cieco (K = 2), sessione primaria (K = 1); livello B: le quattro passate cieche |
+| Modelli, lotto 2 | per Gemini si registra la sola famiglia, `gemini`, perché la versione non si può fissare dall'utente |
 | Modelli, unità 1-4 | **Claude** `claude-opus-4-8` (Opus 4.8), passate in contesti indipendenti (sub-agenti), e **Gemini** Hydrogen Thinking |
 | Modelli, unità 5-6 | **Claude** Opus 5 e **Gemini** Hydrogen Thinking, passate in chat indipendenti |
 | Modelli, unità 7 | gli stessi dell'unità 6 |
@@ -34,7 +39,7 @@ Nuova applicazione del protocollo **v1.2**, contatori di densità ripartiti da z
 | Fonti, unità 7 | le stesse tre |
 | Loop | **K = 2** (pilota), scostamento tracciato dal K = 3 dichiarato |
 
-Le versioni qui indicate sono quelle **con cui ciascun tratto è stato prodotto**. Le correzioni emerse dalle prime quattro unità — R6 sul confine di carta (**Prompt A v1.5**) e trattamento del richiamo al livello B (**Prompt B v2.2**) — valgono dall'unità 5. Non azzerano i contatori: la *Nota al testo* 1.0 e le nove classi non sono cambiate, quindi le unità restano comparabili dentro la stessa finestra di misura. La dichiarazione d'ambiente completa, prescritta dalla garanzia V1, è nel foglio PARAMETRI di `../LOG_editoriale_AI.xlsx`.
+Le versioni qui indicate sono quelle **con cui ciascun tratto è stato prodotto**. Le correzioni emerse dalle prime quattro unità — R6 sul confine di carta (**Prompt A v1.5**) e trattamento del richiamo al livello B (**Prompt B v2.2**) — valgono dall'unità 5. Non azzerano i contatori: la *Nota al testo* 1.0 e le nove classi non sono cambiate, quindi le unità restano comparabili dentro la stessa finestra di misura. La dichiarazione d'ambiente completa, prescritta dalla garanzia V1, è nel foglio PARAMETRI di `../LOG_editoriale_AI.xlsx` per il lotto 1, e in `../PARAMETRI.csv` e `../../docs/PARAMETRI.md` dal lotto 2. I prompt del lotto 2 sono cambiati a lotto aperto, v1.8/v2.4 il 12 dicembre e v1.9/v2.5 il 13, e il lotto è dichiarato eseguito sotto v1.9 e v2.5 (decisione D2 dell'editore, 2026-12-19).
 
 ## Esiti validati, unità per unità
 
@@ -60,6 +65,8 @@ Unità 5, fissate sull'originale: **`osserua(n)za`** (titulus sopra la vocale, n
 Unità 6, fissate sull'originale: **`Ignatio`** con *I*, non `Ygnatio` · **`Colleggio`** con geminata · **`perficione`** con ‑ci‑, non `perfetione` né `perfezione`: forma del testimone, come `segne` · **`fuor delli primi`**, non `furo` · **`le parenti`** con articolo femminile · **`à fondare, Colleggio`** con la virgola fra verbo e oggetto, anomala e conservata · **`la Beata Vergine`** e **`la uita`** minuscoli dopo virgola · **`un'altra`** con l'elisione vergata · **`essa compagnia`** minuscolo accanto a `Compagnia di Gesù` maiuscolo nella stessa unità.
 
 Unità 7, fissate sull'originale: **`sì ben`** e **`Fù delle prime`** con la maiuscola dopo il punto di `Santità.`, due luoghi in cui tutte e cinque le passate sbagliavano · **`dà Dio`** · **`da tutte`**, non `di` · **`perfettione;`** col punto e virgola · **`l'exercitij`** con la *x*, latinismo grafico come `exortattioni` · **`minarse`** con ‑se, forma del testimone che il livello B non potrà regolarizzare perché cambierebbe la morfologia · **`mortificattione`** e **`ammirattione`** con le geminate · **`mà pregò`** · **`acciochè`** con l'accento grave · richiamo **`Bene=`** col segno di continuazione.
+
+**Lotto 2, cc. 5v-10r.** Dal lotto 2 la validazione si conduce sulla matrice di collazione, e non annotando una passata: l'esito non si attribuisce a una fonte. L'editore valida il testo sull'originale, poi convalida per eccezioni la classe di ogni punto in cui una fonte se ne scosta. Al livello A i punti sono 156 (245 eventi), 86 verificati uno per uno e 70 accettati in blocco; al livello B 70 (118 eventi), 15 verificati e 55 accettati in blocco. Il testo B di riferimento è stato deciso sull'immagine in 21 luoghi (`../../carte/A31/livello-B/B-lotto-2-da-convalidare.md`), quattro dei quali hanno cambiato il riferimento: «ritirò», «1555. Sotto», «1576, essendo», «42,». Le decisioni sono nella sezione *Lotto 2: le decisioni dell'editore*.
 
 ## Apparato del livello A
 
@@ -87,11 +94,15 @@ Quando la parola risulta scritta **due volte** — nel richiamo e nel corpo dell
 
 ## Registro delle decisioni di lettura (N7, N8, N9)
 
-Delle nove classi, sette si **rigenerano** dal diplomatico applicando la Nota: chi ha i due testi può rifarle e
+Delle nove classi, sei si **rigenerano** dal diplomatico applicando la Nota, `N1` (abbreviazioni), `N2` (u/v, i/j),
+`N3` (*h* etimologica), `N4` (nessi latinizzanti), `N5` (`et`) e `N6` (accenti): chi ha i due testi può rifarle e
 controllarle, e non si registrano. Tre no. `N7` (unione e separazione), `N8` (maiuscole di istituzioni e toponimi) e
 `N9` (punteggiatura nei luoghi in cui il segno decide il senso) comportano una decisione di **lettura**, non di
 grafia, e dal testo normalizzato non si risale a ciò che l'editore ha deciso: si registrano qui una per una, perché
 altrimenti sparirebbero. È il criterio di reversibilità applicato all'apparato — si scrive ciò che non è rigenerabile.
+
+Nel lotto 2 anche `N6` richiede quattro decisioni di lettura, dove l'accento distingue due parole e la forma
+vergata non basta a scegliere: `si` → *sì* (c. 5v), `ne` → *né* e `se` → *sé* (c. 6v), `ritiro` → *ritirò* (c. 8r).
 
 Le voci segnate *(verifica documentaria)* sono le **sole che restino aperte**: identificare un'istituzione o un
 toponimo richiede riscontri fuori dal testo. Tutte le altre sono decise, e il diplomatico le documenta.
@@ -114,6 +125,29 @@ toponimo richiede riscontri fuori dal testo. Tutte le altre sono decise, e il di
 - **N8 · c. 5r** — `Colleggio e Casa` → **colleggio e casa**: nomi comuni di istituzione non individuata, per elenco esplicito della Nota.
 - **N9 · c. 4v** — `santo Ignazio capo e fondatore` → **`santo Ignazio, capo e fondatore`**: virgola introdotta davanti all'apposizione, assente nel testimone, accolta in validazione.
 - **N9 · cc. 3r–3v** — `e fu la prima abbadessa.` → **`e fu la prima abbadessa` / (c. 3v) `triennale.`**: il punto chiudeva una frase che proseguiva sulla carta seguente con il suo aggettivo.
+
+**Dal lotto 2 le decisioni di lettura stanno in `decisioni/A31/`**, un file per carta, ancorate alla riga e alla parola, e l'edizione le applica nella generazione. Sono 59 in 17 carte: 33 di maiuscola (N8), 22 di punteggiatura (N9), 4 di accento (N6). Ciascuna porta la classe e una nota che dice che cosa il motore renderebbe senza di lei. Alla prima stesura erano 67; ne sono state tolte 8, che il motore rende già da sé quando le altre sono al loro posto. L'elenco qui sopra resta il registro del lotto 1.
+
+## Lotto 2: le decisioni dell'editore
+
+Le decisioni prese sul lotto 2, cc. 5v-10r, che cambiano la lettura del testo o il modo di trascriverlo. Le quattro decisioni di regime stanno in `decisioni/A31/regime.json`, ciascuna con data, motivazione, esempi e fonte.
+
+**Lo scioglimento e il siglum (R1).** Al livello A le quattro passate cieche del lotto 2, su due modelli, sciolgono fra parentesi tonde la parola a cui mancano lettere interne, mentre le dieci facciate del lotto 1 non portano nessuna parentesi. L'editore ne fa la regola del lotto: si scioglie la contrazione, `P(ad)re`, `P(ad)ri`, `Pal(er)mo`, `Sig(no)re`, e si conserva il siglum, il segno convenzionale che sta per sé, `S.`, anche dove le due forme stanno nella stessa riga (c. 9v r. 10: `dell'ordine del P(ad)re S. Bene=`). Il lotto 1 resta com'è, e la differenza è dichiarata. Le conseguenze sui prodotti sono tre. Le carte del lotto 2 portano la forma sciolta, e la forma vergata di quelle abbreviazioni non è nel repository; nel TEI diplomatico gli scioglimenti sono `expan` con `ex`, senza `abbr`. Al livello B la Nota al testo vale invariata, e N1 dà *padre*, *padri*, *Palermo*, *Signore* e *san* davanti al nome del santo. Il siglum delle cc. 5v-10r resta `S.` anche nella diplomatica, per decisione dell'editore del 2026-12-21: il markdown e il TEI diplomatico lo rendono come sta nelle carte, mentre quelli del lotto 1 continuano a scioglierlo. Sul piano della misura lo scioglimento fra tonde è un intervento sistematico nuovo: per questo il lotto 2 si chiude come lotto di ricalibrazione, e il confronto con il lotto 1 si fa per classe, escluso lo scioglimento (decisione D1, 2026-12-19).
+
+**Il richiamo (R2 e R3).** Il segno `=` dentro il richiamo appartiene al richiamo: al livello A si trascrive nella forma vergata, `<richiamo: Bene=>`, e al livello B cade con il richiamo. Della parola vergata due volte, nel richiamo e in testa alla carta seguente, il livello B tiene quella del corpo scritto, e il marcatore di carta la precede: *Esaudilla Dio* `/ (c. 6v)` *benedetto*. Il Prompt B v2.5 stampava in quel luogo *Exaudilla Dio* `/ (c. 6v)` *Benedetto*, contro N4 e N8, e le passate copiavano l'esempio; la v2.6 lo corregge.
+
+**La punteggiatura nella collazione (R4).** Fra i modelli la divergenza del livello B è quasi tutta punteggiatura, e N9 è la sola classe per cui il Prompt B dà soltanto un criterio. La collazione applica perciò il criterio N9 della Nota al testo, che nessuna maggioranza di fonti sostituisce: i 49 luoghi in cui Claude aggiunge virgole di struttura restano fuori, e i punti fermi del testimone restano punti fermi dove il periodo si chiude.
+
+**ritirò (c. 8r r. 4).** Il diplomatico ha `si ritiro in camera sola`, senza accento, contro `pigliò`, `pregò`, `recusò`, `auuisò`, `andò`, `testò`, `leuò`, `ritrouò` accentati nello stesso lotto. Il riferimento del livello B portava *ritiro*; Claude e Gemini, concordi, *ritirò*. L'editore accoglie *ritirò*, passato remoto accentato per N6 come gli altri della mano. La scelta è una decisione di lettura, `decisioni/A31/008r.json`, che vale per quel luogo solo: una voce del lessico varrebbe per ogni occorrenza di `ritiro`, e il lessico è congelato per tutto il lotto 3.
+
+**Iuenale (c. 5v).** Il nome del gesuita, «il padre Iuenale Botero», è attestato così in tutte e cinque le passate del livello A. Al livello B tre passate su quattro lo rendono *Iuvenale*, emendando verso il latino *Iuvenalis*; solo la prima passata di Claude si ferma e lo segnala come non delegabile. L'editore conserva *Iuenale*: il nome resta come nel manoscritto, e *Iuvenale* è un'integrazione. Nella convalida del livello B i due punti passano da `grafia_errata` a `normalizzazione_indebita`. Con un consenso a maggioranza la forma integrata sarebbe entrata nel testo tre a uno.
+
+**1555, 1576 e 42 (cc. 9v-10r).** I tre luoghi chiudono un numero con il punto, e le passate del livello B, concordi, li rendono con la virgola. L'editore li decide sul periodo intero.
+- `1555. sotto` (c. 9v r. 16): resta il punto fermo, *1555. Sotto*, perché lì il periodo cambia soggetto, e la maiuscola segue per N8.
+- `1576. essendo` (c. 10r r. 17): *1576, essendo*. Il periodo prosegue a c. 10v con la principale «Venne à fondare», e il punto è quello della cifra; la decisione del 2026-12-14, che lo teneva punto fermo, è rivista. La data stessa è fissata per via interna: la sessione primaria leggeva `1556`, le quattro cieche `1576`, e la c. 10v dice che Benedetta entrò al Riglione a ventuno anni e vi stette altri ventuno; con la professione del 1555 e i quarantadue anni della riga la data è 1576.
+- `anni 42.` (c. 10r, ultima riga prima del richiamo `hauen=`): *42,*, per la stessa ragione.
+
+**Le decisioni di lettura.** Dove il testo B convalidato decide ciò che le nove classi non decidono da sole, la decisione è scritta in `decisioni/A31/`: 59 decisioni in 17 carte. Sono queste, con le decisioni di regime, a rendere l'edizione identica al testo convalidato; la generazione si ferma su una parola o un segno di differenza.
 
 ## Confronto dei modelli e non-determinismo (V7)
 
@@ -269,3 +303,17 @@ Il rilievo va letto insieme al suo opposto, registrato all'unità 6: là la magg
 Il riscontro dell'editore ha annotato `(trascrizione: =)` su otto fine-riga, ed erano esattamente gli otto in cui la parola è spezzata. Il dato che ne esce non riguarda l'unità 7 soltanto: **il segno di a capo di questa mano è «=»**, e il profilo del testimone non lo registrava.
 
 La conseguenza immediata è sul richiamo. A fine riga il segno è sostituito dalla barra della trascrizione e dal `lb` del TEI; dentro `<richiamo: >` non c'è cambio di riga che possa sostituirlo, e il segno resta nella forma vergata: `Bene=`. **Nessuna delle quattro passate cieche lo aveva conservato** — due lo sopprimono, una lo legge come due punti, una lo stacca dalla parola — ma la lacuna è del Prompt A, che non lo prevede, non dei modelli.
+
+### Lotto 2, cc. 5v-10r
+
+**Livello A.** Cinque passate per unità: Claude e Gemini ciechi, due ciascuno, e la sessione primaria. Due passate cieche dello stesso modello, sulle dodici facciate delle unità `img012-017`, divergono in 37 luoghi per Claude e in 40 per Gemini: la coincidenza carattere per carattere delle due passate di Claude all'unità 6 era un fatto di quell'unità, non del modello. Fra i modelli ci sono diciassette luoghi di blocco, con le due passate di Claude da una parte e le due di Gemini dall'altra, sei dei quali sono lezioni vere: il secondo modello è la sola fonte che li veda. Su 124 luoghi di divergenza la sessione primaria sta sola contro le quattro cieche in 34, e dodici sono errori di lettura (`haueua` per `hauea` quattro volte, `hui` per `lui` due volte, `1556` per `1576`): il contesto esteso, che dà un vantaggio sulla norma, non ne dà sulla lettura. Lo scioglimento fra tonde sta nelle sole passate cieche, nove scioglimenti a passata; la primaria non ne porta.
+
+| fonte | passate | CER | WER | D | intoccabili conservate |
+|---|---|---|---|---|---|
+| Gemini | 2 | 1,08% | 5,19% | 76,7 | 18 su 22 |
+| Claude | 2 | 1,16% | 5,98% | 64,4 | 12 su 22 |
+| primaria | 1 | 0,90% | 4,25% | 38,8 | 11 su 11 |
+
+Gemini legge meglio di Claude per caratteri e per parole, e lascia più lavoro all'editore: CER e WER contano quanto la fonte ha letto male, D quanto lavoro editoriale resta. Nessuna fonte ammoderna di sua iniziativa. Rispetto al lotto 1, per classe e per modello, le maiuscole di Claude scendono da 21,7 a 5,7, unico punto in cui il profilo del testimone ha prodotto l'effetto atteso; gli accenti di Claude salgono da 3,1 a 24,6, per la passata che non ha trascritto nessun accento grave; per Gemini salgono tutte le classi principali.
+
+**Livello B.** Quattro passate cieche sotto Prompt B v2.5. Le due passate dello stesso modello divergono in 5 luoghi per Gemini e in 16 per Claude, contro i 37 e 40 del livello A: l'instabilità del loop sta nella lettura dell'immagine, e al livello B, che legge un testo, `K = 2` misura quasi niente. Fra i modelli gli incroci danno da 51 a 59 luoghi, da 43 a 49 di sola punteggiatura; sulle altre classi i due modelli concordano quasi dappertutto. D sulle passate cieche vale 61,4 per Claude e 8,9 per Gemini, e la sola classe ricorrente è `punteggiatura_errata`, per le virgole di struttura che Claude aggiunge. Il caso *Iuenale*, emendato in *Iuvenale* da tre passate su quattro, mostra perché il consenso a maggioranza resta escluso.

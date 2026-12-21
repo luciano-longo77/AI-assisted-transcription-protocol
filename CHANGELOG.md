@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.22.2-documenti · 2026-12-21](#0222-documenti---2026-12-21)
 - [0.22.1-testate · 2026-12-21](#0221-testate---2026-12-21)
 - [0.22.0-da-fare-del-lotto-2 · 2026-12-21](#0220-da-fare-del-lotto-2---2026-12-21)
 - [0.21.0-chiusura-lotto-2 · 2026-12-21](#0210-chiusura-lotto-2---2026-12-21)
@@ -32,6 +33,45 @@
 - [0.3.0-protocolloA · 2026-08-25](#030-protocolloa---2026-08-25)
 - [0.2.0-rodaggio · 2026-08-25](#020-rodaggio---2026-08-25)
 - [0.1.0-setup · 2026-08](#010-setup---2026-08)
+
+---
+## [0.22.2-documenti] - 2026-12-21
+Svuota il «Da fare» di 0.22.1 e porta allo stato del repository i documenti rimasti indietro: lotto 2 chiuso, protocollo v1.3, Prompt A v1.9, Prompt B v2.6.
+
+### Corretto
+- **Il siglum `S.` delle cc. 5v-10r resta `S.` nella diplomatica (commit d8e0e7e).** È il «Da fare» di 0.22.1: `genera_md.py` scioglieva `S(an)` su tutte le carte, contro R1. Ora R1 porta come dato da quale carta vale, `vale_da: 005v`, e quali segni conserva, `sigla: ["S."]`. `genera_md.py` e `genera.py` lo leggono: dalla c. 5v il markdown scrive `S.` e il TEI diplomatico lo codifica `abbr` senza `expan`, mentre nel lotto 1 il siglum continua a sciogliersi. `valida_sorgenti.py` controlla che `vale_da` sia una carta dell'ordine, che `sigla` sia una lista di forme e che i due campi stiano insieme. I test nuovi coprono la carta prima e dopo `vale_da`, il regime assente e il repository.
+- **R4, `decisioni/A31/regime.json`: un campo `revisione` datato 2026-12-21.** La motivazione di R4 diceva che i punti dopo `1555` e `1576` restano. Con la 0.21.0 la decisione è stata rivista sull'immagine, sul periodo intero: dopo `1555` resta il punto, dopo `1576` e dopo `42` va la virgola. La motivazione resta come fu scritta, e la revisione la affianca.
+- **`norma/A31-teiHeader-B.xml`: `<normalization method="markup">` nell'`editorialDecl`,** con il rinvio alla *Nota al testo* e alle nove classi nel loro ordine di applicazione. TEI non ammette nello stesso `editorialDecl` paragrafi e parti, e le cinque dichiarazioni sono ora distribuite, senza cambiarne il testo, fra `normalization`, `hyphenation` (confine di carta e richiamo) e `interpretation` (decisioni di lettura). Il TEI interpretativo è rigenerato ed è valido contro `tei_all`.
+- **`carte/A31/livello-B/B-validato-20-facciate.md`, riga 9:** il rinvio alle note editoriali puntava a un file inesistente nella stessa cartella; ora punta a `data/trascrizioni/A31_note-editoriali.md`.
+- **`norma/A31-md-testa-B.md`: l'indice puntava a un'ancora inesistente.** Il titolo dell'interpretativa usa il trattino semplice, «frontespizio-c. 10r», e l'ancora è `#testo-frontespizio-c-10r`; il rinvio portava quella della diplomatica, che usa il trattino lungo. `A31_interpretativa.md` è rigenerato.
+- **Il profilo del testimone** dava il livello B del lotto 1 sotto Prompt B v2.3: era v2.1 per il frontespizio e le cc. 1r-3r, v2.2 per le cc. 3v-5r.
+- **`examples/log_esempio.csv`** era nel formato a 12 campi, senza `LUOGO` e `N_INTERVENTI`. Ora porta le stesse otto righe reali del pilota, prese da `log/A31/storico/LOG_ERRORI.csv`, con i 14 campi.
+
+### Cambiato
+- **`README.md`.**
+  - Le etichette di versione e i parametri dichiarano Prompt A v1.9, Prompt B v2.6 e protocollo v1.3.
+  - Il passo 2 del giro dava come esempio 172 luoghi delle cc. 6v-14r ridotti a 48 decisioni, «perché una lezione vale se è sostenuta da entrambi i modelli», contro il protocollo. Ora dà il criterio vero (la collazione tiene le sole divergenze, decide l'editore sull'originale, nessuna lezione entra per voto o per accordo fra i modelli) e i dati del lotto 2: 124 luoghi di divergenza al livello A; 245 eventi e 156 punti distinti nel log A; 118 eventi e 70 punti nel log B; 21 luoghi del testo B decisi sull'immagine.
+  - Il passo 6 descrive il livello B generato da `normalizza.py`, e il passo 7 il log ricavato dal confronto e la convalida per eccezioni, dove diceva che il log si compila a mano.
+  - La fase 2 dichiara che quattro dei suoi cambiamenti sono già in opera dal lotto 2.
+  - La struttura aggiunge `skills/`, `ground-truth/`, `bozze/`, `log/` e `tests/`, e dice che le note editoriali si scrivono a mano.
+  - Lo schema dei generatori aggiunge `genera_edizione.py` e `genera_md_B.py`.
+  - *Che cosa è stato misurato* riporta il lotto 2.
+  - *Dati* dichiara che `LOG_editoriale_AI.xlsx` è fermo al lotto 1 ed è la fonte di `log/A31/storico/`, e che il log corrente sta nei csv di `log/A31/`.
+- **`docs/Nota_al_testo.md`, revisione redazionale, nessun criterio modificato.** Nella tabella iniziale lo spoglio su cui la Nota è costruita, frontespizio-c. 36r, circa 6.500 parole, è distinto dalla porzione edita, frontespizio-c. 10r. Lo «Stato del testo» passa dal 13 al 21 dicembre: il TEI interpretativo è generato dalle sorgenti, porta `choice` con le due letture e coincide con il testo convalidato. Il § 10 rinvia al log in csv.
+- **`docs/Ricognizione_normalizzazioni.md`.** Il § 2 dava come soluzione di questa edizione i due file separati, e diceva che i livelli paralleli non avrebbero permesso il conteggio degli interventi. Dal dicembre 2026 l'edizione porta la forma vergata in `choice`, e gli interventi si contano sulle bozze conservate. L'appendice passa di conseguenza da `@method="silent"` a `markup`. Una riga datata dichiara la revisione.
+- **`data/trascrizioni/A31_note-editoriali.md`.**
+  - Le versioni e le fonti del lotto 2, con la decisione D2, e gli esiti della convalida per eccezioni.
+  - La sezione nuova *Lotto 2: le decisioni dell'editore*:
+    - lo scioglimento e il siglum (R1);
+    - il richiamo (R2, R3);
+    - la punteggiatura nella collazione (R4);
+    - *ritirò*, *Iuenale*, *1555. Sotto*, *1576, essendo* e *42,*;
+    - le 59 decisioni di lettura.
+  - Il confronto fra i modelli sul lotto 2, con CER, WER e D.
+  - Il registro delle decisioni di lettura diceva «sette» classi rigenerabili e «tre» no. Le rigenerabili sono sei, `N1`-`N6`, ora nominate, contro `N7`-`N9`, e si dichiarano le quattro decisioni di `N6` del lotto 2.
+- **`schema/data-dictionary.md`.** Il documento dichiara dove stanno i dati, e precisa che le passate cieche del livello B del lotto 2 entrano nel log. Aggiunge la convalida per eccezioni con i suoi vocabolari, le versioni correnti del foglio PARAMETRI e `Primaria` fra i modelli.
+- **`data/LISTE.csv`.** Le colonne passano da 5 a 7: `MODALITA`, con `verificato dall'editore` e `accettato in blocco`, e `NON_DELEGABILE`, con `sì` e `no`, che i fogli di convalida usano. In `MODELLO` entra `Primaria`, la sessione a contesto esteso, che i log del lotto 2 usano. `examples/log_esempio.csv` passa da 12 a 14 colonne: i due cambi di forma sono voluti.
+- **`protocollo/README.md`:** una riga dice che gli esiti successivi al lotto 1 stanno in `docs/PARAMETRI.md`, *Stato operativo*, perché il testo di una versione del protocollo non si modifica.
 
 ---
 ## [0.22.1-testate] - 2026-12-21

@@ -18,7 +18,7 @@ Convenzioni: `/ **(c. Nr)**` = cambio di carta, con il testo a seguire. Il cambi
 
 ## Indice
 
-- [Testo (frontespizio-c. 10r)](#testo-frontespizioc-10r)
+- [Testo (frontespizio-c. 10r)](#testo-frontespizio-c-10r)
 
 ---
 

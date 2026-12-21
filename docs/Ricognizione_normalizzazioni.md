@@ -4,6 +4,8 @@
 
 2026-09-28 · documento di accompagnamento alla [*Nota al testo*](Nota_al_testo.md) 1.0
 
+2026-12-21 · revisione: il § 2 e l'appendice dichiarano l'architettura corrente dell'edizione, un solo TEI interpretativo con la forma vergata in `choice`; i criteri e il confronto con le altre edizioni non cambiano
+
 ---
 
 La [*Nota al testo*](Nota_al_testo.md) dice che cosa è stato fatto al testo. Questa pagina dice **su che cosa poggia**: quali principi l'edizione condivide con la pratica corrente, quali scelte sono sue e su quale argomento si reggono. Serve a chi debba valutare l'edizione, citarla, o riusarne i criteri per un testimone analogo.
@@ -40,11 +42,11 @@ Le edizioni che normalizzano senza rendere conto della forma originale sono le m
 
 **Presentazioni multiple distinte.** **CHARTA** le rende obbligatorie: *facsímil*, *transcripción paleográfica*, *presentación crítica*, perché nessuna versione singola dà tutta l'informazione che uno studioso richiede.
 
-**Due file, due livelli.** È la soluzione di questa edizione: `A31_diplomatica.xml` e `A31_interpretativa.xml`, entrambi pubblicati e citabili; la prima applicazione è conservata in `Archive/tei/`.
+**Due file, due livelli.** È la soluzione della prima applicazione, conservata in `Archive/tei/`: `A31_diplomatica.xml` e `A31_interpretativa.xml`, pubblicati come due testi distinti.
 
-Le tre soluzioni condividono il principio — **il livello conservativo non si sopprime** — e si distinguono per dove lo collocano. La scelta dei due file separati risponde a un requisito che le altre non hanno: questa edizione nasce dentro un esperimento sull'uso di modelli linguistici come acceleratori sorvegliati, e separare fisicamente i due livelli è ciò che rende ogni intervento del modello un **evento discreto e contabile**, quindi misurabile. Le architetture a livelli paralleli, che tengono la normalizzazione dentro la marcatura, non permetterebbero quel conteggio.
+Le tre soluzioni condividono il principio — **il livello conservativo non si sopprime** — e si distinguono per dove lo collocano. La scelta dei due file separati rispondeva a un requisito che le altre non hanno: questa edizione nasce dentro un esperimento sull'uso di modelli linguistici come acceleratori sorvegliati, e ogni intervento del modello deve essere un **evento discreto e contabile**, quindi misurabile. Dal dicembre 2026 quel requisito è soddisfatto fuori dall'edizione: gli interventi si contano sul confronto fra le passate dei modelli, conservate con la loro impronta, e il testo validato dall'editore, e la marcatura del testo pubblicato non entra nel conteggio. L'edizione ha perciò adottato i livelli paralleli: il TEI interpretativo porta in `choice` la forma vergata accanto a quella normalizzata, come nel *Castello dell'anima*, e la diplomatica resta un file a parte, di servizio, base di collazione e di verifica.
 
-Ne segue un'indicazione pratica per chi legge: **il livello A non è materiale di servizio, è parte dell'edizione.** Il testo interpretativo dà il senso; la forma sta nella diplomatica, e va consultata ogni volta che interessi la lingua e non il contenuto. I luoghi in cui la normalizzazione comporta un'interpretazione e non una regola — le separazioni di parola, le maiuscole istituzionali — sono in apparato, non lasciati al raffronto.
+Per chi legge, la forma vergata sta nella lettura `orig` dello stesso file, e va consultata ogni volta che interessi la lingua e non il contenuto; la diplomatica conserva inoltre ciò che il testo di lettura non porta, le righe, i richiami, i segni materiali. I luoghi in cui la normalizzazione comporta un'interpretazione e non una regola — le separazioni di parola, le maiuscole istituzionali — sono in apparato, non lasciati al raffronto.
 
 ## 3. Le scelte di questa edizione nel quadro delle altre
 
@@ -106,7 +108,7 @@ Per chi voglia riusarli in una codifica propria. TEI P5 prevede per `<editorialD
 | `<quotation>` | discorso riportato (in N9) |
 | `<interpretation>` | N9, e le identificazioni onomastiche di N8 |
 
-`<normalization>` accetta `@method` con i valori `silent` e `markup`: il caso di questa edizione è `silent`, e sarebbe `markup` in un'architettura a livelli paralleli (§ 2). Lo scioglimento tacito delle abbreviazioni (N1) si dichiara in `<normalization>` con `@method="silent"`.
+`<normalization>` accetta `@method` con i valori `silent` e `markup`: il caso di questa edizione era `silent` finché i due livelli stavano in due file, ed è `markup` da quando il TEI interpretativo porta le due letture in `choice` (§ 2). Lo scioglimento delle abbreviazioni (N1), tacito nel testo di lettura, nella codifica sta in `choice` con `abbr` ed `expan`, e si dichiara allo stesso modo con `@method="markup"`.
 
 ## Fonti
 
