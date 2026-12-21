@@ -16,7 +16,7 @@
  ],
  "fonte": "gemini",
  "livello": "B",
- "modello": "gemini-3-pro",
+ "modello": "gemini",
  "nota": "passata cieca del livello B, chat indipendente, sotto Prompt B v2.5 sul diplomatico validato del lotto 2, con il profilo del lotto 1 fermo come terzo ingresso; copia byte per byte di carte/A31/livello-B/gemini-2.txt",
  "operatore": "Luciano Longo",
  "parole": 1039,

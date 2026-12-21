@@ -174,7 +174,8 @@ def main():
     ap.add_argument('--radice', default='.')
     ap.add_argument('--livello', default='A', choices=['A', 'B'])
     ap.add_argument('--facciate', default='', help='es. 006v,007r')
-    ap.add_argument('--modello', default='', help='nome esatto dichiarato dal servizio')
+    ap.add_argument('--modello', default='', help='nome esatto dichiarato dal servizio; per Gemini solo la famiglia, gemini '
+                    '(docs/PARAMETRI.md, 2026-12-21)')
     ap.add_argument('--via', default='interfaccia', choices=['interfaccia', 'api'])
     ap.add_argument('--versione-prompt', dest='versione_prompt')
     ap.add_argument('--protocollo')
