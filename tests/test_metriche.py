@@ -184,5 +184,56 @@ class M4PerModello(unittest.TestCase):
             self.assertEqual(r['ESITO'], metriche.voce(v[r['TIPO_ERRORE']][3]), r['ID_ERRORE'])
 
 
+
+class LivelloBPassate(unittest.TestCase):
+    """Le passate cieche del livello B: unita dalla carta del LUOGO, denominatore dal B validato."""
+
+    U = [('001', ['001r', '001v']), ('002', ['002r', '002v'])]
+
+    def riga(self, i, luogo, tipo, corr, modello):
+        return {'ID_ERRORE': i, 'LIVELLO': 'B', 'SEGMENTO': 'cc. 1r-9v', 'LUOGO': luogo,
+                'N_INTERVENTI': '1', 'TIPO_ERRORE': tipo, 'CORREZIONE_UMANA': corr,
+                'ESITO': '', 'MODELLO': modello, 'NOTE': ''}
+
+    def test_carta_del_luogo(self):
+        self.assertEqual(metriche.carta_del_luogo('c. 5v, p. 78'), '005v')
+        self.assertEqual(metriche.carta_del_luogo('c. 10r, p. 2'), '010r')
+        self.assertIsNone(metriche.carta_del_luogo('cc. 5v-6r'))
+
+    def test_unita_dalla_carta_e_sistematico(self):
+        righe = [self.riga('B-1', 'c. 1r, p. 3', 'punteggiatura_errata', 'dire', 'Claude'),
+                 self.riga('B-2', 'c. 2v, p. 9', 'punteggiatura_errata', 'dire', 'Claude'),
+                 self.riga('B-3', 'c. 9r, p. 1', 'punteggiatura_errata', 'dire', 'Claude')]
+        B = metriche.righe_B(righe, self.U)
+        self.assertEqual([r['SEGMENTO'] for r in B], ['cc. 1r-1v', 'cc. 2r-2v'])
+        v = metriche.verdetti(B, 1000, True)
+        self.assertEqual(v['punteggiatura_errata'][3], 'ricorrente (intervento sistematico)')
+
+    def test_parole_del_B_validato(self):
+        d = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(d, 'carte', 'T1', 'livello-B'))
+            open(os.path.join(d, 'carte', 'T1', 'livello-B', 'B-validato.md'), 'w', encoding='utf-8').write(
+                '# T\n\n## Testo\n\n**(frontespizio)** La Vita.\n\n**1.** Nacque / **(c. 1r)** questa '
+                'madre santa / **(c. 1v)** in Palermo.\n')
+            self.assertEqual(metriche.parole_B(d, 'T1', ['001r', '001v']), 5)
+            self.assertEqual(metriche.parole_B(d, 'T1', ['frontespizio']), 3)
+        finally:
+            shutil.rmtree(d)
+
+    def test_esito_del_livello_B_del_lotto_2(self):
+        """Ogni riga B misurata porta il verdetto della sua classe per il suo modello."""
+        if not os.path.exists(os.path.join(RADICE, 'log', 'A31', 'B-lotto-2.csv')):
+            self.skipTest('log B del lotto 2 assente')
+        incluse, _ = metriche.perimetro(RADICE, 'A31')
+        facciate = [f for _, ff in incluse for f in ff]
+        B = metriche.righe_B(metriche.leggi_log(RADICE, 'A31'), incluse)
+        n = metriche.parole_B(RADICE, 'A31', facciate)
+        self.assertEqual((len(B), n), (118, 1010))
+        for r in B:
+            v = metriche.verdetti([x for x in B if x['MODELLO'] == r['MODELLO']], n, True)
+            self.assertEqual(r['ESITO'], metriche.voce(v[r['TIPO_ERRORE']][3]), r['ID_ERRORE'])
+
+
 if __name__ == '__main__':
     unittest.main()

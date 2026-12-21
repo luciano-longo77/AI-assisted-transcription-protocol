@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.21.0-chiusura-lotto-2 · 2026-12-21](#0210-chiusura-lotto-2---2026-12-21)
 - [0.20.0-lotto-2-livello-B · 2026-12-14](#0200-lotto-2-livello-b---2026-12-14)
 - [0.19.0-lotto-2-livello-A · 2026-12-14](#0190-lotto-2-livello-a---2026-12-14)
 - [0.18.0-catena-senza-giunzioni · 2026-12-13](#0180-catena-senza-giunzioni---2026-12-13)
@@ -29,6 +30,54 @@
 - [0.3.0-protocolloA · 2026-08-25](#030-protocolloa---2026-08-25)
 - [0.2.0-rodaggio · 2026-08-25](#020-rodaggio---2026-08-25)
 - [0.1.0-setup · 2026-08](#010-setup---2026-08)
+
+---
+## [0.21.0-chiusura-lotto-2] - 2026-12-21
+Il lotto 2, `cc. 5v-10r`, si chiude come lotto di ricalibrazione. Il dettaglio dei numeri è in `docs/PARAMETRI.md`, *Stato operativo*.
+
+### Aggiunto
+- **Il log del lotto in csv, letto dalla misura.** `log/A31/img012.csv`…`img016.csv` contengono le righe del livello A, 245 eventi da A-072 ad A-316, generate da `log_dal_diff.py` sul confronto fra bozze e carte. `log/A31/B-lotto-2.csv` contiene le righe del livello B, 118 eventi delle quattro passate cieche contro il testo B validato. Il log del lotto 1 e dell'unità 7 sotto v1.7, A-001…A-071 con le righe B del lotto 1, sta in `log/A31/storico/`, che `metriche.py` non legge.
+- **La convalida per eccezioni, `scripts/convalida.py`.** Il comando `prepara` scrive un foglio precompilato e mette da verificare tre gruppi:
+  - i casi dubbi;
+  - i punti delle classi interpretative;
+  - un campione casuale di 10 punti delle classi meccaniche, con il seme dichiarato.
+
+  Gli altri punti sono «accettati in blocco», e la colonna `MODALITA` lo dichiara riga per riga. `applica` riporta nei csv la classe confermata e la modalità, e `verifica` controlla che csv e foglio coincidano. Al livello B il comando è lo stesso, con `--livello B`, e un punto in cui Claude e Gemini concordano contro il riferimento è un caso dubbio.
+- **Le decisioni di lettura in `decisioni/<T>/`.** Una decisione con `riga`, `parola`, `forma` e `reg` vale per quel luogo solo, dove una voce del lessico varrebbe per ogni occorrenza. Ne tengono conto:
+  - `normalizza.py`, che la applica prima di normalizzare;
+  - `genera_edizione.py`, che porta nel TEI le due letture;
+  - `valida_sorgenti.py`, che controlla che la parola ancorata sia quella attesa.
+
+  Il riscontro della lettura `orig` resta sulla sorgente attestata. La prima decisione è `decisioni/A31/008r.json`, «ritirò» a c. 8r.
+- **`metriche.py` misura le passate cieche del livello B**, per classe e per modello, contro il B validato e sulle sue parole. L'unità di una riga B si ricava dalla carta del `LUOGO`, così che la seconda condizione di M4, l'intervento sistematico, si valuti anche al livello B. Con `--esito` scrive il verdetto ai due livelli.
+
+### Convalidato
+- **Livello A:** 156 punti. 86 sono verificati dall'editore e 70 accettati in blocco. Le classi corrette sono 6, tutte ricondotte a `grafia_errata`. Il campione ha dato 1 correzione su 10. Nessun punto non delegabile.
+- **Testo B di riferimento, `cc. 5v-10r`:** 21 luoghi decisi sull'immagine. Il file `B-validato-20-facciate.md` è ora validato fino a c. 10r.
+- **Livello B:** 70 punti. 15 sono verificati e 55 accettati in blocco. Le classi corrette sono 3: «Iuvenale» in due punti diventa `normalizzazione_indebita`, «acciochè» diventa `accentazione_errata`. Il campione ha dato 0 correzioni su 10. Nessun punto non delegabile.
+
+### Misurato
+- **M4 sul lotto 2.**
+  - Livello A: D = 147,7. Tutte le classi sono ricorrenti; per modello D vale 76,7 per Gemini, 64,4 per Claude e 38,8 per la primaria.
+  - Livello B, passate cieche: D = 69,3. Ricorre soltanto `punteggiatura_errata` (55,4), per intervento sistematico di Claude; le altre classi sono stabilizzate.
+  - Il testo B generato lascia all'editore 37 luoghi su 10 facciate.
+- **Il criterio (a) di ricalibrazione è scattato anch'esso.** Per Gemini salgono tutte le classi principali. Per Claude salgono accenti e unioni e scendono le maiuscole, da 21,7 a 5,7: è l'unico punto in cui l'ipotesi sul profilo del testimone è confermata.
+
+### Deciso
+- **Unità 7 (D3).** Le righe A-055…A-071 sotto Prompt A v1.7 restano nello storico e fuori dalla misura; le `cc. 5v-6r` entrano una volta sola, con le passate sotto v1.9. Il doppio conteggio aperto in 0.20.0 è chiuso.
+- **Lotto di ricalibrazione (D1) e prompt dichiarati (D2).** Il confronto con il lotto 1 si fa per classe, escluso lo scioglimento. Il lotto è eseguito sotto Prompt A v1.9 e B v2.5, cambiati a lotto aperto. **La frase che motivava D1 è corretta:** lo scioglimento fra tonde sta nelle quattro passate cieche del **livello A**, non del livello B, le cui passate non portano nessuna parentesi.
+- **`scioglimento_abbreviazione_mancato` è ricorrente per decisione dell'editore.** M4 lo dava stabilizzato: D 3,8, quattro punti della primaria. La classe nasce con la regola del lotto 2 e ha una causa sola. Le righe A-251, A-260, A-312 e A-313 portano entrambi i verdetti nella nota.
+- **Per Gemini si registra solo la famiglia, `gemini`**, in tutte le bozze del testimone.
+- **«1576, essendo» e «42,»: la decisione di 0.20.0 è rivista.** In 0.20.0 i punti fermi dopo `1576` e `42` restavano punti fermi. Rivisto sul periodo intero, che prosegue a c. 10v con la principale «Venne à fondare», il punto è quello della cifra e il livello B lo rende con la virgola. `1555.` resta punto fermo, seguito da «Sotto», perché lì il periodo cambia soggetto.
+
+### Da fare
+1. **`normalizza.py` perde 2 dei 19 confini di carta**, e per questo `--carta` e `--scrivi` etichettano il testo con la carta sbagliata. L'edizione e le verifiche non ne sono toccate, perché lavorano sul testo intero. Si corregge come passo a parte, dopo la chiusura del lotto.
+2. **Ancora aperti dal backlog di 0.20.0:**
+   - il congelamento del lessico, da dichiarare accanto al profilo (punto 6);
+   - le quattro decisioni generali da scrivere in `decisioni/A31/` (punto 7);
+   - la riga 182 del Prompt B e la versione 2.6 (punto 8);
+   - l'aggiornamento del profilo del testimone (punto 9);
+   - CER, WER e conservazione con `accuratezza.py` (punto 11).
 
 ---
 ## [0.20.0-lotto-2-livello-B] - 2026-12-14

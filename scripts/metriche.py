@@ -18,11 +18,14 @@ solo. Si deduplica per LUOGO + TIPO_ERRORE + CORREZIONE_UMANA e si sommano gli
 N_INTERVENTI delle righe superstiti, come prescrive schema/data-dictionary.md.
 
 Al livello A il numeratore misura gli interventi su cio che una fonte ha letto.
-Al livello B misura i luoghi che la norma non decide da sola: dal 13 dicembre
-2026 quel livello non lo produce un modello ma scripts/normalizza.py, e i due
-numeri non sono confrontabili senza dichiarare il cambio.
+Al livello B le misure sono due. Le passate cieche dei modelli (log B-<tratto>.csv)
+si misurano come al livello A, per classe e per modello, contro il B validato e
+sulle sue parole: le righe B portano come SEGMENTO il tratto, e l'unita a cui
+appartengono si ricava dalla carta del LUOGO. Il testo dell'edizione invece dal
+13 dicembre 2026 non lo produce un modello ma scripts/normalizza.py, e di quello
+si contano i luoghi che la norma non decide da sola: le due cifre non si sommano.
 """
-import argparse, csv, glob, importlib.util, json, os, sys
+import argparse, csv, glob, importlib.util, json, os, re, sys
 from collections import Counter, defaultdict
 
 THETA, FINESTRA = 5.0, 10
@@ -91,6 +94,40 @@ def parole(radice, testimone, facciate, contate=None):
                     n += len(r.replace('=', '').split())
         if contate is not None:
             contate.append(f)
+    return n
+
+def carta_del_luogo(luogo):
+    """'c. 5v, p. 78' -> '005v'."""
+    m = re.match(r'c\. (\d+)([rv])', luogo or '')
+    return f'{int(m.group(1)):03d}{m.group(2)}' if m else None
+
+def unita_del_luogo(U):
+    """{facciata: segmento dell'unita}: il SEGMENTO che una riga B avrebbe al livello A."""
+    return {f: segmento(ff) for _, ff in U for f in ff}
+
+def righe_B(righe, U):
+    """Le righe B delle unita misurate, con SEGMENTO portato all'unita della carta."""
+    di = unita_del_luogo(U)
+    fuori = []
+    for r in righe:
+        if r['LIVELLO'] == 'B' and di.get(carta_del_luogo(r['LUOGO'])):
+            fuori.append(dict(r, SEGMENTO=di[carta_del_luogo(r['LUOGO'])]))
+    return fuori
+
+def parole_B(radice, testimone, facciate):
+    """Parole del B validato nelle facciate date: il denominatore delle passate B."""
+    validati = sorted(glob.glob(os.path.join(radice, 'carte', testimone, 'livello-B', 'B-validato*.md')))
+    if not validati:
+        return 0
+    testo = open(validati[0], encoding='utf-8').read()
+    testo = testo.split('## Testo', 1)[1].split('\n', 1)[1] if '## Testo' in testo else testo
+    pezzi = re.split(r'\*\*\((frontespizio)\)\*\*|/ \*\*\(c\. (\d+[rv])\)\*\*', testo)
+    n = 0
+    for i in range(1, len(pezzi) - 2, 3):
+        nome = pezzi[i] or pezzi[i + 1].zfill(4)
+        if nome in facciate:
+            corpo = re.sub(r'^\*\*\d+\.\*\* ?', '', pezzi[i + 2], flags=re.M).replace('*', '')
+            n += len(corpo.split())
     return n
 
 def file_log(radice, testimone):
@@ -169,15 +206,18 @@ def voce(e):
 
 DECISA_DALL_EDITORE = "decisione dell'editore:"
 
-def scrivi_esito(percorsi, dentro, per_modello):
-    """ESITO di ogni riga A misurata = verdetto della sua classe per il suo modello."""
+def scrivi_esito(percorsi, dentro, per_modello, livello='A', unita_di=None):
+    """ESITO di ogni riga misurata = verdetto della sua classe per il suo modello.
+    Al livello B la riga e misurata se la carta del suo LUOGO sta in `unita_di`."""
     cambiate = 0
     for p in percorsi:
         with open(p, encoding='utf-8', newline='') as f:
             lettore = csv.DictReader(f)
             campi, righe = lettore.fieldnames, list(lettore)
         for r in righe:
-            if r['LIVELLO'] != 'A' or r['SEGMENTO'] not in dentro or r['ESITO'] == 'non_delegabile' \
+            misurata = r['SEGMENTO'] in dentro if livello == 'A' \
+                else bool((unita_di or {}).get(carta_del_luogo(r['LUOGO'])))
+            if r['LIVELLO'] != livello or not misurata or r['ESITO'] == 'non_delegabile' \
                     or DECISA_DALL_EDITORE in r.get('NOTE', ''):
                 continue
             nuovo = voce(per_modello[r['MODELLO']][r['TIPO_ERRORE']][3])
@@ -250,7 +290,28 @@ def main():
         n = scrivi_esito(percorsi, dentro, per_modello)
         print(f'\nESITO scritto: {n} righe cambiate in {len(percorsi)} csv')
 
-    # ---------------------------------------------------------- livello B
+    # ---------------------------------------------------------- livello B, passate
+    B = righe_B(righe, U)
+    n_pb = parole_B(ar.radice, ar.testimone, facciate)
+    if B:
+        dB = deduplica(B)
+        print(f'\nLIVELLO B, passate cieche · parole del B validato {n_pb} · eventi {len(B)} '
+              f'· punti distinti {len(dB)} · interventi {interventi_di(dB)} '
+              f'· D {densita(interventi_di(dB), n_pb):.1f}')
+        tabella(verdetti(B, n_pb, piena, ar.theta))
+        per_modello_B = {}
+        for m, _ in Counter(r['MODELLO'] for r in B).most_common():
+            Bm = [r for r in B if r['MODELLO'] == m]
+            dm = deduplica(Bm)
+            print(f'\nLIVELLO B · {m} · eventi {len(Bm)} · punti distinti {len(dm)} '
+                  f'· interventi {interventi_di(dm)} · D {densita(interventi_di(dm), n_pb):.1f}')
+            per_modello_B[m] = verdetti(Bm, n_pb, piena, ar.theta)
+            tabella(per_modello_B[m])
+        if ar.esito:
+            n = scrivi_esito(percorsi, dentro, per_modello_B, 'B', unita_del_luogo(U))
+            print(f'\nESITO B scritto: {n} righe cambiate in {len(percorsi)} csv')
+
+    # ---------------------------------------------------------- livello B, motore
     nz = motore(ar.radice)
     try:
         lex = nz.carica_lessico(ar.testimone, ar.radice)

@@ -1,6 +1,6 @@
  # Parametri dichiarati a priori
 
-**Protocollo:** v1.2 · **Parametri fissati il:** 2026-08-23 · **Stato:** attivo · **Ultima revisione redazionale:** 2026-12-11
+**Protocollo:** v1.2 · **Parametri fissati il:** 2026-08-23 · **Stato:** attivo · **Ultima revisione redazionale:** 2026-12-21
 
 > I valori di θ, N e K sono invariati dal 23 agosto 2026. Le revisioni successive a quella data riguardano gli strumenti dichiarati e la definizione operativa della metrica, non le soglie.
 
@@ -284,3 +284,85 @@ nell'edizione.** Si trascrive, si valida, si misura, si registra nel log e nelle
 testo entra nei file pubblicati quando il livello B ha raggiunto la stessa facciata, e l'unità di
 pubblicazione è il lotto, non l'unità digitale. Il testo di un'unità validata ma non ancora pubblicata non
 è perduto: sta nella cronologia del repository, e il suo commit è nominato nel `CHANGELOG`.
+
+**Lotto 2 chiuso come lotto di ricalibrazione (2026-12-21).** Il lotto copre le unità 7-11, `cc. 5v-10r`,
+10 facciate: la finestra N è piena. Il livello A è misurato su 1056 parole del diplomatico validato, il
+livello B su 1010 parole del testo B validato. I prompt sono Prompt A v1.9 e Prompt B v2.5, cambiati a
+lotto aperto e dichiarati come tali.
+
+- **Unità 7 e storico.** Le 17 righe A-055…A-071, che misurano l'unità 7 (`cc. 5v-6r`) sotto Prompt A
+  v1.7, restano nel log come dato di quell'unità sotto quella versione, ma escono dalla misura del lotto 2.
+  Stanno in `log/A31/storico/LOG_ERRORI.csv` insieme alle righe del lotto 1, e `metriche.py` non legge
+  quella cartella. Le stesse facciate entrano nella misura una volta sola, con le cinque passate
+  dell'unità digitale `img012` sotto v1.9 (righe A-072…A-316 per tutto il lotto). È la risposta al doppio
+  conteggio dichiarato aperto il 2026-12-14: le righe nuove sostituiscono le vecchie, non si sommano.
+- **Convalida per eccezioni, livello A.** 156 punti distinti, 245 eventi. Il foglio
+  `log/A31/convalida-lotto-2.xlsx` ne ha messi da verificare 35, cioè:
+  - 4 casi dubbi;
+  - 21 punti delle classi interpretative;
+  - un campione casuale di 10 punti delle classi meccaniche, con seme 20261221.
+
+  Gli altri 121 erano accettabili in blocco. L'editore ne ha verificati altri 51, per un totale di 86
+  verificati e 70 accettati in blocco. Le classi corrette sono 6: i 4 dubbi, un punto interpretativo e
+  un punto del campione, tutti ricondotti a `grafia_errata`. **Esito del campione: 1 correzione su 10.**
+  Nessun punto è stato dichiarato non delegabile.
+- **Convalida per eccezioni, livello B.** 70 punti distinti, 118 eventi delle quattro passate cieche
+  contro il testo B validato fino a c. 10r. Il foglio `log/A31/convalida-lotto-2-B.xlsx` ne ha messi
+  da verificare 15, cioè:
+  - un caso dubbio, Claude e Gemini concordi contro il riferimento, risolto a favore del riferimento
+    («1555. Sotto»);
+  - 4 punti delle classi interpretative;
+  - un campione di 10 punti delle classi meccaniche, con lo stesso seme.
+
+  Gli altri 55 sono accettati in blocco. Le classi corrette sono 3: «Iuvenale» per «Iuenale» in due
+  punti, da `grafia_errata` a `normalizzazione_indebita` (il testo B conserva la u del nome); «corpo,
+  acciochè» in un punto, da `grafia_errata` ad `accentazione_errata`. **Esito del campione: nessuna
+  correzione su 10.** Nessun punto è non delegabile. La convalida del testo B di riferimento ha preceduto
+  quella del foglio: 21 luoghi decisi sull'immagine, registrati in
+  `carte/A31/livello-B/B-lotto-2-da-convalidare.md`. Quattro di quei luoghi hanno cambiato il
+  riferimento: «ritirò», «1555. Sotto», «1576, essendo», «42,». «Ritirò» è una decisione di lettura
+  ancorata al luogo, in `decisioni/A31/008r.json`, e non una voce del lessico.
+- **Verdetto di M4.** Al livello A, D = 147,7. Tutte le classi sono ricorrenti (lo scioglimento mancato per
+  decisione dell'editore, al punto seguente), e lo sono per intervento
+  sistematico `confusione_grafica`, `accentazione_errata`, `grafia_errata` e
+  `scioglimento_abbreviazione_errato`. Per modello, D vale 76,7 per Gemini, 64,4 per Claude e 38,8 per la
+  sessione primaria. Sono stabilizzate soltanto `unione_separazione_errata` per Gemini (2,8) e, per la
+  primaria, `accentazione_errata` (4,7) e `grafia_errata` (3,8). Il verdetto è scritto in `ESITO`, riga
+  per riga, per la classe e il modello della riga, ai due livelli. Al livello B, passate cieche, D = 69,3.
+  `punteggiatura_errata` è ricorrente per intervento sistematico (55,4, tutta di Claude, che aggiunge
+  virgole di struttura); tutte le altre classi stanno sotto θ e sono stabilizzate, per entrambi i
+  modelli. Per modello, D vale 61,4 per Claude e 8,9 per Gemini. Il testo B dell'edizione, generato da
+  `normalizza.py`, lascia all'editore 37 luoghi non decisi su 10 facciate (35,0 per mille).
+- **`scioglimento_abbreviazione_mancato` è ricorrente per decisione dell'editore (2026-12-21).** Il
+  verdetto di M4 è «stabilizzato»: D = 3,8, quattro punti, tutti della sessione primaria (A-251, A-260,
+  A-312, A-313). L'editore lo muta in «ricorrente» per due ragioni. La classe nasce con la regola dello
+  scioglimento introdotta nel lotto 2, quindi non ha un lotto precedente rispetto a cui dirsi
+  stabilizzata. I quattro casi hanno inoltre una causa sola. Le quattro righe portano nella nota il
+  verdetto di M4 accanto alla decisione, e `metriche.py --esito` non le riscrive.
+- **Ricalibrazione e verifica della frase di D1.** La decisione D1 (2026-12-19) chiude il lotto come lotto
+  di ricalibrazione per il criterio (b), perché lo scioglimento fra parentesi tonde è un intervento
+  sistematico nuovo. Il confronto della D con il lotto 1 si fa per classe, escludendo lo scioglimento.
+  La decisione regge, ma la frase che la motivava va corretta: diceva «tutte e quattro le passate cieche
+  del livello B», e non è esatto. **Le quattro passate cieche del livello B non portano nessuna
+  parentesi tonda.** Le tonde stanno nelle quattro passate cieche del **livello A**, Claude e Gemini, due
+  passate ciascuno, con 9 scioglimenti a passata sulle unità `img012-016`: `P(ad)ri`, `P(ad)re`,
+  `Pal(er)mo`, `Sig(no)re`, e cinque volte `S(an)`, che la regola del lotto conserva come siglum. La
+  sessione primaria non ne porta nessuna. La frase corretta è dunque: *tutte e quattro le passate cieche
+  del livello A, su due modelli*. Il confronto per classe col lotto 1, escluso lo scioglimento, dà per il
+  livello A D = 138,3 contro 70,2. Questo numero non va letto come peggioramento, perché il lotto 2 somma
+  tre fonti dove il lotto 1 ne aveva due. Il confronto che regge è quello per modello, anche se il lotto
+  2 ha due passate per modello dove il lotto 1 ne aveva una:
+  - **Claude:** `maiuscola_minuscola_errata` scende da 21,7 a 5,7; `accentazione_errata` sale da 3,1 a
+    24,6, per la passata che non ha trascritto gli accenti gravi; `unione_separazione_errata` sale da
+    1,0 a 8,5; `punteggiatura_errata` da 0 a 5,7.
+  - **Gemini:** salgono tutte le classi principali: `confusione_grafica` da 8,3 a 25,6,
+    `punteggiatura_errata` da 2,1 a 19,9, `accentazione_errata` da 6,2 a 9,5, `grafia_errata` da 2,1 a
+    6,6, `maiuscola_minuscola_errata` da 5,2 a 6,6.
+
+  Il criterio (a) è dunque scattato anch'esso. L'ipotesi dichiarata per il lotto 2, che il profilo del
+  testimone abbassi D su maiuscole e accenti, è confermata soltanto per le maiuscole di Claude. Per il
+  livello B le due cifre non sono confrontabili: nel lotto 1 la punteggiatura era sotto-registrata e il
+  testo B era prodotto dai modelli.
+
+Con il testo B validato fino a c. 10r, il livello B raggiunge la facciata del livello A. Per la regola
+del 2026-12-11 il testo delle `cc. 5v-10r` entra nell'edizione con il lotto.
