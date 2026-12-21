@@ -3,6 +3,13 @@
 
   python3 scripts/metriche.py A31
   python3 scripts/metriche.py A31 --serie log/A31/serie.csv
+  python3 scripts/metriche.py A31 --esito
+
+M4 si applica per classe e per modello (protocollo § M4, PARAMETRI.md): la tabella
+per classe somma le fonti, le tabelle per modello deduplicano dentro ciascuna
+fonte. --esito scrive in ESITO, riga per riga, il verdetto della classe per il
+modello della riga, stabilizzato o ricorrente; non tocca le righe non_delegabile,
+che sono una decisione dell'editore, e si rifiuta se la finestra non e piena.
 
 Il numeratore e l'intervento editoriale distinto, non l'evento registrato: due
 fonti che sbagliano nello stesso punto danno due righe di log e un intervento
@@ -85,14 +92,21 @@ def parole(radice, testimone, facciate, contate=None):
             contate.append(f)
     return n
 
+def file_log(radice, testimone):
+    """I csv che hanno la forma del log, in log/<T>/ e non nelle sottocartelle."""
+    fuori = []
+    for p in sorted(glob.glob(os.path.join(radice, 'log', testimone, '*.csv'))):
+        with open(p, encoding='utf-8') as f:
+            if 'LIVELLO' in (csv.DictReader(f).fieldnames or []):
+                fuori.append(p)
+    return fuori
+
 def leggi_log(radice, testimone):
     """Solo i csv che hanno la forma del log: in log/ ne vivono anche altri."""
     righe = []
-    for p in sorted(glob.glob(os.path.join(radice, 'log', testimone, '*.csv'))):
-        lettore = csv.DictReader(open(p, encoding='utf-8'))
-        if 'LIVELLO' not in (lettore.fieldnames or []):
-            continue
-        righe += list(lettore)
+    for p in file_log(radice, testimone):
+        with open(p, encoding='utf-8') as f:
+            righe += list(csv.DictReader(f))
     return righe
 
 def deduplica(righe):
@@ -121,12 +135,56 @@ def sistematico(righe):
 def densita(interventi, n_parole):
     return interventi / (n_parole / 1000) if n_parole else 0.0
 
-def esito(d, classe, sist, finestra_piena):
+def esito(d, classe, sist, finestra_piena, theta=THETA):
     if not finestra_piena:
         return 'finestra incompleta'
     if classe in sist:
         return 'ricorrente (intervento sistematico)'
-    return 'stabilizzato' if d <= THETA else 'ricorrente'
+    return 'stabilizzato' if d <= theta else 'ricorrente'
+
+def interventi_di(righe):
+    return sum(int(r['N_INTERVENTI'] or 1) for r in righe)
+
+def verdetti(eventi, n_parole, piena, theta=THETA):
+    """{classe: (eventi, interventi, D, esito)} su un insieme di eventi, deduplicati."""
+    distinti = deduplica(eventi)
+    sist = sistematico(distinti)
+    fuori = {}
+    for classe, _ in Counter(r['TIPO_ERRORE'] for r in distinti).most_common():
+        n = interventi_di(r for r in distinti if r['TIPO_ERRORE'] == classe)
+        d = densita(n, n_parole)
+        fuori[classe] = (sum(1 for r in eventi if r['TIPO_ERRORE'] == classe), n, d,
+                         esito(d, classe, sist, piena, theta))
+    return fuori
+
+def tabella(v):
+    print(f"{'classe':34s} {'ev':>4s} {'int':>4s} {'D':>7s}  esito")
+    for classe, (ev, n, d, e) in v.items():
+        print(f'{classe:34s} {ev:4d} {n:4d} {d:7.1f}  {e}')
+
+def voce(e):
+    """Il valore di ESITO nel vocabolario di data/LISTE.csv."""
+    return 'ricorrente' if e.startswith('ricorrente') else e
+
+def scrivi_esito(percorsi, dentro, per_modello):
+    """ESITO di ogni riga A misurata = verdetto della sua classe per il suo modello."""
+    cambiate = 0
+    for p in percorsi:
+        with open(p, encoding='utf-8', newline='') as f:
+            lettore = csv.DictReader(f)
+            campi, righe = lettore.fieldnames, list(lettore)
+        for r in righe:
+            if r['LIVELLO'] != 'A' or r['SEGMENTO'] not in dentro or r['ESITO'] == 'non_delegabile':
+                continue
+            nuovo = voce(per_modello[r['MODELLO']][r['TIPO_ERRORE']][3])
+            if r['ESITO'] != nuovo:
+                r['ESITO'] = nuovo
+                cambiate += 1
+        with open(p, 'w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=campi, lineterminator='\n')
+            w.writeheader()
+            w.writerows(righe)
+    return cambiate
 
 def main():
     ap = argparse.ArgumentParser(description='densita di intervento D e criterio M4')
@@ -135,6 +193,8 @@ def main():
     ap.add_argument('--theta', type=float, default=THETA)
     ap.add_argument('--finestra', type=int, default=FINESTRA)
     ap.add_argument('--serie', help='csv con una riga per unita')
+    ap.add_argument('--esito', action='store_true',
+                    help='scrive in ESITO il verdetto M4 per classe e modello')
     ar = ap.parse_args()
 
     U, escluse = perimetro(ar.radice, ar.testimone)
@@ -143,6 +203,7 @@ def main():
     n_parole = parole(ar.radice, ar.testimone, facciate, contate)
     if contate != facciate:
         sys.exit('perimetro incoerente: le facciate della finestra non sono quelle contate')
+    percorsi = file_log(ar.radice, ar.testimone)
     righe = leggi_log(ar.radice, ar.testimone)
     piena = len(facciate) >= ar.finestra
 
@@ -152,6 +213,7 @@ def main():
     for img, ragione in escluse:
         print(f'img{img} esclusa: {ragione}')
     print(f'parametri dichiarati: theta {ar.theta} per mille · finestra {ar.finestra} facciate')
+    print('log letti: ' + (' · '.join(os.path.basename(p) for p in percorsi) or 'nessuno'))
     if not piena:
         print(f'la finestra non e piena: {len(facciate)} facciate su {ar.finestra}, '
               f'nessuna classe puo stabilizzarsi')
@@ -163,20 +225,26 @@ def main():
     for seg, c in sorted(fuori.items()):
         print(f'{seg}: {c} eventi esclusi, segmento fuori dalle unita misurate')
     distinti = deduplica(A)
-    interventi = sum(int(r['N_INTERVENTI'] or 1) for r in distinti)
-    sist = sistematico(distinti)
+    interventi = interventi_di(distinti)
     print(f'\nLIVELLO A · eventi {len(A)} · punti distinti {len(distinti)} '
           f'· interventi {interventi} · D {densita(interventi, n_parole):.1f}')
-    print(f"{'classe':34s} {'ev':>4s} {'int':>4s} {'D':>7s}  esito")
-    for classe, _ in Counter(r['TIPO_ERRORE'] for r in distinti).most_common():
-        d_righe = [r for r in distinti if r['TIPO_ERRORE'] == classe]
-        n = sum(int(r['N_INTERVENTI'] or 1) for r in d_righe)
-        d = densita(n, n_parole)
-        print(f'{classe:34s} {sum(1 for r in A if r["TIPO_ERRORE"] == classe):4d} '
-              f'{n:4d} {d:7.1f}  {esito(d, classe, sist, piena)}')
+    tabella(verdetti(A, n_parole, piena, ar.theta))
     if A:
         print('per fonte: ' + ' · '.join(
             f'{m} {c} eventi' for m, c in Counter(r['MODELLO'] for r in A).most_common()))
+    per_modello = {}
+    for m, _ in Counter(r['MODELLO'] for r in A).most_common():
+        Am = [r for r in A if r['MODELLO'] == m]
+        dm = deduplica(Am)
+        print(f'\nLIVELLO A · {m} · eventi {len(Am)} · punti distinti {len(dm)} '
+              f'· interventi {interventi_di(dm)} · D {densita(interventi_di(dm), n_parole):.1f}')
+        per_modello[m] = verdetti(Am, n_parole, piena, ar.theta)
+        tabella(per_modello[m])
+    if ar.esito:
+        if not piena:
+            sys.exit('finestra non piena: M4 non si applica e ESITO non si scrive')
+        n = scrivi_esito(percorsi, dentro, per_modello)
+        print(f'\nESITO scritto: {n} righe cambiate in {len(percorsi)} csv')
 
     # ---------------------------------------------------------- livello B
     nz = motore(ar.radice)
@@ -187,8 +255,9 @@ def main():
         lex = None
     if lex:
         ordine, carte = nz.leggi_carte(ar.testimone, ar.radice)
+        ordine = [c for c in ordine if c in facciate]     # lo stesso perimetro del livello A
         intero, allerta = nz.normalizza((' ' + nz.CONF + ' ').join(carte[c] for c in ordine), lex)
-        tutte = len(carte)
+        tutte = len(ordine)
         n_b = parole(ar.radice, ar.testimone, ordine)
         aperti = [a for a in allerta if 'decide l' in a[2] or 'da sciogliere' in a[2]]
         applicati = [a for a in allerta if a not in aperti]

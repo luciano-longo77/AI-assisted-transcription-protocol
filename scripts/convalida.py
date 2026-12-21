@@ -35,7 +35,8 @@ applica  riporta le scelte nei csv, riga per riga attraverso ID_ERRORE, e la
 verifica controlla che i csv portino già le scelte del foglio.
 
 ESITO: l'editore scrive solo non_delegabile; ricorrente e stabilizzato li assegna
-il verdetto M4 alla misura del lotto, e qui restano vuoti.
+il verdetto M4 alla misura del lotto (metriche.py --esito), e applica li lascia
+come sono: rilanciato dopo la misura, non li cancella.
 
 Il foglio è un .xlsx e non un csv: metriche.py legge come log ogni csv di
 log/<T>/ che abbia la colonna LIVELLO.
@@ -298,7 +299,11 @@ def riga_convalidata(r, s):
     nuova['TIPO_ERRORE'] = s['CLASSE_CONFERMATA']
     nuova['AZIONE_UMANA'] = s['AZIONE_UMANA']
     nuova['DECISIONE_EDITORIALE'] = s['DECISIONE_EDITORIALE']
-    nuova['ESITO'] = 'non_delegabile' if s['NON_DELEGABILE'].lower() in (SI, 'si') else ''
+    # non_delegabile lo decide l'editore; ricorrente e stabilizzato li scrive M4 e restano
+    if s['NON_DELEGABILE'].lower() in (SI, 'si'):
+        nuova['ESITO'] = 'non_delegabile'
+    elif r['ESITO'] == 'non_delegabile':
+        nuova['ESITO'] = ''
     nota = r['NOTE']
     origine = (f'classe confermata dall\'editore ({s["PUNTO"]}; {s["MODALITA"]})'
                if s['CLASSE_CONFERMATA'] == s['CLASSE_PROPOSTA']

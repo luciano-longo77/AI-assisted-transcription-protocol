@@ -6,7 +6,7 @@ Fallisce se il numero di facciate della finestra e l'insieme delle facciate su
 cui si contano le parole non coincidono, sul repository e su un testimone
 costruito apposta con un'unita senza carte validate.
 """
-import importlib.util, json, os, shutil, subprocess, sys, tempfile, unittest
+import csv, importlib.util, json, os, shutil, subprocess, sys, tempfile, unittest
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
@@ -73,6 +73,85 @@ class Perimetro(unittest.TestCase):
         if not os.path.isdir(os.path.join(RADICE, 'bozze', 'A31')):
             self.skipTest('nessuna bozza registrata per A31')
         coincide(self, RADICE, 'A31')
+
+
+
+class M4PerModello(unittest.TestCase):
+    """M4 per classe e per modello, e la scrittura di ESITO riga per riga."""
+
+    CAMPI = ['ID_ERRORE', 'LIVELLO', 'SEGMENTO', 'LUOGO', 'N_INTERVENTI', 'TIPO_ERRORE',
+             'CORREZIONE_UMANA', 'ESITO', 'MODELLO']
+
+    def riga(self, i, seg, luogo, tipo, corr, modello, esito=''):
+        return dict(zip(self.CAMPI, [i, 'A', seg, luogo, '1', tipo, corr, esito, modello]))
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.righe = [
+            # accentazione: stessa correzione in due unita per Claude -> sistematica per Claude
+            self.riga('A-1', 'cc. 1r-1v', 'c. 1r, r. 1', 'accentazione_errata', 'più', 'Claude'),
+            self.riga('A-2', 'cc. 2r-2v', 'c. 2r, r. 1', 'accentazione_errata', 'più', 'Claude'),
+            # per Gemini un solo punto, sotto soglia su 1000 parole
+            self.riga('A-3', 'cc. 1r-1v', 'c. 1r, r. 1', 'accentazione_errata', 'più', 'Gemini'),
+            self.riga('A-4', 'cc. 1r-1v', 'c. 1r, r. 2', 'grafia_errata', 'così', 'Gemini',
+                      'non_delegabile'),
+            self.riga('A-5', 'cc. 9r-9v', 'c. 9r, r. 1', 'grafia_errata', 'così', 'Gemini')]
+        self.p = os.path.join(self.dir, 'img001.csv')
+        with open(self.p, 'w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=self.CAMPI, lineterminator='\n')
+            w.writeheader()
+            w.writerows(self.righe)
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def per_modello(self, piena=True):
+        A = self.righe[:4]       # A-5 sta fuori dai segmenti misurati
+        return {m: metriche.verdetti([r for r in A if r['MODELLO'] == m], 1000, piena)
+                for m in ('Claude', 'Gemini')}
+
+    def test_verdetto_per_modello(self):
+        v = self.per_modello()
+        self.assertEqual(v['Claude']['accentazione_errata'][3], 'ricorrente (intervento sistematico)')
+        self.assertEqual(v['Gemini']['accentazione_errata'][3], 'stabilizzato')
+        # tutte le fonti insieme: stesso punto, un intervento, e la classe resta sistematica
+        tot = metriche.verdetti(self.righe[:4], 1000, True)
+        self.assertEqual(tot['accentazione_errata'][1], 2)
+        self.assertTrue(tot['accentazione_errata'][3].startswith('ricorrente'))
+
+    def test_finestra_incompleta(self):
+        v = self.per_modello(piena=False)
+        self.assertEqual(v['Gemini']['accentazione_errata'][3], 'finestra incompleta')
+
+    def test_theta_dichiarato(self):
+        v = metriche.verdetti(self.righe[2:3], 1000, True, theta=0.5)
+        self.assertEqual(v['accentazione_errata'][3], 'ricorrente')
+
+    def test_scrivi_esito(self):
+        n = metriche.scrivi_esito([self.p], {'cc. 1r-1v', 'cc. 2r-2v'}, self.per_modello())
+        with open(self.p, encoding='utf-8', newline='') as f:
+            e = {r['ID_ERRORE']: r['ESITO'] for r in csv.DictReader(f)}
+        self.assertEqual(e, {'A-1': 'ricorrente', 'A-2': 'ricorrente', 'A-3': 'stabilizzato',
+                             'A-4': 'non_delegabile', 'A-5': ''})
+        self.assertEqual(n, 3)
+        self.assertEqual(metriche.scrivi_esito([self.p], {'cc. 1r-1v', 'cc. 2r-2v'},
+                                               self.per_modello()), 0)
+
+    def test_esito_del_lotto_2(self):
+        """Ogni riga A misurata porta il verdetto della sua classe per il suo modello."""
+        if not os.path.exists(os.path.join(RADICE, 'log', 'A31', 'img012.csv')):
+            self.skipTest('log del lotto 2 assente')
+        incluse, _ = metriche.perimetro(RADICE, 'A31')
+        facciate = [f for _, ff in incluse for f in ff]
+        n = metriche.parole(RADICE, 'A31', facciate)
+        dentro = {metriche.segmento(ff) for _, ff in incluse}
+        A = [r for r in metriche.leggi_log(RADICE, 'A31') if r['LIVELLO'] == 'A' and r['SEGMENTO'] in dentro]
+        piena = len(facciate) >= metriche.FINESTRA
+        for r in A:
+            if r['ESITO'] == 'non_delegabile':
+                continue
+            v = metriche.verdetti([x for x in A if x['MODELLO'] == r['MODELLO']], n, piena)
+            self.assertEqual(r['ESITO'], metriche.voce(v[r['TIPO_ERRORE']][3]), r['ID_ERRORE'])
 
 
 if __name__ == '__main__':

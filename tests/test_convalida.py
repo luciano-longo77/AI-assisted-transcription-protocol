@@ -202,6 +202,16 @@ class Convalida(unittest.TestCase):
         dopo = self.testi()
         convalida.applica(self.ar)                              # idempotente
         self.assertEqual(self.testi(), dopo)
+        # l'ESITO di M4 resta dopo un nuovo applica; il non_delegabile tolto si svuota
+        righe = self.leggi('img001.csv')
+        righe[0]['ESITO'] = 'ricorrente'
+        self.scrivi('img001.csv', righe)
+        self.compila({'A-004': {'NON_DELEGABILE': convalida.NO}})
+        convalida.applica(self.ar)
+        tutte = {r['ID_ERRORE']: r for r in self.leggi('img001.csv') + self.leggi('img002.csv')}
+        self.assertEqual((tutte['A-001']['ESITO'], tutte['A-004']['ESITO']), ('ricorrente', ''))
+        dopo = self.testi()
+        self.assertEqual(self.testi(), dopo)
         convalida.applica(self.ar, solo_verifica=True)
 
 
