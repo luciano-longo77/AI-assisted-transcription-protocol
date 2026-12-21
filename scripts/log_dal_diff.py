@@ -36,6 +36,10 @@ def token_validati(radice, testimone, facciate):
         sospeso, riga_sospesa = '', 0
         for i, r in enumerate(righe_validate(radice, testimone, f), 1):
             if r.startswith('<richiamo:'):
+                # la parola spezzata a fine carta precede il richiamo, come sulla carta
+                if sospeso:
+                    fuori.append((sospeso, f, riga_sospesa))
+                    sospeso = ''
                 fuori.append((compatta_richiamo(r), f, i))
                 continue
             pezzi = r.split()
@@ -69,8 +73,12 @@ def token_bozza(testo):
     t = re.sub(r'//\s*\(c\.\s*[^)]*\)', ' ', t)
     t = re.sub(r'\s*=\s*/\s*', '=', t)          # parola spezzata: si ricompone
     t = re.sub(r'(?<=\w)=(?=\w)', '', t)
+    t = re.sub(r'(<richiamo:[^>]*>)', r' \1 ', t)  # il richiamo e un token a se
     t = t.replace('/', ' ')
-    return t.split()
+    # a fine carta la parola spezzata resta con l'uguale e senza seguito: e la
+    # stessa parola che la sorgente registra senza segno
+    return [w[:-1] if w.endswith('=') and len(w) > 1 and not w.startswith('<richiamo:') else w
+            for w in t.split()]
 
 # ---------------------------------------------------------------- classi
 def classe(forma, accolta):
@@ -94,6 +102,8 @@ def classe(forma, accolta):
         return 'accentazione_errata', 'correzione'
     if re.search(r'[()]', forma):
         return 'scioglimento_abbreviazione_errato', 'scioglimento'
+    if re.search(r'[()]', accolta):
+        return 'scioglimento_abbreviazione_mancato', 'scioglimento'   # dal lotto 2 la contrazione si scioglie
     sa, sb = senza_accenti(a).lower(), senza_accenti(b).lower()
     if sa.replace('v', 'u') == sb.replace('v', 'u') or sa.replace('h', '') == sb.replace('h', '') \
             or re.sub(r'ti(?=[oa])', 'zi', sa) == re.sub(r'ti(?=[oa])', 'zi', sb):
