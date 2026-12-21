@@ -9,7 +9,8 @@ accettati in blocco; applica si ferma senza scrivere se un punto è senza confer
 senza modalità, se una classe è fuori vocabolario, se il foglio non copre gli ID dei
 csv, o se un punto accettato in blocco porta una scelta diversa dal precompilato;
 con il foglio completo riporta le scelte e la modalità riga per riga, ed è
-idempotente. Sul repository: 156 punti distinti, quattro dubbi, 35 da verificare.
+idempotente. Sul repository, dopo la convalida: 156 punti distinti, i 35 punti da
+verificare nell'ordine dichiarato, e i csv che riportano il foglio compilato.
 """
 import argparse, csv, os, shutil, tempfile, unittest
 
@@ -205,34 +206,37 @@ class Convalida(unittest.TestCase):
 
 
 class Repository(unittest.TestCase):
+    """Il lotto 2 dopo la convalida: il foglio compilato è la fonte, i csv lo riportano."""
+
+    def setUp(self):
+        self.foglio = os.path.join(RADICE, 'log', 'A31', 'convalida-lotto-2.xlsx')
+        if not os.path.exists(self.foglio):
+            self.skipTest('foglio di convalida del lotto 2 assente')
 
     def test_punti_del_lotto_2(self):
-        if not os.path.exists(os.path.join(RADICE, 'log', 'A31', 'img012.csv')):
-            self.skipTest('log del lotto 2 assente')
         P = convalida.punti(RADICE, 'A31')
         self.assertEqual(len(P), 156)
         self.assertEqual(sum(len(v) for v in P.values()), 245)
-        dubbi = sorted((k[0], k[2]) for k, ev in P.items()
-                       if convalida.dubbio(k[1], k[2], [r['FORMA_AI'] for _, r in ev]))
-        self.assertEqual(dubbi, [('c. 8v, r. 3', 'li quali'),
-                                 ('c. 8v, r. 4', 'cortesemente si accostaro'),
-                                 ('c. 8v, r. 4', 'si accostaro'),
-                                 ('c. 9r, r. 8', 'di altre')])
 
     def test_eccezioni_del_lotto_2(self):
-        """Il foglio del lotto 2 con il seme dichiarato: 4 dubbi, 21 interpretativi, 10 di campione."""
-        if not os.path.exists(os.path.join(RADICE, 'log', 'A31', 'img012.csv')):
-            self.skipTest('log del lotto 2 assente')
-        righe = []
-        for (luogo, tipo, corr), ev in convalida.punti(RADICE, 'A31').items():
-            righe.append({'DUBBIO': convalida.dubbio(tipo, corr, [r['FORMA_AI'] for _, r in ev]),
-                          'CLASSE_PROPOSTA': tipo, 'CORREZIONE_UMANA': corr})
-        r = convalida.per_eccezioni(righe, convalida.SEME, convalida.CAMPIONE)
-        motivi = [x['MOTIVO'].split(':')[0].split(' (')[0] for x in r if x['MODALITA'] == convalida.VERIFICATO]
+        """4 dubbi in testa, 21 interpretativi, 10 di campione con il seme dichiarato."""
+        r = convalida.leggi_foglio(RADICE, 'A31', 'lotto-2')
+        self.assertEqual(len(r), 156)
+        motivi = [x['MOTIVO'].split(':')[0].split(' (')[0] for x in r if x['MOTIVO']]
         self.assertEqual(motivi, ['caso dubbio'] * 4 + ['classe interpretativa'] * 21
                          + ['campione casuale delle classi meccaniche'] * 10)
         self.assertEqual([x['CORREZIONE_UMANA'] for x in r[:4]],
                          ['li quali', 'si accostaro', 'di altre', 'cortesemente si accostaro'])
+        self.assertTrue(all(f'seme {convalida.SEME}' in x['MOTIVO'] for x in r[25:35]))
+        self.assertTrue(all(x['MODALITA'] == convalida.VERIFICATO for x in r[:35]))
+
+    def test_csv_portano_il_foglio(self):
+        per_id, errori, _ = convalida.scelte(RADICE, 'A31', 'lotto-2')
+        self.assertEqual(errori, [])
+        for f in convalida.file_lotto(RADICE, 'A31'):
+            for r in convalida.leggi(f)[1]:
+                self.assertEqual(convalida.riga_convalidata(r, per_id[r['ID_ERRORE']]), r,
+                                 f'{r["ID_ERRORE"]}: il csv non porta la scelta del foglio')
 
 
 if __name__ == '__main__':
