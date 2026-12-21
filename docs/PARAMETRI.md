@@ -1,6 +1,6 @@
  # Parametri dichiarati a priori
 
-**Protocollo:** v1.2 · **Parametri fissati il:** 2026-08-23 · **Stato:** attivo · **Ultima revisione redazionale:** 2026-12-21
+**Protocollo:** v1.3 · **Parametri fissati il:** 2026-08-23 · **Stato:** attivo · **Ultima revisione redazionale:** 2026-12-21
 
 > I valori di θ, N e K sono invariati dal 23 agosto 2026. Le revisioni successive a quella data riguardano gli strumenti dichiarati e la definizione operativa della metrica, non le soglie.
 
@@ -84,7 +84,7 @@ l'idioletto del testimone, e il contesto non elimina il meccanismo, ne cambia il
 
 ## Modelli confrontati
 
-Gemini e Claude, ai livelli A (diplomatico) e B (interpretativo), con gli stessi prompt incapsulati come skill/Gem versionate, identiche a ogni esecuzione. Versioni correnti: **Prompt A v1.7, Prompt B v2.3**. Il pilota di novembre è stato eseguito sotto **Prompt A v1.4 e Prompt B v2.1**, superate dalle correzioni che il pilota stesso ha prodotto; le due coppie sono registrate distintamente nel foglio PARAMETRI del log (`Skill` e `Skill (correnti nel repo)`). La versione del prompt è **tenuta costante** dentro una stessa applicazione, così che l'unica differenza fra le esecuzioni confrontate sia il modello: il prompt è la variabile controllata dell'esperimento, il modello la variabile indipendente.
+Gemini e Claude, ai livelli A (diplomatico) e B (interpretativo), con gli stessi prompt incapsulati come skill/Gem versionate, identiche a ogni esecuzione. Versioni correnti: **Prompt A v1.9, Prompt B v2.5**, sotto il **protocollo v1.3**. Il pilota di novembre è stato eseguito sotto **Prompt A v1.4 e Prompt B v2.1**, superate dalle correzioni che il pilota stesso ha prodotto; le due coppie sono registrate distintamente nel foglio PARAMETRI del log (`Skill` e `Skill (correnti nel repo)`). La versione del prompt è **tenuta costante** dentro una stessa applicazione, così che l'unica differenza fra le esecuzioni confrontate sia il modello: il prompt è la variabile controllata dell'esperimento, il modello la variabile indipendente.
 
 **Dal lotto 2 le fonti sono tre al livello A e due al livello B.** Alle due sessioni cieche per modello
 si aggiunge la **sessione primaria a contesto esteso**, che ha in memoria il protocollo, le norme
@@ -105,6 +105,7 @@ Il livello B è governato dalla **[*Nota al testo*](Nota_al_testo.md) v1.0**, ch
 ## Dove sono registrati anche
 
 - Foglio `PARAMETRI` in `data/LOG_editoriale_AI_template.xlsx` (strumento vuoto); il log popolato della prima applicazione è in `Archive/`
+- Foglio `PARAMETRI` in `data/LOG_editoriale_AI.xlsx`: **fermo al lotto 1**, con l'unità 7 sotto Prompt A v1.7 (2026-12-11). Il file è il registro compilato a mano fino ad allora e la fonte da cui `scripts/log_da_xlsx.py` rigenera e verifica `log/A31/storico/`; dal lotto 2 il log vive nei csv di `log/A31/`. Il foglio non si aggiorna, perché riscriverlo farebbe divergere lo storico dalla sua fonte. Per i parametri correnti fanno fede `data/PARAMETRI.csv` e questo documento.
 - `schema/data-dictionary.md` (sezione PARAMETRI e Metrica)
 - `Archive/.zenodo.json` (metadati di deposito della prima applicazione; il repository attivo non ha ancora metadati di deposito propri)
 
