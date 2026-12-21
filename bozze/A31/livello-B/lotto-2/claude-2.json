@@ -1,0 +1,32 @@
+{
+ "avvisi": [],
+ "carte": 10,
+ "data": "2026-12-14",
+ "facciate": [
+  "005v",
+  "006r",
+  "006v",
+  "007r",
+  "007v",
+  "008r",
+  "008v",
+  "009r",
+  "009v",
+  "010r"
+ ],
+ "fonte": "claude",
+ "livello": "B",
+ "modello": "claude-opus-5",
+ "nota": "passata cieca del livello B, chat indipendente, sotto Prompt B v2.5 sul diplomatico validato del lotto 2, con il profilo del lotto 1 fermo come terzo ingresso; copia byte per byte di carte/A31/livello-B/claude-2.txt",
+ "operatore": "Luciano Longo",
+ "parole": 1045,
+ "passata": 2,
+ "prompt": "prompts/prompt-B-interpretativa.md",
+ "protocollo": "1.3",
+ "righe": null,
+ "sha256": "d0686efc4aa6186ff71793ca9337e1a93803ed8026c458629b51d5d80615a010",
+ "testimone": "A31",
+ "tratto": "lotto-2",
+ "versione_prompt": "2.5",
+ "via": "interfaccia"
+}
