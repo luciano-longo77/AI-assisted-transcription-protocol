@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.22.1-testate · 2026-12-21](#0221-testate---2026-12-21)
 - [0.22.0-da-fare-del-lotto-2 · 2026-12-21](#0220-da-fare-del-lotto-2---2026-12-21)
 - [0.21.0-chiusura-lotto-2 · 2026-12-21](#0210-chiusura-lotto-2---2026-12-21)
 - [0.20.0-lotto-2-livello-B · 2026-12-14](#0200-lotto-2-livello-b---2026-12-14)
@@ -31,6 +32,25 @@
 - [0.3.0-protocolloA · 2026-08-25](#030-protocolloa---2026-08-25)
 - [0.2.0-rodaggio · 2026-08-25](#020-rodaggio---2026-08-25)
 - [0.1.0-setup · 2026-08](#010-setup---2026-08)
+
+---
+## [0.22.1-testate] - 2026-12-21
+Svuota il «Da fare» di 0.22.0: le testate dei prodotti dichiarano lo stato del repository, frontespizio-c. 10r, 20 facciate, protocollo v1.3, Prompt A v1.9 e Prompt B v2.6.
+
+### Corretto
+- **`norma/A31-teiHeader-B.xml`, la testata del TEI interpretativo.** Era ferma al lotto 1, con «frontespizio-c. 5r», «10 facciate» e «protocollo v1.2». Ora porta:
+  - titolo, `summary` e `appInfo` sul protocollo v1.3 e sulle 20 facciate;
+  - la provenienza del lotto 2 nel `respStmt`: Claude e Gemini, due passate cieche ciascuno sotto Prompt B v2.5;
+  - un `respStmt` per la generazione del testo da `normalizza.py`, con il riscontro sul testo convalidato;
+  - nell'`editorialDecl`, le decisioni di regime R1-R4, la versione corrente Prompt B v2.6, le oscillazioni del lotto 2 che non si uniformano e le 59 decisioni di lettura;
+  - una voce di `revisionDesc` del 2026-12-21.
+- **`norma/A31-teiHeader.xml`, la testata del TEI diplomatico.** Anche questa era a «frontespizio-c. 5r» e «protocollo v1.2». Ora porta titolo, data e `summary` sulle 20 facciate e sui due lotti, la provenienza del lotto 2 sotto Prompt A v1.9, la regola R1 per gli scioglimenti e i 19 richiami in cinque comportamenti. L'ultimo richiamo non classificato è `hauen=` e non più `Madre`. Il log del lotto 2 è indicato in `log/A31/`.
+- **Le due intestazioni markdown**, `norma/A31-md-testa.md` e `norma/A31-md-testa-B.md`. La diplomatica passa a «frontespizio–c. 10r» nella prima riga, nell'indice e nell'intestazione del testo. Il suo paragrafo sul confine di carta diceva una sola norma «costante su tutte le carte», e il lotto 2 l'ha smentita: ora descrive i comportamenti del richiamo e rimanda al profilo. L'interpretativa dichiara le 20 facciate, R1-R4, le decisioni di lettura e la coincidenza con il testo convalidato.
+- **`genera.py`: gli scioglimenti fra tonde delle carte del lotto 2 non erano codificati.** `P(ad)re`, `P(ad)ri`, `Pal(er)mo` e `Sig(no)re` passavano nel TEI diplomatico come testo, con le parentesi. Ora sono `expan` con `ex`, senza `abbr`, perché la forma vergata non è nelle carte. Il riscontro fra TEI e markdown continua a passare, e un test nuovo controlla che nel corpo non resti nessuna tonda.
+- **Il profilo del testimone diceva che `perfettione` si conserva ai due livelli.** Non è vero: al livello B diventa *perfezione* per N4, mentre `perficione` resta. Il CHANGELOG 0.22.0 la elenca fra le oscillazioni conservate per lo stesso errore.
+
+### Da fare
+- **La diplomatica in markdown scioglie il siglum `S.` anche nelle cc. 5v-10r.** `genera_md.py` applica l'elenco delle abbreviazioni a tutte le carte e scrive `S(an)`, mentre per R1 il lotto 2 conserva `S.`. Il TEI non perde nulla, perché porta tutte e due le forme. L'intestazione dichiara il fatto. Va deciso se il markdown debba distinguere i due lotti.
 
 ---
 ## [0.22.0-da-fare-del-lotto-2] - 2026-12-21

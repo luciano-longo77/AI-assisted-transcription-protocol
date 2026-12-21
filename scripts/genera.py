@@ -21,10 +21,14 @@ def piano(ab):
         out[chiave] = f'<choice><abbr>{k}</abbr><expan>{v["expan"]}</expan></choice>'
     return dict(sorted(out.items(), key=lambda x: -len(x[0])))
 
+# lo scioglimento fra tonde scritto nella carta (regime R1, dal lotto 2): la forma
+# vergata non e nelle carte, percio il luogo porta expan senza abbr
+SCIOLTO = re.compile(r"(?<![\w<>/])(\w*)\((\w+)\)(\w*)")
+
 def riga_tei(r, ab):
     for chiave, markup in ab.items():
         r = r.replace(chiave, markup)
-    return r
+    return SCIOLTO.sub(lambda m: f'<expan>{m.group(1)}<ex>{m.group(2)}</ex>{m.group(3)}</expan>', r)
 
 def genera(src, T, nome_pb):
     ab_raw, st, dec = carica(src, T)

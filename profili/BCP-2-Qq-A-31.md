@@ -82,11 +82,11 @@ Nelle 20 facciate attestate ci sono **158 caratteri accentati** su 1952 parole, 
 | `perficione` | *perfezione* | c. 5r r. 5 |
 | `segne` | *segno* | c. 4r r. 10 |
 | `infancia` | *infanzia* | c. 4r r. 9 |
-| `perfettione` | *perfezione* | c. 5v r. 6 e r. 10, contro `perficione` di c. 5r r. 5: la stessa parola in due grafie a una carta di distanza |
+| `perfettione` | *perfezione* | c. 5v r. 6 e r. 10, contro `perficione` di c. 5r r. 5: la stessa parola in due grafie a una carta di distanza. Al livello B `perfettione` diventa *perfezione* per N4, perché il nesso latinizzante è regolare; `perficione` resta |
 | `Virginità` / `Verginità` | *verginità* | `Virginità` c. 7v r. 11; `Verginità` c. 8r r. 8, c. 8v r. 7 |
 | `Luiggi` / `Luigi` | | `Luigi` c. 1r r. 14, c. 2v r. 8; `Luiggi` c. 7r r. 13, c. 7v r. 1 e r. 3 |
 
-Tutte **si conservano ai due livelli**, e le oscillazioni non si uniformano. `segne` è forma medio-dialettale fissata dall'editore, non errore; `perficione` resta anche al livello B perché la normalizzazione cambierebbe la qualità della vocale, vietata dal § 1 del Prompt B.
+Tutte **si conservano ai due livelli**, tranne `perfettione`, che al livello B si normalizza per N4; le oscillazioni non si uniformano. `segne` è forma medio-dialettale fissata dall'editore, non errore; `perficione` resta anche al livello B perché la normalizzazione cambierebbe la qualità della vocale, vietata dal § 1 del Prompt B.
 
 Sono le forme su cui i modelli sbagliano in silenzio: nessuna delle quattro passate ha segnalato un dubbio su `segne`, e tre su quattro hanno normalizzato `perficione`.
 
