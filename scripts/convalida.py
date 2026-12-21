@@ -11,14 +11,27 @@ il caso non delegabile. Gli eventi ripetuti fra le fonti condividono il punto
 (LUOGO, TIPO_ERRORE, CORREZIONE_UMANA, la stessa chiave con cui metriche.py
 deduplica), e si convalidano una volta sola.
 
+La convalida si fa per eccezioni. prepara precompila ogni punto con la classe
+proposta e NON_DELEGABILE = no, e mette in testa, evidenziati, i punti che l'editore
+verifica uno per uno (MODALITA «verificato dall'editore»):
+  1. i casi dubbi, cioè omissioni e duplicazioni in cui la forma c'è;
+  2. tutti i punti delle classi interpretative (INTERPRETATIVE);
+  3. un campione casuale di --campione punti fra le classi meccaniche
+     (MECCANICHE), estratto con il seme --seme, dichiarato nel foglio METODO.
+Gli altri punti delle classi meccaniche sono «accettato in blocco». Una classe che
+non sta in nessuno dei due elenchi va fra i punti da verificare.
+
 prepara  scrive log/<T>/convalida-<lotto>.xlsx dai csv del lotto, log/<T>/*.csv:
-         una riga per punto, i casi dubbi in testa, tre colonne da compilare
-         (CLASSE_CONFERMATA, DECISIONE_EDITORIALE, NON_DELEGABILE) e AZIONE_UMANA
-         modificabile. Non sovrascrive un foglio esistente senza --forza.
-applica  riporta le scelte nei csv, riga per riga attraverso ID_ERRORE. Si ferma,
-         senza scrivere niente, se un punto è senza conferma, se una classe o
-         un'azione non sono nel vocabolario di data/LISTE.csv, o se il foglio non
-         copre esattamente gli ID dei csv.
+         una riga per punto, i punti da verificare in testa, i tre campi
+         CLASSE_CONFERMATA, DECISIONE_EDITORIALE e NON_DELEGABILE modificabili con
+         AZIONE_UMANA. Non sovrascrive un foglio esistente senza --forza.
+applica  riporta le scelte nei csv, riga per riga attraverso ID_ERRORE, e la
+         modalità nella nota. Si ferma, senza scrivere niente, se un punto è senza
+         conferma o senza modalità, se una classe o un'azione non sono nel
+         vocabolario di data/LISTE.csv, se il foglio non copre esattamente gli ID
+         dei csv, o se un punto accettato in blocco porta una scelta diversa dal
+         precompilato (classe corretta o non delegabile): quel punto è stato
+         verificato, e la modalità lo deve dire.
 verifica controlla che i csv portino già le scelte del foglio.
 
 ESITO: l'editore scrive solo non_delegabile; ricorrente e stabilizzato li assegna
@@ -27,13 +40,19 @@ il verdetto M4 alla misura del lotto, e qui restano vuoti.
 Il foglio è un .xlsx e non un csv: metriche.py legge come log ogni csv di
 log/<T>/ che abbia la colonna LIVELLO.
 """
-import argparse, csv, glob, os, re, sys
+import argparse, csv, glob, os, random, re, sys
 
-COLONNE = ['PUNTO', 'DUBBIO', 'SEGMENTO', 'LUOGO', 'CORREZIONE_UMANA', 'FORME_AI', 'FONTI',
+COLONNE = ['PUNTO', 'MODALITA', 'MOTIVO', 'SEGMENTO', 'LUOGO', 'CORREZIONE_UMANA', 'FORME_AI', 'FONTI',
            'N_EVENTI', 'ID_ERRORE', 'CLASSE_PROPOSTA', 'AZIONE_UMANA',
            'CLASSE_CONFERMATA', 'DECISIONE_EDITORIALE', 'NON_DELEGABILE']
 DA_COMPILARE = ('CLASSE_CONFERMATA', 'DECISIONE_EDITORIALE', 'NON_DELEGABILE')
 SI, NO = 'sì', 'no'
+VERIFICATO, BLOCCO = "verificato dall'editore", 'accettato in blocco'
+INTERPRETATIVE = ('omissione_testo', 'duplicazione_testo', 'scioglimento_abbreviazione_errato',
+                  'scioglimento_abbreviazione_mancato', 'grafia_errata')
+MECCANICHE = ('accentazione_errata', 'punteggiatura_errata', 'maiuscola_minuscola_errata',
+              'confusione_grafica', 'unione_separazione_errata')
+SEME, CAMPIONE = 20261221, 10
 
 # ---------------------------------------------------------------- dati
 def file_lotto(radice, T):
@@ -95,7 +114,7 @@ def prepara(ar):
     dest = os.path.join(ar.radice, 'log', ar.testimone, f'convalida-{ar.lotto}.xlsx')
     if os.path.exists(dest) and not ar.forza:
         sys.exit(f'{dest} esiste: contiene le scelte dell\'editore e non si sovrascrive '
-                 f'(--forza per rifarlo vuoto)')
+                 f'(--forza per rifarlo dal log)')
     tipi, azioni = vocabolario(ar.radice)
     P = punti(ar.radice, ar.testimone)
     if not P:
@@ -116,11 +135,8 @@ def prepara(ar):
             'FONTI': ', '.join(fonti), 'N_EVENTI': len(ev),
             'ID_ERRORE': ' '.join(r['ID_ERRORE'] for _, r in ev),
             'CLASSE_PROPOSTA': tipo, 'AZIONE_UMANA': azione,
-            'CLASSE_CONFERMATA': '', 'DECISIONE_EDITORIALE': '', 'NON_DELEGABILE': ''})
-    # i casi dubbi in testa, il resto nell'ordine del log
-    righe = [r for r in righe if r['DUBBIO']] + [r for r in righe if not r['DUBBIO']]
-    for i, r in enumerate(righe, 1):
-        r['PUNTO'] = f'P-{i:03d}'
+            'CLASSE_CONFERMATA': tipo, 'DECISIONE_EDITORIALE': '', 'NON_DELEGABILE': NO})
+    righe = per_eccezioni(righe, ar.seme, ar.campione)
 
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -132,13 +148,14 @@ def prepara(ar):
         PatternFill('solid', fgColor='E2EFDA')
     for c in ws[1]:
         c.font = grassetto
-        if c.value in DA_COMPILARE or c.value == 'AZIONE_UMANA':
+        if c.value in DA_COMPILARE or c.value in ('AZIONE_UMANA', 'MODALITA'):
             c.fill = verde
-    for riga in ws.iter_rows(min_row=2):
-        if riga[COLONNE.index('DUBBIO')].value:
+    arancio = PatternFill('solid', fgColor='F8CBAD')
+    for riga, r in zip(ws.iter_rows(min_row=2), righe):
+        if r['MODALITA'] == VERIFICATO:
             for c in riga:
-                c.fill = giallo
-    larghezze = {'PUNTO': 8, 'DUBBIO': 40, 'SEGMENTO': 12, 'LUOGO': 16, 'CORREZIONE_UMANA': 28,
+                c.fill = arancio if r['DUBBIO'] else giallo
+    larghezze = {'PUNTO': 8, 'MODALITA': 22, 'MOTIVO': 40, 'SEGMENTO': 12, 'LUOGO': 16, 'CORREZIONE_UMANA': 28,
                  'FORME_AI': 36, 'FONTI': 22, 'N_EVENTI': 9, 'ID_ERRORE': 24,
                  'CLASSE_PROPOSTA': 30, 'AZIONE_UMANA': 16, 'CLASSE_CONFERMATA': 30,
                  'DECISIONE_EDITORIALE': 40, 'NON_DELEGABILE': 15}
@@ -151,24 +168,75 @@ def prepara(ar):
 
     # i vocabolari in un foglio a parte, e le colonne da compilare legate a quelli
     lv = wb.create_sheet('VOCABOLARI')
-    lv.append(['TIPO_ERRORE', 'AZIONE_UMANA', 'NON_DELEGABILE'])
+    lv.append(['TIPO_ERRORE', 'AZIONE_UMANA', 'NON_DELEGABILE', 'MODALITA'])
     t, a = sorted(tipi), sorted(azioni)
     for i in range(max(len(t), len(a), 2)):
         lv.append([t[i] if i < len(t) else None, a[i] if i < len(a) else None,
-                   [SI, NO][i] if i < 2 else None])
+                   [SI, NO][i] if i < 2 else None, [VERIFICATO, BLOCCO][i] if i < 2 else None])
     n = len(righe) + 1
     for col, rif in (('CLASSE_CONFERMATA', f'VOCABOLARI!$A$2:$A${len(t) + 1}'),
                      ('AZIONE_UMANA', f'VOCABOLARI!$B$2:$B${len(a) + 1}'),
-                     ('NON_DELEGABILE', 'VOCABOLARI!$C$2:$C$3')):
+                     ('NON_DELEGABILE', 'VOCABOLARI!$C$2:$C$3'),
+                     ('MODALITA', 'VOCABOLARI!$D$2:$D$3')):
         lettera = openpyxl.utils.get_column_letter(COLONNE.index(col) + 1)
         dv = DataValidation(type='list', formula1=f'={rif}', allow_blank=True)
         dv.add(f'{lettera}2:{lettera}{n}')
         ws.add_data_validation(dv)
 
+    # il metodo, con il seme, nel foglio stesso
+    conta = lambda f: sum(1 for r in righe if f(r))
+    gruppi = [('casi dubbi', conta(lambda r: r['DUBBIO'])),
+              ('classi interpretative', conta(lambda r: not r['DUBBIO'] and r['MODALITA'] == VERIFICATO
+                                              and r['CLASSE_PROPOSTA'] not in MECCANICHE)),
+              ('campione delle classi meccaniche', conta(lambda r: not r['DUBBIO'] and r['MODALITA'] == VERIFICATO
+                                                         and r['CLASSE_PROPOSTA'] in MECCANICHE)),
+              ('accettati in blocco', conta(lambda r: r['MODALITA'] == BLOCCO))]
+    me = wb.create_sheet('METODO')
+    for riga in (['convalida per eccezioni'], [],
+                 ['seme del campione', ar.seme], ['punti del campione', ar.campione],
+                 ['estrazione', 'random.Random(seme).sample sui punti delle classi meccaniche '
+                                'non dubbi, nell\'ordine del log'],
+                 ['classi interpretative', ', '.join(INTERPRETATIVE)],
+                 ['classi meccaniche', ', '.join(MECCANICHE)], [],
+                 ['gruppo', 'punti'], *[[g, k] for g, k in gruppi],
+                 ['da verificare in tutto', conta(lambda r: r['MODALITA'] == VERIFICATO)],
+                 ['punti in tutto', len(righe)]):
+        me.append(riga)
+    me.column_dimensions['A'].width = 34
+    me.column_dimensions['B'].width = 90
+
     wb.save(dest)
     print(f'scritto {os.path.relpath(dest, ar.radice)}: {len(righe)} punti, '
-          f'{sum(1 for r in righe if r["DUBBIO"])} dubbi in testa, '
-          f'{sum(r["N_EVENTI"] for r in righe)} eventi')
+          f'{sum(r["N_EVENTI"] for r in righe)} eventi; seme {ar.seme}')
+    for g, k in gruppi:
+        print(f'  {g}: {k}')
+    print(f'  da verificare in tutto: {conta(lambda r: r["MODALITA"] == VERIFICATO)}')
+
+def per_eccezioni(righe, seme, campione):
+    """Ordina e marca i punti: dubbi, interpretativi, campione, poi il blocco."""
+    dubbi = [r for r in righe if r['DUBBIO']]
+    interp = [r for r in righe if not r['DUBBIO'] and r['CLASSE_PROPOSTA'] not in MECCANICHE]
+    mecc = [r for r in righe if not r['DUBBIO'] and r['CLASSE_PROPOSTA'] in MECCANICHE]
+    scelti = set(random.Random(seme).sample(range(len(mecc)), min(campione, len(mecc))))
+    camp = [r for i, r in enumerate(mecc) if i in scelti]
+    blocco = [r for i, r in enumerate(mecc) if i not in scelti]
+    for r in dubbi:
+        r['MOTIVO'] = 'caso dubbio: ' + r['DUBBIO']
+    for r in interp:
+        r['MOTIVO'] = ('classe interpretativa' if r['CLASSE_PROPOSTA'] in INTERPRETATIVE
+                       else 'classe fuori dagli elenchi delle meccaniche e delle interpretative')
+    for r in camp:
+        r['MOTIVO'] = f'campione casuale delle classi meccaniche (seme {seme})'
+    for r in blocco:
+        r['MOTIVO'] = ''
+    for r in dubbi + interp + camp:
+        r['MODALITA'] = VERIFICATO
+    for r in blocco:
+        r['MODALITA'] = BLOCCO
+    fuori = dubbi + interp + camp + blocco
+    for i, r in enumerate(fuori, 1):
+        r['PUNTO'] = f'P-{i:03d}'
+    return fuori
 
 # ---------------------------------------------------------------- applica
 def leggi_foglio(radice, T, lotto):
@@ -204,6 +272,12 @@ def scelte(radice, T, lotto):
         nd = r['NON_DELEGABILE'].lower()
         if nd not in (SI, NO, 'si'):
             errori.append(f'{p} ({r["LUOGO"]}): NON_DELEGABILE deve essere {SI} o {NO}')
+        if r['MODALITA'] not in (VERIFICATO, BLOCCO):
+            errori.append(f'{p}: MODALITA deve essere «{VERIFICATO}» o «{BLOCCO}»')
+        elif r['MODALITA'] == BLOCCO and (r['CLASSE_CONFERMATA'] != r['CLASSE_PROPOSTA']
+                                          or nd in (SI, 'si')):
+            errori.append(f'{p} ({r["LUOGO"]}): scelta diversa dal precompilato in un punto '
+                          f'accettato in blocco: la modalità è «{VERIFICATO}»')
         for i in r['ID_ERRORE'].split():
             if i in per_id:
                 errori.append(f'{i} sta in due punti: {per_id[i]["PUNTO"]} e {p}')
@@ -226,9 +300,10 @@ def riga_convalidata(r, s):
     nuova['DECISIONE_EDITORIALE'] = s['DECISIONE_EDITORIALE']
     nuova['ESITO'] = 'non_delegabile' if s['NON_DELEGABILE'].lower() in (SI, 'si') else ''
     nota = r['NOTE']
-    origine = (f'classe confermata dall\'editore ({s["PUNTO"]})'
+    origine = (f'classe confermata dall\'editore ({s["PUNTO"]}; {s["MODALITA"]})'
                if s['CLASSE_CONFERMATA'] == s['CLASSE_PROPOSTA']
-               else f'classe corretta dall\'editore ({s["PUNTO"]}; proposta {s["CLASSE_PROPOSTA"]})')
+               else f'classe corretta dall\'editore ({s["PUNTO"]}; {s["MODALITA"]}; '
+                    f'proposta {s["CLASSE_PROPOSTA"]})')
     nota = re.sub(r"^(classe proposta dal confronto|classe (confermata|corretta) dall'editore \([^)]*\))",
                   origine, nota)
     nuova['NOTE'] = nota
@@ -260,7 +335,10 @@ def applica(ar, solo_verifica=False):
         scrivi_csv(f, campi, out)
     nd = sum(1 for r in foglio if r['NON_DELEGABILE'].lower() in (SI, 'si'))
     corrette = sum(1 for r in foglio if r['CLASSE_CONFERMATA'] != r['CLASSE_PROPOSTA'])
-    print(f'{len(foglio)} punti convalidati ({corrette} classi corrette, {nd} non delegabili), '
+    verificati = sum(1 for r in foglio if r['MODALITA'] == VERIFICATO)
+    print(f'{len(foglio)} punti convalidati ({verificati} verificati dall\'editore, '
+          f'{len(foglio) - verificati} accettati in blocco; '
+          f'{corrette} classi corrette, {nd} non delegabili), '
           f'{toccate} righe aggiornate in {len(nuovi)} csv')
 
 def main():
@@ -270,6 +348,9 @@ def main():
     ap.add_argument('lotto', help='es. lotto-2: da il nome al foglio')
     ap.add_argument('--radice', default='.')
     ap.add_argument('--forza', action='store_true')
+    ap.add_argument('--seme', type=int, default=SEME, help=f'seme del campione (predefinito {SEME})')
+    ap.add_argument('--campione', type=int, default=CAMPIONE,
+                    help=f'punti del campione delle classi meccaniche (predefinito {CAMPIONE})')
     ar = ap.parse_args()
     if ar.azione == 'prepara':
         prepara(ar)

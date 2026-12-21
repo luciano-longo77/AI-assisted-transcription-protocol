@@ -3,10 +3,13 @@
   python3 -m unittest tests/test_convalida.py
 
 Su un testimone costruito: prepara un punto per chiave (LUOGO, TIPO_ERRORE,
-CORREZIONE_UMANA) con i casi dubbi in testa; applica si ferma senza scrivere se un
-punto è senza conferma, se una classe è fuori vocabolario o se il foglio non copre
-gli ID dei csv; con il foglio completo riporta le scelte riga per riga, ed è
-idempotente. Sul repository: 156 punti distinti, quattro dubbi.
+CORREZIONE_UMANA), precompilato, con in testa i punti da verificare (dubbi, classi
+interpretative, campione riproducibile dal seme delle classi meccaniche) e gli altri
+accettati in blocco; applica si ferma senza scrivere se un punto è senza conferma o
+senza modalità, se una classe è fuori vocabolario, se il foglio non copre gli ID dei
+csv, o se un punto accettato in blocco porta una scelta diversa dal precompilato;
+con il foglio completo riporta le scelte e la modalità riga per riga, ed è
+idempotente. Sul repository: 156 punti distinti, quattro dubbi, 35 da verificare.
 """
 import argparse, csv, os, shutil, tempfile, unittest
 
@@ -39,16 +42,24 @@ class Convalida(unittest.TestCase):
             w = csv.writer(f)
             w.writerow(['LIVELLO', 'TIPO_ERRORE', 'AZIONE_UMANA', 'ESITO', 'MODELLO'])
             for t, a in (('confusione_grafica', 'correzione'), ('omissione_testo', 'scioglimento'),
-                         ('unione_separazione_errata', ''), ('grafia_errata', '')):
+                         ('unione_separazione_errata', ''), ('grafia_errata', ''),
+                         ('accentazione_errata', ''), ('punteggiatura_errata', ''),
+                         ('maiuscola_minuscola_errata', '')):
                 w.writerow(['A', t, a, '', ''])
         self.scrivi('img001.csv', [
             riga('A-001', 'c. 1r, r. 1', 'confusione_grafica', 'fu', 'su'),
             riga('A-002', 'c. 1r, r. 1', 'confusione_grafica', 'fu', 'su', 'Gemini', 2),
             riga('A-003', 'c. 1r, r. 2', 'omissione_testo', "d'altre", 'di altre')])
-        self.scrivi('img002.csv', [riga('A-004', 'c. 1v, r. 1', 'grafia_errata', 'cosi', 'così')])
+        self.scrivi('img002.csv', [
+            riga('A-004', 'c. 1v, r. 1', 'grafia_errata', 'cosi', 'così'),
+            riga('A-005', 'c. 1v, r. 2', 'accentazione_errata', 'e', 'è'),
+            riga('A-006', 'c. 1v, r. 3', 'punteggiatura_errata', 'a', 'a,'),
+            riga('A-007', 'c. 1v, r. 4', 'maiuscola_minuscola_errata', 'dio', 'Dio')])
         # lo storico non entra nel foglio
         self.scrivi('storico/LOG_ERRORI.csv', [riga('A-000', 'c. 1r, r. 9', 'grafia_errata', 'a', 'b')])
-        self.ar = argparse.Namespace(radice=self.dir, testimone='T', lotto='lotto-x', forza=False)
+        # quattro punti meccanici, due nel campione
+        self.ar = argparse.Namespace(radice=self.dir, testimone='T', lotto='lotto-x', forza=False,
+                                     seme=7, campione=2)
         self.foglio = os.path.join(self.dir, 'log', 'T', 'convalida-lotto-x.xlsx')
 
     def tearDown(self):
@@ -68,67 +79,99 @@ class Convalida(unittest.TestCase):
         return {n: open(os.path.join(self.dir, 'log', 'T', n), 'rb').read()
                 for n in ('img001.csv', 'img002.csv')}
 
+    def righe_foglio(self):
+        ws = openpyxl.load_workbook(self.foglio)['CONVALIDA']
+        r = list(ws.iter_rows(values_only=True))
+        return [dict(zip(r[0], x)) for x in r[1:]]
+
+    def punto(self, id_errore):
+        """Il PUNTO che raccoglie un ID."""
+        return next(r['PUNTO'] for r in self.righe_foglio() if id_errore in r['ID_ERRORE'].split())
+
     def compila(self, scelte):
-        """scelte: {PUNTO: (classe, decisione, non_delegabile)}"""
+        """scelte: {ID_ERRORE: {colonna: valore}}, sul punto che raccoglie quell'ID."""
         wb = openpyxl.load_workbook(self.foglio)
         ws = wb['CONVALIDA']
         c = {v: i for i, v in enumerate(next(ws.iter_rows(max_row=1, values_only=True)))}
         for r in ws.iter_rows(min_row=2):
-            if r[c['PUNTO']].value in scelte:
-                cl, dec, nd = scelte[r[c['PUNTO']].value]
-                r[c['CLASSE_CONFERMATA']].value = cl
-                r[c['DECISIONE_EDITORIALE']].value = dec
-                r[c['NON_DELEGABILE']].value = nd
+            for i, valori in scelte.items():
+                if i in r[c['ID_ERRORE']].value.split():
+                    for col, v in valori.items():
+                        r[c[col]].value = v
         wb.save(self.foglio)
 
-    def righe_foglio(self):
-        ws = openpyxl.load_workbook(self.foglio)['CONVALIDA']
-        return list(ws.iter_rows(values_only=True))
+    def bloccati(self):
+        return [r['ID_ERRORE'].split()[0] for r in self.righe_foglio()
+                if r['MODALITA'] == convalida.BLOCCO]
 
     def test_prepara(self):
         convalida.prepara(self.ar)
         r = self.righe_foglio()
-        self.assertEqual(list(r[0]), convalida.COLONNE)
-        self.assertEqual(len(r) - 1, 3, 'tre punti: A-001 e A-002 sono lo stesso punto')
-        self.assertEqual(r[1][0], 'P-001')
-        self.assertTrue(r[1][1], 'il caso dubbio (omissione con forma) va in testa')
-        self.assertEqual(r[1][8], 'A-003')
-        self.assertEqual((r[2][6], r[2][7], r[2][8]), ('Claude-1, Gemini-2', 2, 'A-001 A-002'))
-        self.assertNotIn('A-000', ' '.join(str(x[8]) for x in r[1:]))
+        self.assertEqual(len(r), 6, 'sei punti: A-001 e A-002 sono lo stesso punto')
+        self.assertEqual([x['PUNTO'] for x in r], [f'P-00{i}' for i in range(1, 7)])
+        # in testa il dubbio, poi la classe interpretativa, poi il campione, poi il blocco
+        self.assertEqual((r[0]['ID_ERRORE'], r[0]['MOTIVO'][:12]), ('A-003', 'caso dubbio:'))
+        self.assertEqual((r[1]['ID_ERRORE'], r[1]['MOTIVO']), ('A-004', 'classe interpretativa'))
+        self.assertEqual([x['MODALITA'] for x in r], [convalida.VERIFICATO] * 4 + [convalida.BLOCCO] * 2)
+        self.assertTrue(all('seme 7' in x['MOTIVO'] for x in r[2:4]))
+        self.assertTrue(all(x['CLASSE_PROPOSTA'] in convalida.MECCANICHE for x in r[2:]))
+        # precompilato
+        self.assertTrue(all(x['CLASSE_CONFERMATA'] == x['CLASSE_PROPOSTA'] for x in r))
+        self.assertTrue(all(x['NON_DELEGABILE'] == convalida.NO for x in r))
+        self.assertNotIn('A-000', ' '.join(x['ID_ERRORE'] for x in r))
+        metodo = dict(x for x in openpyxl.load_workbook(self.foglio)['METODO'].iter_rows(values_only=True)
+                      if x[0])
+        self.assertEqual((metodo['seme del campione'], metodo['da verificare in tutto']), (7, 4))
         with self.assertRaises(SystemExit):
             convalida.prepara(self.ar)     # non sovrascrive le scelte
 
-    def test_senza_conferma_nessuna_scrittura(self):
+    def test_campione_riproducibile(self):
+        convalida.prepara(self.ar)
+        primo = self.bloccati()
+        self.ar.forza = True
+        convalida.prepara(self.ar)
+        self.assertEqual(self.bloccati(), primo, 'stesso seme, stesso campione')
+        self.ar.campione = 0
+        convalida.prepara(self.ar)
+        self.assertEqual(len(self.bloccati()), 4)
+
+    def fallisce_senza_scrivere(self, scelte):
         convalida.prepara(self.ar)
         prima = self.testi()
-        self.compila({'P-001': ('unione_separazione_errata', '', 'no'),
-                      'P-002': ('confusione_grafica', '', 'no')})       # P-003 manca
+        self.compila(scelte)
         with self.assertRaises(SystemExit):
             convalida.applica(self.ar)
         self.assertEqual(self.testi(), prima)
+
+    def test_senza_conferma(self):
+        self.fallisce_senza_scrivere({'A-004': {'CLASSE_CONFERMATA': None}})
 
     def test_classe_fuori_vocabolario(self):
-        convalida.prepara(self.ar)
-        prima = self.testi()
-        self.compila({'P-001': ('elisione', '', 'no'), 'P-002': ('confusione_grafica', '', 'no'),
-                      'P-003': ('grafia_errata', '', 'no')})
-        with self.assertRaises(SystemExit):
-            convalida.applica(self.ar)
-        self.assertEqual(self.testi(), prima)
+        self.fallisce_senza_scrivere({'A-003': {'CLASSE_CONFERMATA': 'elisione'}})
 
     def test_non_delegabile_obbligatorio(self):
+        self.fallisce_senza_scrivere({'A-003': {'NON_DELEGABILE': None}})
+
+    def test_modalita_obbligatoria(self):
+        self.fallisce_senza_scrivere({'A-003': {'MODALITA': None}})
+
+    def test_scelta_diversa_in_un_punto_accettato_in_blocco(self):
         convalida.prepara(self.ar)
-        self.compila({'P-001': ('unione_separazione_errata', '', ''),
-                      'P-002': ('confusione_grafica', '', 'no'), 'P-003': ('grafia_errata', '', 'no')})
-        with self.assertRaises(SystemExit):
-            convalida.applica(self.ar)
+        b = self.bloccati()[0]
+        prima = self.testi()
+        for diversa in ({'CLASSE_CONFERMATA': 'grafia_errata'}, {'NON_DELEGABILE': convalida.SI}):
+            convalida.prepara(argparse.Namespace(**{**vars(self.ar), 'forza': True}))
+            self.compila({b: diversa})
+            with self.assertRaises(SystemExit):
+                convalida.applica(self.ar)
+            self.assertEqual(self.testi(), prima)
+        self.compila({b: {'MODALITA': convalida.VERIFICATO}})
+        convalida.applica(self.ar)      # dichiarato verificato: passa
 
     def test_foglio_che_non_copre_i_csv(self):
         convalida.prepara(self.ar)
-        self.compila({'P-001': ('unione_separazione_errata', '', 'no'),
-                      'P-002': ('confusione_grafica', '', 'no'), 'P-003': ('grafia_errata', '', 'no')})
         righe = self.leggi('img002.csv')
-        righe.append(riga('A-005', 'c. 1v, r. 2', 'grafia_errata', 'e', 'è'))
+        righe.append(riga('A-008', 'c. 1v, r. 5', 'grafia_errata', 'e', 'è'))
         self.scrivi('img002.csv', righe)
         prima = self.testi()
         with self.assertRaises(SystemExit):
@@ -137,22 +180,26 @@ class Convalida(unittest.TestCase):
 
     def test_applica(self):
         convalida.prepara(self.ar)
-        self.compila({'P-001': ('unione_separazione_errata', 'elisione sciolta: d\'altre', 'no'),
-                      'P-002': ('confusione_grafica', '', 'no'),
-                      'P-003': ('grafia_errata', 'accento da norma', 'sì')})
+        self.compila({'A-003': {'CLASSE_CONFERMATA': 'unione_separazione_errata',
+                                'DECISIONE_EDITORIALE': "elisione sciolta: d'altre"},
+                      'A-004': {'NON_DELEGABILE': convalida.SI}})
+        b = self.bloccati()[0]
         convalida.applica(self.ar)
-        a, b = self.leggi('img001.csv'), self.leggi('img002.csv')
-        self.assertEqual([r['ID_ERRORE'] for r in a + b], ['A-001', 'A-002', 'A-003', 'A-004'])
-        self.assertEqual([r['TIPO_ERRORE'] for r in a],
-                         ['confusione_grafica', 'confusione_grafica', 'unione_separazione_errata'])
-        self.assertEqual(a[2]['DECISIONE_EDITORIALE'], "elisione sciolta: d'altre")
-        self.assertTrue(a[2]['NOTE'].startswith(
-            "classe corretta dall'editore (P-001; proposta omissione_testo); m, passata 1"))
-        self.assertTrue(a[0]['NOTE'].startswith("classe confermata dall'editore (P-002)"))
-        self.assertEqual([r['ESITO'] for r in a + b], ['', '', '', 'non_delegabile'])
-        self.assertEqual(a[0]['FORMA_AI'], 'fu')        # i campi del confronto non si toccano
+        tutte = {r['ID_ERRORE']: r for r in self.leggi('img001.csv') + self.leggi('img002.csv')}
+        self.assertEqual(sorted(tutte), [f'A-00{i}' for i in range(1, 8)])
+        a3, a4 = tutte['A-003'], tutte['A-004']
+        self.assertEqual(a3['TIPO_ERRORE'], 'unione_separazione_errata')
+        self.assertEqual(a3['DECISIONE_EDITORIALE'], "elisione sciolta: d'altre")
+        self.assertTrue(a3['NOTE'].startswith("classe corretta dall'editore (P-001; verificato "
+                                              "dall'editore; proposta omissione_testo); m, passata 1"))
+        self.assertTrue(a4['NOTE'].startswith("classe confermata dall'editore (P-002; verificato "
+                                              "dall'editore); m, passata 1"))
+        self.assertIn('; accettato in blocco)', tutte[b]['NOTE'])
+        self.assertEqual([tutte[i]['ESITO'] for i in sorted(tutte)],
+                         ['', '', '', 'non_delegabile', '', '', ''])
+        self.assertEqual(tutte['A-001']['FORMA_AI'], 'fu')     # i campi del confronto non si toccano
         dopo = self.testi()
-        convalida.applica(self.ar)                      # idempotente
+        convalida.applica(self.ar)                              # idempotente
         self.assertEqual(self.testi(), dopo)
         convalida.applica(self.ar, solo_verifica=True)
 
@@ -171,6 +218,21 @@ class Repository(unittest.TestCase):
                                  ('c. 8v, r. 4', 'cortesemente si accostaro'),
                                  ('c. 8v, r. 4', 'si accostaro'),
                                  ('c. 9r, r. 8', 'di altre')])
+
+    def test_eccezioni_del_lotto_2(self):
+        """Il foglio del lotto 2 con il seme dichiarato: 4 dubbi, 21 interpretativi, 10 di campione."""
+        if not os.path.exists(os.path.join(RADICE, 'log', 'A31', 'img012.csv')):
+            self.skipTest('log del lotto 2 assente')
+        righe = []
+        for (luogo, tipo, corr), ev in convalida.punti(RADICE, 'A31').items():
+            righe.append({'DUBBIO': convalida.dubbio(tipo, corr, [r['FORMA_AI'] for _, r in ev]),
+                          'CLASSE_PROPOSTA': tipo, 'CORREZIONE_UMANA': corr})
+        r = convalida.per_eccezioni(righe, convalida.SEME, convalida.CAMPIONE)
+        motivi = [x['MOTIVO'].split(':')[0].split(' (')[0] for x in r if x['MODALITA'] == convalida.VERIFICATO]
+        self.assertEqual(motivi, ['caso dubbio'] * 4 + ['classe interpretativa'] * 21
+                         + ['campione casuale delle classi meccaniche'] * 10)
+        self.assertEqual([x['CORREZIONE_UMANA'] for x in r[:4]],
+                         ['li quali', 'si accostaro', 'di altre', 'cortesemente si accostaro'])
 
 
 if __name__ == '__main__':
