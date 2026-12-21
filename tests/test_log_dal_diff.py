@@ -52,5 +52,56 @@ class Classi(unittest.TestCase):
         self.assertEqual(ld.classe('fare,', 'fare')[0], 'punteggiatura_errata')
 
 
+
+class LivelloB(unittest.TestCase):
+    """Il B validato letto per carta, le passate senza segnali, le classi con la direzione."""
+
+    B = """# Trascrizione interpretativa
+
+testata che non e testo
+
+## Testo (frontespizio-c. 6r)
+
+**(frontespizio)** La Vita.
+
+/ **(c. 5r)** fine della carta prima / **(c. 5v)** madre, sì ben
+
+**8.** la più / **(c. 6r)** disse non trovarci.
+"""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.p = os.path.join(self.dir, 'B-validato.md')
+        open(self.p, 'w', encoding='utf-8').write(self.B)
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def test_riferimento_per_carta(self):
+        v = ld.token_B_validato(self.p, ['005v', '006r'])
+        self.assertEqual(v, [('madre,', '005v', 1), ('sì', '005v', 2), ('ben', '005v', 3),
+                             ('la', '005v', 4), ('più', '005v', 5),
+                             ('disse', '006r', 1), ('non', '006r', 2), ('trovarci.', '006r', 3)])
+        self.assertEqual(ld.luogo_B(v, 6), 'c. 6r, p. 2')
+
+    def test_passata_senza_segnali(self):
+        t = '/ (c. 5v) madre, si ben ⟦NON DELEGABILE⟧ la più / (c. 6r) disse non trovarci .'
+        self.assertEqual(ld.token_bozza_B(t),
+                         ['madre,', 'si', 'ben', 'la', 'più', 'disse', 'non', 'trovarci.'])
+        v = ld.token_B_validato(self.p, ['005v', '006r'])
+        self.assertEqual(ld.scostamenti(ld.token_bozza_B(t), v), [(1, 'si', 'sì')])
+
+    def test_classi_B(self):
+        self.assertEqual(ld.classe_B('racconta che,', 'racconta, che'),
+                         ('punteggiatura_errata', 'normalizzazione'))
+        self.assertEqual(ld.classe_B('abbadessa. Nel', 'abbadessa, nel'),
+                         ('punteggiatura_errata', 'normalizzazione'))
+        self.assertEqual(ld.classe_B('uirtù', 'virtù'), ('normalizzazione_mancata', 'normalizzazione'))
+        self.assertEqual(ld.classe_B('virtù', 'uirtù'), ('normalizzazione_indebita', 'conservazione'))
+        self.assertEqual(ld.classe_B('si', 'sì'), ('accentazione_errata', 'normalizzazione'))
+        # il livello A non cambia
+        self.assertEqual(ld.classe('racconta che,', 'racconta, che')[0], 'grafia_errata')
+
+
 if __name__ == '__main__':
     unittest.main()

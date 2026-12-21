@@ -9,7 +9,8 @@ M4 si applica per classe e per modello (protocollo § M4, PARAMETRI.md): la tabe
 per classe somma le fonti, le tabelle per modello deduplicano dentro ciascuna
 fonte. --esito scrive in ESITO, riga per riga, il verdetto della classe per il
 modello della riga, stabilizzato o ricorrente; non tocca le righe non_delegabile,
-che sono una decisione dell'editore, e si rifiuta se la finestra non e piena.
+ne quelle in cui l'editore ha mutato il verdetto (DECISA_DALL_EDITORE nella nota,
+con il verdetto di M4 accanto), e si rifiuta se la finestra non e piena.
 
 Il numeratore e l'intervento editoriale distinto, non l'evento registrato: due
 fonti che sbagliano nello stesso punto danno due righe di log e un intervento
@@ -166,6 +167,8 @@ def voce(e):
     """Il valore di ESITO nel vocabolario di data/LISTE.csv."""
     return 'ricorrente' if e.startswith('ricorrente') else e
 
+DECISA_DALL_EDITORE = "decisione dell'editore:"
+
 def scrivi_esito(percorsi, dentro, per_modello):
     """ESITO di ogni riga A misurata = verdetto della sua classe per il suo modello."""
     cambiate = 0
@@ -174,7 +177,8 @@ def scrivi_esito(percorsi, dentro, per_modello):
             lettore = csv.DictReader(f)
             campi, righe = lettore.fieldnames, list(lettore)
         for r in righe:
-            if r['LIVELLO'] != 'A' or r['SEGMENTO'] not in dentro or r['ESITO'] == 'non_delegabile':
+            if r['LIVELLO'] != 'A' or r['SEGMENTO'] not in dentro or r['ESITO'] == 'non_delegabile' \
+                    or DECISA_DALL_EDITORE in r.get('NOTE', ''):
                 continue
             nuovo = voce(per_modello[r['MODELLO']][r['TIPO_ERRORE']][3])
             if r['ESITO'] != nuovo:

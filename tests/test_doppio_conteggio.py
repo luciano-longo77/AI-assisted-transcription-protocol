@@ -4,9 +4,10 @@
 
 log/<T>/storico/ tiene il registro del lotto 1 e l'esecuzione dell'unità 7 sotto
 Prompt A v1.7 (A-055…A-071, fuori misura per D3); log/<T>/img0xx.csv tengono il
-lotto 2. Il test fallisce se metriche.py legge righe da storico/, se un ID del
-lotto 2 compare anche nello storico, o se in log/A31/ c'è un csv con la colonna
-LIVELLO che non sia il log di un'unità (metriche.py lo conterebbe come log).
+lotto 2, log/<T>/B-lotto-N.csv il livello B del lotto. Il test fallisce se
+metriche.py legge righe da storico/, se un ID del lotto 2 compare anche nello
+storico, o se in log/A31/ c'è un csv con la colonna LIVELLO che non sia il log di
+un'unità o del livello B di un lotto (metriche.py lo conterebbe come log).
 """
 import csv, glob, os, re, shutil, tempfile, unittest
 
@@ -68,7 +69,8 @@ class Repository(unittest.TestCase):
     def setUp(self):
         self.base = os.path.join(RADICE, 'log', self.T)
         self.storico = sorted(glob.glob(os.path.join(self.base, 'storico', '*.csv')))
-        self.lotto = sorted(glob.glob(os.path.join(self.base, 'img*.csv')))
+        self.lotto = sorted(glob.glob(os.path.join(self.base, 'img*.csv'))
+                            + glob.glob(os.path.join(self.base, 'B-lotto-*.csv')))
         if not self.storico or not self.lotto:
             self.skipTest('storico o log del lotto assenti')
 
@@ -96,7 +98,7 @@ class Repository(unittest.TestCase):
             with open(p, encoding='utf-8', newline='') as f:
                 campi = csv.DictReader(f).fieldnames or []
             if 'LIVELLO' in campi:
-                self.assertRegex(os.path.basename(p), r'^img\d{3}\.csv$',
+                self.assertRegex(os.path.basename(p), r'^(img\d{3}|B-lotto-\d+)\.csv$',
                                  f'{p}: csv con LIVELLO che metriche.py leggerebbe come log')
 
 

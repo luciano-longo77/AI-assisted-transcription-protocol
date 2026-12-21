@@ -34,6 +34,11 @@ applica  riporta le scelte nei csv, riga per riga attraverso ID_ERRORE, e la
          verificato, e la modalità lo deve dire.
 verifica controlla che i csv portino già le scelte del foglio.
 
+Con --livello B lavora sulle sole righe B del log (log/<T>/B-<lotto>.csv) e sul
+foglio convalida-<lotto>-B.xlsx; le righe dell'altro livello non si toccano. Al
+livello B il riferimento è un testo ancora da validare: un punto in cui Claude e
+Gemini concordano contro di esso è un caso dubbio, e va in testa.
+
 ESITO: l'editore scrive solo non_delegabile; ricorrente e stabilizzato li assegna
 il verdetto M4 alla misura del lotto (metriche.py --esito), e applica li lascia
 come sono: rilanciato dopo la misura, non li cancella.
@@ -83,25 +88,35 @@ def vocabolario(radice):
     return ({x['TIPO_ERRORE'] for x in r if x['TIPO_ERRORE']},
             {x['AZIONE_UMANA'] for x in r if x['AZIONE_UMANA']})
 
-def dubbio(tipo, correzione, forme):
-    """Le proposte che il confronto fa per un criterio troppo grosso."""
+def dubbio(tipo, correzione, forme, livello='A', modelli=()):
+    """Le proposte che il confronto fa per un criterio troppo grosso e, al livello B,
+    i punti in cui due modelli diversi concordano contro un riferimento non validato."""
     if tipo in ('omissione_testo', 'duplicazione_testo') and correzione.strip() \
             and any(f.strip() for f in forme):
         return ('classe proposta perché cambia il numero delle parole, ma la forma c\'è: '
                 'elisione, separazione o grafia, da decidere')
+    if livello == 'B' and {'Claude', 'Gemini'} <= set(modelli):
+        return ('Claude e Gemini concordano contro il testo B di riferimento, che non è ancora '
+                'validato: da decidere sul diplomatico prima della classe')
     return ''
+
+def nome_foglio(lotto, livello='A'):
+    return f'convalida-{lotto}.xlsx' if livello == 'A' else f'convalida-{lotto}-{livello}.xlsx'
 
 def fonte(r):
     """Claude-1, Gemini-2, Primaria: il modello e la passata, dalla nota di log_dal_diff."""
     m = re.search(r'passata (\d+)', r['NOTE'])
     return r['MODELLO'] if r['MODELLO'] == 'Primaria' or not m else f"{r['MODELLO']}-{m.group(1)}"
 
-def punti(radice, T):
-    """{(LUOGO, TIPO_ERRORE, CORREZIONE_UMANA): [(file, riga), ...]} nell'ordine dei file."""
+def punti(radice, T, livello='A'):
+    """{(LUOGO, TIPO_ERRORE, CORREZIONE_UMANA): [(file, riga), ...]} nell'ordine dei file,
+    per le sole righe del livello dato."""
     out = {}
     for p in file_lotto(radice, T):
         _, righe = leggi(p)
         for r in righe:
+            if r['LIVELLO'] != livello:
+                continue
             k = (r['LUOGO'], r['TIPO_ERRORE'], r['CORREZIONE_UMANA'])
             out.setdefault(k, []).append((os.path.basename(p), r))
     return out
@@ -112,14 +127,15 @@ def prepara(ar):
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.worksheet.datavalidation import DataValidation
 
-    dest = os.path.join(ar.radice, 'log', ar.testimone, f'convalida-{ar.lotto}.xlsx')
+    livello = getattr(ar, 'livello', 'A')
+    dest = os.path.join(ar.radice, 'log', ar.testimone, nome_foglio(ar.lotto, livello))
     if os.path.exists(dest) and not ar.forza:
         sys.exit(f'{dest} esiste: contiene le scelte dell\'editore e non si sovrascrive '
                  f'(--forza per rifarlo dal log)')
     tipi, azioni = vocabolario(ar.radice)
-    P = punti(ar.radice, ar.testimone)
+    P = punti(ar.radice, ar.testimone, livello)
     if not P:
-        sys.exit(f'nessun csv del lotto in log/{ar.testimone}/')
+        sys.exit(f'nessuna riga del livello {livello} nei csv di log/{ar.testimone}/')
 
     righe = []
     for (luogo, tipo, corr), ev in P.items():
@@ -131,7 +147,8 @@ def prepara(ar):
         fonti = sorted({fonte(r) for _, r in ev})
         azione = ev[0][1]['AZIONE_UMANA']
         righe.append({
-            'DUBBIO': dubbio(tipo, corr, forme), 'SEGMENTO': ev[0][1]['SEGMENTO'],
+            'DUBBIO': dubbio(tipo, corr, forme, livello, [r['MODELLO'] for _, r in ev]),
+            'SEGMENTO': ev[0][1]['SEGMENTO'],
             'LUOGO': luogo, 'CORREZIONE_UMANA': corr, 'FORME_AI': ' | '.join(viste),
             'FONTI': ', '.join(fonti), 'N_EVENTI': len(ev),
             'ID_ERRORE': ' '.join(r['ID_ERRORE'] for _, r in ev),
@@ -240,9 +257,9 @@ def per_eccezioni(righe, seme, campione):
     return fuori
 
 # ---------------------------------------------------------------- applica
-def leggi_foglio(radice, T, lotto):
+def leggi_foglio(radice, T, lotto, livello='A'):
     import openpyxl
-    p = os.path.join(radice, 'log', T, f'convalida-{lotto}.xlsx')
+    p = os.path.join(radice, 'log', T, nome_foglio(lotto, livello))
     if not os.path.exists(p):
         sys.exit(f'manca {p}: prima prepara')
     ws = openpyxl.load_workbook(p, data_only=True)['CONVALIDA']
@@ -257,10 +274,10 @@ def leggi_foglio(radice, T, lotto):
         fuori.append({c: ('' if v is None else str(v).strip()) for c, v in zip(COLONNE, r)})
     return fuori
 
-def scelte(radice, T, lotto):
+def scelte(radice, T, lotto, livello='A'):
     """{ID_ERRORE: scelta} dal foglio, dopo tutti i controlli; errori come lista."""
     tipi, azioni = vocabolario(radice)
-    foglio = leggi_foglio(radice, T, lotto)
+    foglio = leggi_foglio(radice, T, lotto, livello)
     errori, per_id = [], {}
     for r in foglio:
         p = r['PUNTO']
@@ -285,7 +302,7 @@ def scelte(radice, T, lotto):
             per_id[i] = r
     ids_csv = set()
     for f in file_lotto(radice, T):
-        ids_csv |= {r['ID_ERRORE'] for r in leggi(f)[1]}
+        ids_csv |= {r['ID_ERRORE'] for r in leggi(f)[1] if r['LIVELLO'] == livello}
     mancano, in_piu = sorted(ids_csv - set(per_id)), sorted(set(per_id) - ids_csv)
     if mancano:
         errori.append(f'eventi dei csv assenti dal foglio: {", ".join(mancano[:10])}'
@@ -315,7 +332,8 @@ def riga_convalidata(r, s):
     return nuova
 
 def applica(ar, solo_verifica=False):
-    per_id, errori, foglio = scelte(ar.radice, ar.testimone, ar.lotto)
+    livello = getattr(ar, 'livello', 'A')
+    per_id, errori, foglio = scelte(ar.radice, ar.testimone, ar.lotto, livello)
     if errori:
         for e in errori:
             print(f'  {e}', file=sys.stderr)
@@ -326,7 +344,8 @@ def applica(ar, solo_verifica=False):
     nuovi = {}
     for f in file_lotto(ar.radice, ar.testimone):
         campi, righe = leggi(f)
-        out = [riga_convalidata(r, per_id[r['ID_ERRORE']]) for r in righe]
+        out = [riga_convalidata(r, per_id[r['ID_ERRORE']]) if r['LIVELLO'] == livello else r
+               for r in righe]
         if out != righe:
             diversi.append(os.path.basename(f))
         toccate += sum(1 for a, b in zip(righe, out) if a != b)
@@ -353,6 +372,7 @@ def main():
     ap.add_argument('lotto', help='es. lotto-2: da il nome al foglio')
     ap.add_argument('--radice', default='.')
     ap.add_argument('--forza', action='store_true')
+    ap.add_argument('--livello', choices=['A', 'B'], default='A')
     ap.add_argument('--seme', type=int, default=SEME, help=f'seme del campione (predefinito {SEME})')
     ap.add_argument('--campione', type=int, default=CAMPIONE,
                     help=f'punti del campione delle classi meccaniche (predefinito {CAMPIONE})')

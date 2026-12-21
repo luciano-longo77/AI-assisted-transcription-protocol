@@ -215,6 +215,58 @@ class Convalida(unittest.TestCase):
         convalida.applica(self.ar, solo_verifica=True)
 
 
+class LivelloB(unittest.TestCase):
+    """Il foglio B lavora sulle sole righe B; le righe A dello stesso log restano."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.dir, 'data'))
+        os.makedirs(os.path.join(self.dir, 'log', 'T'))
+        with open(os.path.join(self.dir, 'data', 'LISTE.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+            w = csv.writer(f)
+            w.writerow(['LIVELLO', 'TIPO_ERRORE', 'AZIONE_UMANA', 'ESITO', 'MODELLO'])
+            for t, a in (('accentazione_errata', 'correzione'), ('punteggiatura_errata', 'normalizzazione'),
+                         ('grafia_errata', '')):
+                w.writerow(['A', t, a, '', ''])
+        a = riga('A-001', 'c. 1r, r. 1', 'grafia_errata', 'cosi', 'così')
+        b = [riga('B-001', 'c. 1r, p. 4', 'accentazione_errata', 'ritirò', 'ritiro'),
+             riga('B-002', 'c. 1r, p. 4', 'accentazione_errata', 'ritirò', 'ritiro', 'Gemini', 1),
+             riga('B-003', 'c. 1r, p. 9', 'punteggiatura_errata', 'casa,', 'casa')]
+        for r in b:
+            r['LIVELLO'] = 'B'
+        for nome, righe in (('img001.csv', [a]), ('B-lotto-x.csv', b)):
+            with open(os.path.join(self.dir, 'log', 'T', nome), 'w', encoding='utf-8', newline='') as f:
+                w = csv.DictWriter(f, fieldnames=CAMPI, lineterminator='\n')
+                w.writeheader()
+                w.writerows(righe)
+        self.ar = argparse.Namespace(radice=self.dir, testimone='T', lotto='lotto-x', forza=False,
+                                     seme=1, campione=0, livello='B')
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def test_foglio_B(self):
+        convalida.prepara(self.ar)
+        p = os.path.join(self.dir, 'log', 'T', 'convalida-lotto-x-B.xlsx')
+        ws = openpyxl.load_workbook(p)['CONVALIDA']
+        r = [dict(zip(next(ws.iter_rows(max_row=1, values_only=True)), x))
+             for x in ws.iter_rows(min_row=2, values_only=True)]
+        self.assertEqual([x['ID_ERRORE'] for x in r], ['B-001 B-002', 'B-003'])
+        self.assertTrue(r[0]['MOTIVO'].startswith('caso dubbio: Claude e Gemini concordano'))
+        self.assertEqual([x['MODALITA'] for x in r], [convalida.VERIFICATO, convalida.BLOCCO])
+        a_prima = open(os.path.join(self.dir, 'log', 'T', 'img001.csv'), 'rb').read()
+        convalida.applica(self.ar)
+        convalida.applica(self.ar, solo_verifica=True)
+        self.assertEqual(open(os.path.join(self.dir, 'log', 'T', 'img001.csv'), 'rb').read(), a_prima)
+        with open(os.path.join(self.dir, 'log', 'T', 'B-lotto-x.csv'), encoding='utf-8') as f:
+            note = [x['NOTE'] for x in csv.DictReader(f)]
+        self.assertTrue(note[0].startswith("classe confermata dall'editore (P-001; verificato"))
+
+    def test_al_livello_A_nessun_dubbio_di_concordanza(self):
+        self.assertEqual(convalida.dubbio('accentazione_errata', 'ritiro', ['ritirò'], 'A',
+                                          ['Claude', 'Gemini']), '')
+
+
 class Repository(unittest.TestCase):
     """Il lotto 2 dopo la convalida: il foglio compilato è la fonte, i csv lo riportano."""
 
@@ -240,11 +292,22 @@ class Repository(unittest.TestCase):
         self.assertTrue(all(f'seme {convalida.SEME}' in x['MOTIVO'] for x in r[25:35]))
         self.assertTrue(all(x['MODALITA'] == convalida.VERIFICATO for x in r[:35]))
 
+    def test_foglio_B_del_lotto_2(self):
+        """Il foglio B, ancora da compilare: 70 punti, 18 da verificare, 4 dubbi in testa."""
+        if not os.path.exists(os.path.join(RADICE, 'log', 'A31', 'convalida-lotto-2-B.xlsx')):
+            self.skipTest('foglio B del lotto 2 assente')
+        r = convalida.leggi_foglio(RADICE, 'A31', 'lotto-2', 'B')
+        self.assertEqual(len(r), len(convalida.punti(RADICE, 'A31', 'B')))
+        self.assertEqual(sum(x['MODALITA'] == convalida.VERIFICATO for x in r), 18)
+        self.assertTrue(all(x['MOTIVO'].startswith('caso dubbio') for x in r[:4]))
+
     def test_csv_portano_il_foglio(self):
         per_id, errori, _ = convalida.scelte(RADICE, 'A31', 'lotto-2')
         self.assertEqual(errori, [])
         for f in convalida.file_lotto(RADICE, 'A31'):
             for r in convalida.leggi(f)[1]:
+                if r['LIVELLO'] != 'A':
+                    continue
                 self.assertEqual(convalida.riga_convalidata(r, per_id[r['ID_ERRORE']]), r,
                                  f'{r["ID_ERRORE"]}: il csv non porta la scelta del foglio')
 

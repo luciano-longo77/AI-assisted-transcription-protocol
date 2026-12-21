@@ -7,6 +7,13 @@ luogo. All'editore restano i tre campi che nessun confronto puo dedurre, la
 norma che emerge, l'esito nella finestra, e la conferma della classe.
 
   python3 scripts/log_dal_diff.py A31 014 --scrivi log/A31/img014.csv
+  python3 scripts/log_dal_diff.py A31 lotto-2 --livello B --da 22 --scrivi log/A31/B-lotto-2.csv
+
+Al livello B le passate sono registrate per tratto in bozze/<T>/livello-B/<tratto>/
+e il riferimento e il B validato, carte/<T>/livello-B/B-validato*.md, letto sulle
+facciate della provenienza. Il B non ha righe: LUOGO da la carta e la posizione
+della parola nella carta del riferimento (c. 6r, p. 37). I segnali
+⟦NON DELEGABILE⟧ delle passate non sono testo e cadono prima del confronto.
 
 I campi sono i quattordici di schema/data-dictionary.md.
 """
@@ -80,6 +87,64 @@ def token_bozza(testo):
     return [w[:-1] if w.endswith('=') and len(w) > 1 and not w.startswith('<richiamo:') else w
             for w in t.split()]
 
+# ---------------------------------------------------------------- livello B
+MARCA_B = re.compile(r'\*\*\(frontespizio\)\*\*|/ \*\*\(c\. (\d+[rv])\)\*\*')
+
+def carta_da_pb(n):
+    return n if n == 'frontespizio' else f'{int(n[:-1]):03d}{n[-1]}'
+
+def pulisci_B(t):
+    t = re.sub(r'⟦[^⟧]*⟧', ' ', t)
+    t = re.sub(r'^\*\*\d+\.\*\* ?', '', t, flags=re.M).replace('*', '')
+    return re.sub(r'\s+([,;:.!?])', r'\1', ' '.join(t.split()))
+
+def token_B_validato(percorso, facciate):
+    """[(parola, carta, posizione nella carta)] del B validato, sulle facciate date."""
+    testo = open(percorso, encoding='utf-8').read()
+    if '## Testo' in testo:
+        testo = testo.split('## Testo', 1)[1].split('\n', 1)[1]
+    pezzi, fuori = [], []
+    ultimo, carta = 0, None
+    for m in MARCA_B.finditer(testo):
+        pezzi.append((carta, testo[ultimo:m.start()]))
+        carta = carta_da_pb(m.group(1) or 'frontespizio')
+        ultimo = m.end()
+    pezzi.append((carta, testo[ultimo:]))
+    for carta, t in pezzi:
+        if carta in facciate:
+            fuori += [(w, carta, k) for k, w in enumerate(pulisci_B(t).split(), 1)]
+    return fuori
+
+def token_bozza_B(testo):
+    """Dalla notazione del Prompt B al flusso di parole: / (c. Nr) e i segnali cadono."""
+    return pulisci_B(re.sub(r'/\s*\(c\.\s*[^)]*\)', ' ', testo)).split()
+
+def classe_B(forma, accolta):
+    """Le classi del livello A, con la direzione della normalizzazione: al livello B
+    u/v, h etimologica e -tio/-zio si normalizzano, e il torto puo stare dai due lati.
+    Un segno spostato fra due parole e punteggiatura (N9), anche quando si porta
+    dietro la maiuscola che ne segue (N9+N8)."""
+    spoglia = lambda t: re.sub(r'[^\w\s]', '', t).split()
+    if forma.strip() and accolta.strip() and forma != accolta \
+            and [w.lower() for w in spoglia(forma)] == [w.lower() for w in spoglia(accolta)] \
+            and len(forma.split()) == len(accolta.split()) > 1:
+        return 'punteggiatura_errata', 'normalizzazione'
+    tipo, azione = classe(forma, accolta)
+    if tipo == 'normalizzazione_indebita':
+        fa, fb = senza_accenti(nudo(forma)).lower(), senza_accenti(nudo(accolta)).lower()
+        moderna = fb.count('v') > fa.count('v') or fb.count('h') < fa.count('h') \
+            or fb.count('zi') > fa.count('zi')
+        return ('normalizzazione_mancata', 'normalizzazione') if moderna \
+            else ('normalizzazione_indebita', 'conservazione')
+    if tipo in ('accentazione_errata', 'maiuscola_minuscola_errata', 'punteggiatura_errata',
+                'unione_separazione_errata'):
+        return tipo, 'normalizzazione'
+    return tipo, azione
+
+def luogo_B(validati, i):
+    _, carta, k = validati[min(i, len(validati) - 1)]
+    return f'c. {carta.lstrip("0")}, p. {k}'
+
 # ---------------------------------------------------------------- classi
 def classe(forma, accolta):
     a, b = nudo(forma), nudo(accolta)
@@ -136,17 +201,24 @@ def luogo(validati, i):
 def main():
     ap = argparse.ArgumentParser(description='il log dal confronto fra bozze e sorgente')
     ap.add_argument('testimone')
-    ap.add_argument('immagine')
+    ap.add_argument('immagine', help='unita (014) al livello A, tratto (lotto-2) al livello B')
+    ap.add_argument('--livello', choices=['A', 'B'], default='A')
     ap.add_argument('--radice', default='.')
     ap.add_argument('--segnatura', default='', help='segnatura per il campo TESTIMONE')
     ap.add_argument('--da', type=int, default=1, help='primo numero di ID_ERRORE')
     ap.add_argument('--scrivi')
     ar = ap.parse_args()
 
-    cartella = os.path.join(ar.radice, 'bozze', ar.testimone, f'img{ar.immagine}')
+    B = ar.livello == 'B'
+    cartella = os.path.join(ar.radice, 'bozze', ar.testimone,
+                            *(('livello-B', ar.immagine) if B else (f'img{ar.immagine}',)))
     metadati = sorted(glob.glob(os.path.join(cartella, '*.json')))
     if not metadati:
         sys.exit(f'nessuna bozza registrata in {cartella}')
+    if B:
+        validato = glob.glob(os.path.join(ar.radice, 'carte', ar.testimone, 'livello-B', 'B-validato*.md'))
+        if len(validato) != 1:
+            sys.exit('serve un solo B validato in carte/<T>/livello-B/')
 
     righe, per_luogo = [], {}
     n = ar.da
@@ -154,18 +226,25 @@ def main():
     for m in metadati:
         meta = json.load(open(m, encoding='utf-8'))
         facciate = meta['facciate'] or facciate
-        validati = token_validati(ar.radice, ar.testimone, facciate)
-        bozza = token_bozza(open(m[:-5] + '.txt', encoding='utf-8').read())
+        testo = open(m[:-5] + '.txt', encoding='utf-8').read()
+        if B:
+            validati = token_B_validato(validato[0], facciate)
+            bozza, dove, cl = token_bozza_B(testo), luogo_B, classe_B
+            seg = segmento([facciate[0], facciate[-1]])
+        else:
+            validati = token_validati(ar.radice, ar.testimone, facciate)
+            bozza, dove, cl = token_bozza(testo), luogo, classe
+            seg = segmento(facciate)
         fonte = f"{meta['fonte']}-{meta['passata']}"
         for i, forma, accolta in scostamenti(bozza, validati):
-            tipo, azione = classe(forma, accolta)
-            chiave = (luogo(validati, i), tipo, accolta)
+            tipo, azione = cl(forma, accolta)
+            chiave = (dove(validati, i), tipo, accolta)
             per_luogo.setdefault(chiave, []).append(fonte)
             righe.append({
-                'ID_ERRORE': '', 'LIVELLO': 'A',
+                'ID_ERRORE': '', 'LIVELLO': ar.livello,
                 'TESTIMONE': ar.segnatura or ar.testimone,
-                'SEGMENTO': segmento(facciate),
-                'LUOGO': luogo(validati, i), 'N_INTERVENTI': 1,
+                'SEGMENTO': seg,
+                'LUOGO': dove(validati, i), 'N_INTERVENTI': 1,
                 'TIPO_ERRORE': tipo, 'FORMA_AI': forma, 'CORREZIONE_UMANA': accolta,
                 'AZIONE_UMANA': azione, 'DECISIONE_EDITORIALE': '', 'ESITO': '',
                 'MODELLO': meta['fonte'].capitalize(),
@@ -178,7 +257,7 @@ def main():
         altre = [f for f in per_luogo[chiave] if f != mia]
         if altre:
             r['NOTE'] += f"; stesso punto anche in {', '.join(sorted(set(altre)))}"
-        r['ID_ERRORE'] = f'A-{n:03d}'
+        r['ID_ERRORE'] = f'{ar.livello}-{n:03d}'
         n += 1
     righe = [{k: r[k] for k in CAMPI} for r in righe]
 
@@ -194,7 +273,7 @@ def main():
         uscita = open(dest, 'w', encoding='utf-8', newline='')
     else:
         uscita = sys.stdout
-    w = csv.DictWriter(uscita, fieldnames=CAMPI)
+    w = csv.DictWriter(uscita, fieldnames=CAMPI, lineterminator='\n')
     w.writeheader()
     w.writerows(righe)
     if ar.scrivi:

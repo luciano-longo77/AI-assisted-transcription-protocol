@@ -137,6 +137,36 @@ class M4PerModello(unittest.TestCase):
         self.assertEqual(metriche.scrivi_esito([self.p], {'cc. 1r-1v', 'cc. 2r-2v'},
                                                self.per_modello()), 0)
 
+    def test_decisione_dell_editore_resta(self):
+        with open(self.p, encoding='utf-8', newline='') as f:
+            righe = list(csv.DictReader(f))
+        righe[2]['ESITO'] = 'ricorrente'
+        campi = self.CAMPI + ['NOTE']
+        for r in righe:
+            r['NOTE'] = ''
+        righe[2]['NOTE'] = "verdetto M4: stabilizzato; decisione dell'editore: ricorrente, causa unica"
+        with open(self.p, 'w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=campi, lineterminator='\n')
+            w.writeheader()
+            w.writerows(righe)
+        metriche.scrivi_esito([self.p], {'cc. 1r-1v', 'cc. 2r-2v'}, self.per_modello())
+        with open(self.p, encoding='utf-8', newline='') as f:
+            e = {r['ID_ERRORE']: r['ESITO'] for r in csv.DictReader(f)}
+        self.assertEqual(e['A-3'], 'ricorrente', 'il verdetto mutato dall editore non si riscrive')
+        self.assertEqual(e['A-1'], 'ricorrente')
+
+    def test_scioglimento_del_lotto_2(self):
+        """Le quattro righe di scioglimento_abbreviazione_mancato: ricorrente per decisione."""
+        if not os.path.exists(os.path.join(RADICE, 'log', 'A31', 'img012.csv')):
+            self.skipTest('log del lotto 2 assente')
+        r = [x for x in metriche.leggi_log(RADICE, 'A31')
+             if x['TIPO_ERRORE'] == 'scioglimento_abbreviazione_mancato']
+        self.assertEqual(sorted(x['ID_ERRORE'] for x in r), ['A-251', 'A-260', 'A-312', 'A-313'])
+        for x in r:
+            self.assertEqual(x['ESITO'], 'ricorrente')
+            self.assertIn("verdetto M4: stabilizzato; decisione dell'editore: ricorrente, causa unica "
+                          "(regola dello scioglimento introdotta nel lotto 2)", x['NOTE'])
+
     def test_esito_del_lotto_2(self):
         """Ogni riga A misurata porta il verdetto della sua classe per il suo modello."""
         if not os.path.exists(os.path.join(RADICE, 'log', 'A31', 'img012.csv')):
@@ -148,7 +178,7 @@ class M4PerModello(unittest.TestCase):
         A = [r for r in metriche.leggi_log(RADICE, 'A31') if r['LIVELLO'] == 'A' and r['SEGMENTO'] in dentro]
         piena = len(facciate) >= metriche.FINESTRA
         for r in A:
-            if r['ESITO'] == 'non_delegabile':
+            if r['ESITO'] == 'non_delegabile' or metriche.DECISA_DALL_EDITORE in r['NOTE']:
                 continue
             v = metriche.verdetti([x for x in A if x['MODELLO'] == r['MODELLO']], n, piena)
             self.assertEqual(r['ESITO'], metriche.voce(v[r['TIPO_ERRORE']][3]), r['ID_ERRORE'])
