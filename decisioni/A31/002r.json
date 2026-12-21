@@ -1,0 +1,26 @@
+[
+ {
+  "riga": 3,
+  "parola": 1,
+  "forma": "Gesù.",
+  "reg": "Gesù,",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «Gesù.»."
+ },
+ {
+  "riga": 6,
+  "parola": 2,
+  "forma": "Predicatori,",
+  "reg": "predicatori,",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Predicatori,»."
+ },
+ {
+  "riga": 7,
+  "parola": 3,
+  "forma": "uita",
+  "reg": "vita",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Vita»."
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "riga": 1,
+  "parola": 1,
+  "forma": "triennale",
+  "reg": "triennale.",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «triennale»."
+ },
+ {
+  "riga": 5,
+  "parola": 5,
+  "forma": "uita",
+  "reg": "vita",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Vita»."
+ },
+ {
+  "riga": 12,
+  "parola": 5,
+  "forma": "Santa",
+  "reg": "santa",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Santa»."
+ },
+ {
+  "riga": 13,
+  "parola": 6,
+  "forma": "uita",
+  "reg": "vita",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Vita»."
+ },
+ {
+  "riga": 14,
+  "parola": 1,
+  "forma": "nostra",
+  "reg": "nostra",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Nostra»."
+ },
+ {
+  "riga": 16,
+  "parola": 3,
+  "forma": "uita,",
+  "reg": "vita,",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Vita,»."
+ }
+]

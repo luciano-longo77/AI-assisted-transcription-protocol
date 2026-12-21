@@ -58,7 +58,10 @@ def genera(src, T, nome_pb):
             for j in range(inizio, fine):
                 r = riga_tei(righe[j], ab)
                 d = dec.get(nome)
-                if d and 'dopo_parola' in d and d['riga'] == j+1:
+                voci = d if isinstance(d, list) else [d] if d else []
+                note = sorted((x for x in voci if 'dopo_parola' in x and x['riga'] == j+1),
+                              key=lambda x: -x['dopo_parola'])
+                for d in note:                     # da destra, cosi le ancore non si spostano
                     k = d['dopo_parola']
                     pz = r.split(' ')
                     nota = f'<note type="genetica">{d["nota"]}</note>'

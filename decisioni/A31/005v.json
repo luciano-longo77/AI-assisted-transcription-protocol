@@ -1,0 +1,26 @@
+[
+ {
+  "riga": 1,
+  "parola": 2,
+  "forma": "si",
+  "reg": "sì",
+  "classe": "N6",
+  "nota": "N6, accento: la lezione del testo B convalidato; il motore rende «si»."
+ },
+ {
+  "riga": 12,
+  "parola": 7,
+  "forma": "uita",
+  "reg": "vita",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Vita»."
+ },
+ {
+  "riga": 14,
+  "parola": 3,
+  "forma": "compagnia",
+  "reg": "compagnia",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Compagnia»."
+ }
+]

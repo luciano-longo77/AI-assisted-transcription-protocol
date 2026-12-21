@@ -184,6 +184,29 @@ jobs:
           print(f'riscontro TEI interpretativo <-> md: {len(md)} parole, coincidono')
           PY
 
+      - name: Controlla che l'edizione coincida con il testo convalidato
+        run: |
+          python3 - <<'PY'
+          import difflib, glob, importlib.util, sys
+          # l'interpretativa generata e il B validato, spogliati allo stesso modo,
+          # non devono differire di una parola ne di un segno
+          sp = importlib.util.spec_from_file_location('nz', 'scripts/normalizza.py')
+          nz = importlib.util.module_from_spec(sp)
+          sp.loader.exec_module(nz)
+          validato, = glob.glob('carte/A31/livello-B/B-validato*.md')
+          ed = nz.testo_B('data/trascrizioni/A31_interpretativa.md').split()
+          va = nz.testo_B(validato).split()
+          diverse = [(' '.join(ed[i1:i2]), ' '.join(va[j1:j2]))
+                     for op, i1, i2, j1, j2 in
+                     difflib.SequenceMatcher(None, ed, va, autojunk=False).get_opcodes()
+                     if op != 'equal']
+          for a, b in diverse:
+              print(f'  edizione {a!r} · convalidato {b!r}')
+          if diverse:
+              sys.exit(f'{len(diverse)} luoghi in cui l edizione diverge da {validato}')
+          print(f'edizione <-> testo convalidato: {len(ed)} parole, coincidono')
+          PY
+
       - name: Committa se qualcosa è cambiato
         run: |
           if [ -z "$(git status --porcelain tei/ data/trascrizioni/ ground-truth/ skills/)" ]; then

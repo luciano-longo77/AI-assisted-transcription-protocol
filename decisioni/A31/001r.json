@@ -1,5 +1,47 @@
-{
- "riga": 13,
- "dopo_parola": 1,
- "nota": "La cifra «4» corregge una «9» precedente (non 1539)."
-}
+[
+ {
+  "riga": 11,
+  "parola": 6,
+  "forma": "Maggio",
+  "reg": "maggio,",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «maggio»."
+ },
+ {
+  "riga": 12,
+  "parola": 3,
+  "forma": "Santa",
+  "reg": "santa",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Santa»."
+ },
+ {
+  "riga": 12,
+  "parola": 4,
+  "forma": "Restituta",
+  "reg": "Restituta,",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «Restituta»."
+ },
+ {
+  "riga": 13,
+  "dopo_parola": 1,
+  "nota": "La cifra «4» corregge una «9» precedente (non 1539)."
+ },
+ {
+  "riga": 13,
+  "parola": 1,
+  "forma": "1534",
+  "reg": "1534.",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «1534»."
+ },
+ {
+  "riga": 16,
+  "parola": 3,
+  "forma": "d'Afflitto,",
+  "reg": "d'Afflitto;",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «d'Afflitto,»."
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "riga": 1,
+  "parola": 5,
+  "forma": "Vergi=",
+  "reg": "vergine",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Vergine»."
+ },
+ {
+  "riga": 3,
+  "parola": 1,
+  "forma": "San",
+  "reg": "san",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «San»."
+ },
+ {
+  "riga": 3,
+  "parola": 6,
+  "forma": "Palermo",
+  "reg": "Palermo,",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «Palermo»."
+ },
+ {
+  "riga": 9,
+  "parola": 5,
+  "forma": "quindici",
+  "reg": "quindici,",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «quindici»."
+ },
+ {
+  "riga": 12,
+  "parola": 3,
+  "forma": "compagnia",
+  "reg": "compagnia",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Compagnia»."
+ },
+ {
+  "riga": 16,
+  "parola": 5,
+  "forma": "Ignatio",
+  "reg": "Ignazio,",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «Ignazio»."
+ }
+]

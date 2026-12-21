@@ -1,0 +1,44 @@
+[
+ {
+  "id": "R1",
+  "data": "2026-12-21",
+  "decisione": "Lo scioglimento: si scioglie la contrazione, si conserva il siglum. La parola a cui mancano lettere interne si scioglie fra parentesi tonde al livello A (P(ad)ri, P(ad)re, Pal(er)mo, Sig(no)re); il segno convenzionale che sta per sé si conserva (S.), anche dove le due forme stanno nella stessa riga.",
+  "motivazione": "Le quattro passate cieche del livello A del lotto 2, su due modelli, sciolgono fra parentesi la contrazione e non il siglum: la regola rende esplicita la distinzione che le passate applicano. Il lotto 1 non porta parentesi e resta com'è; la differenza è dichiarata in docs/PARAMETRI.md.",
+  "esempi": [
+   "c. 9v r. 10: dell'ordine del P(ad)re S. Bene=",
+   "c. 8v r. 2: dell'ordine dei P(ad)ri Predicatori",
+   "c. 4v r. 7: il P.re S. Domenico"
+  ],
+  "fonte": "CHANGELOG 0.19.0, Deciso; docs/PARAMETRI.md, chiusura del lotto 2"
+ },
+ {
+  "id": "R2",
+  "data": "2026-12-21",
+  "decisione": "Il segno = dentro il richiamo appartiene al richiamo e cade con esso. Al livello A si trascrive nella forma vergata (<richiamo: Bene=>); al livello B il richiamo cade sempre, e con lui il suo segno: non indica una parola da ricomporre.",
+  "motivazione": "Il richiamo è un ausilio di lettura del testimone, non testo: il segno che porta ne fa parte. A c. 6r il richiamo Bene= anticipa Benedetto, che c. 6v verga per intero; il livello B tiene la parola del corpo scritto (Prompt B v2.6, § 2 6°).",
+  "esempi": [
+   "c. 6r r. 19: <richiamo: Bene=> · c. 6v r. 1: Benedetto, perche → B: Esaudilla Dio / (c. 6v) benedetto"
+  ],
+  "fonte": "CHANGELOG 0.19.0 e 0.20.0, Da fare 7"
+ },
+ {
+  "id": "R3",
+  "data": "2026-12-21",
+  "decisione": "La parola vergata due volte sul confine di carta, nel richiamo e in testa alla carta seguente, resta una sola al livello B: resta quella del corpo scritto, e il marcatore di carta la precede. Al livello A si conservano entrambe le occorrenze.",
+  "motivazione": "È la regola della Nota al testo per il richiamo, già applicata al confine di c. 2v (La Croce) e a c. 5r (Gesù): il marcatore segna dove comincia la carta che porta la parola nel corpo, non dove sta il richiamo.",
+  "esempi": [
+   "c. 4v r. 18: <richiamo: Gesù> · c. 5r r. 1: Gesù, à fondare → B: di essa Compagnia di / (c. 5r) Gesù, a fondare"
+  ],
+  "fonte": "profili/BCP-2-Qq-A-31.md, Il richiamo di fine carta; Prompt B, § 2 6°"
+ },
+ {
+  "id": "R4",
+  "data": "2026-12-21",
+  "decisione": "Nella collazione del livello B vale il criterio N9 della Nota al testo, non il numero delle fonti: la punteggiatura si ritocca solo dove il segno è obsoleto o dove conservarlo comprometterebbe l'intelligibilità, e si introducono le sole virgole indispensabili. Le virgole di struttura restano fuori; i punti fermi del testimone restano punti fermi.",
+  "motivazione": "Fra i modelli la divergenza del livello B è quasi tutta punteggiatura, l'unica classe in cui il Prompt B dà un criterio e non una regola operativa: un consenso a maggioranza deciderebbe per numero ciò che la norma decide per criterio. I 49 luoghi in cui Claude aggiunge virgole di struttura restano fuori; i punti dopo 1555 e 1576 restano, confermati sull'immagine.",
+  "esempi": [
+   "c. 9v r. 16: 1555. sotto → B: 1555. Sotto (punto del testimone conservato)"
+  ],
+  "fonte": "CHANGELOG 0.20.0, Deciso"
+ }
+]

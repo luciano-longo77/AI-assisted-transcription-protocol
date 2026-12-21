@@ -1,0 +1,42 @@
+[
+ {
+  "riga": 5,
+  "parola": 1,
+  "forma": "La",
+  "reg": "la",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «La»."
+ },
+ {
+  "riga": 9,
+  "parola": 3,
+  "forma": "quell'età",
+  "reg": "quell'età.",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «quell'età»."
+ },
+ {
+  "riga": 11,
+  "parola": 2,
+  "forma": "La",
+  "reg": "la",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «La»."
+ },
+ {
+  "riga": 12,
+  "parola": 4,
+  "forma": "Casa,",
+  "reg": "casa,",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Casa,»."
+ },
+ {
+  "riga": 16,
+  "parola": 1,
+  "forma": "sorella,",
+  "reg": "sorella.",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «sorella,»."
+ }
+]

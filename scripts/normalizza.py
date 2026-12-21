@@ -120,7 +120,7 @@ def n5_et(parole, i, lex, allerta):
     j = i + 1
     while j < len(parole) and parole[j] == CONF:
         j += 1
-    seg = nudo(parole[j]) if j < len(parole) else ''
+    seg = nudo(libera(parole[j])) if j < len(parole) else ''
     maiuscola = nudo(p)[0].isupper()
     e = 'ed' if seg[:1] in VOC else 'e'
     return p.replace(nudo(p), e.capitalize() if maiuscola else e)
@@ -166,6 +166,24 @@ def n8_maiuscole(p, lex, allerta, inizio):
 # ---------------------------------------------------------------- motore
 CONF = '§C§'                                       # confine di carta, interno al motore
 
+# Una decisione di lettura dell'editore entra nel motore gia decisa: la parola si
+# porta in un alfabeto privato (piano 15 di Unicode, nessuna lettera e nessun segno
+# per le espressioni regolari), le classi non la vedono, e alla fine torna com'era.
+PRIVATO = 0xF0000
+
+def proteggi(parola):
+    return ''.join(chr(PRIVATO + ord(c)) for c in parola)
+
+def libera(testo):
+    return re.sub('[\U000F0000-\U000FFFFD]', lambda m: chr(ord(m.group()) - PRIVATO), testo)
+
+def protetta(p):
+    return bool(p) and all(PRIVATO <= ord(c) <= 0xFFFFD for c in p)
+
+def fisso(p):
+    """Il confine di carta e la parola decisa dall'editore non passano per le classi."""
+    return p == CONF or protetta(p)
+
 
 def varco(chiave):
     """Una espressione del lessico vale anche se un confine di carta la attraversa."""
@@ -187,11 +205,28 @@ def ricuci(trovato, nome):
     return ''.join(fuori)
 
 
+def ricuci_espressione(trovato, resa):
+    """La resa di una espressione al posto del tratto trovato, senza perdere il confine
+    di carta che lo attraversa: ogni pezzo prende tante parole quante ne aveva, l'ultimo
+    il resto; la parola ricomposta sta nella carta in cui comincia."""
+    parti = resa.split()
+    pezzi = re.split(r'(\s+' + CONF + r'\s+)', trovato)
+    fuori, i = [], 0
+    for k, pezzo in enumerate(pezzi):
+        if pezzo.strip() == CONF:
+            fuori.append(pezzo)
+            continue
+        n = len(parti) - i if k == len(pezzi) - 1 else min(len(pezzo.split()), len(parti) - i)
+        fuori.append(' '.join(parti[i:i + n]))
+        i += n
+    return ''.join(fuori)
+
+
 def normalizza(testo, lex):
     allerta = []
     for a, b in lex['espressioni'].items():
         if re.search(varco(a), testo):
-            testo = re.sub(varco(a), b, testo)
+            testo = re.sub(varco(a), lambda m, b=b: ricuci_espressione(m.group(0), b), testo)
             allerta.append(('N7', a, f'sostituzione letterale dal lessico: {b}'))
     for a, b in lex['forme'].items():
         if re.search(r'\b' + re.escape(a) + r'\b', testo):
@@ -202,7 +237,7 @@ def normalizza(testo, lex):
     parole = testo.split()
     fuori = []
     for i, p in enumerate(parole):
-        if p == CONF:
+        if fisso(p):
             fuori.append(p)
             continue
         p = n1_abbreviazioni(p, lex, allerta)
@@ -210,8 +245,8 @@ def normalizza(testo, lex):
         p = n3_h(p, lex, allerta)
         p = n4_nessi(p, lex, allerta)
         fuori.append(p)
-    fuori = [p if p == CONF else n5_et(fuori, i, lex, allerta) for i, p in enumerate(fuori)]
-    fuori = [p if p == CONF else n6_accenti(p, lex, allerta) for p in fuori]
+    fuori = [p if fisso(p) else n5_et(fuori, i, lex, allerta) for i, p in enumerate(fuori)]
+    fuori = [p if fisso(p) else n6_accenti(p, lex, allerta) for p in fuori]
     for i, p in enumerate(fuori):                              # N9
         if ':' in p and not p.endswith(':'):
             continue
@@ -223,12 +258,12 @@ def normalizza(testo, lex):
         if p == CONF:
             finale.append(p)
             continue
-        finale.append(n8_maiuscole(p, lex, allerta, inizio))
-        inizio = bool(re.search(r'[.!?»]$', p))
+        finale.append(p if protetta(p) else n8_maiuscole(p, lex, allerta, inizio))
+        inizio = bool(re.search(r'[.!?»]$', libera(p)))
     reso = ' '.join(finale)
     for nome in lex['nomi']:                       # denominazioni individuate
         reso = re.sub(varco(nome), lambda m, n=nome: ricuci(m.group(0), n), reso, flags=re.I)
-    return reso, allerta
+    return libera(reso), [(c, libera(f), m) for c, f, m in allerta]
 
 # ---------------------------------------------------------------- lessico
 VUOTO = {'testimone': '', 'abbreviazioni': {}, 'espressioni': {}, 'forme': {},
@@ -275,22 +310,38 @@ def carica_letture(sigla, radice):
     return fuori
 
 def applica_letture(righe, letture, carta=''):
-    """Le righe della carta, come nel file, con le decisioni di lettura applicate."""
-    righe = list(righe)
+    """Le righe della carta, come nel file, con le decisioni di lettura applicate:
+    la parola decisa entra protetta (proteggi), e il motore la restituisce intatta.
+
+    Le ancore si leggono tutte sulle righe originali, cosi che piu decisioni sulla
+    stessa riga non si spostino a vicenda. Una parola spezzata a fine riga si ancora
+    alla sua prima parte, uguale compreso (`Vergi=`): la lezione prende il posto
+    della parola intera, e la continuazione in testa alla riga seguente cade."""
+    toks = [r.split() for r in righe]
+    toccate = set()
     for d in letture:
         i, k = d['riga'] - 1, d['parola'] - 1
-        pz = righe[i].split() if 0 <= i < len(righe) else []
-        if not 0 <= k < len(pz) or pz[k] != d['forma']:
-            trovata = pz[k] if 0 <= k < len(pz) else None
+        pz = toks[i] if 0 <= i < len(toks) else []
+        trovata = pz[k] if 0 <= k < len(pz) else None
+        if trovata != d['forma']:
             raise SystemExit(f'decisioni/{carta}: riga {d["riga"]}, parola {d["parola"]}: '
                              f'attesa {d["forma"]!r}, trovata {trovata!r}')
-        pz[k] = d['reg']
-        righe[i] = ' '.join(pz)
-    return righe
+        pz[k] = proteggi(d['reg'])
+        toccate.add(i)
+        if d['forma'].endswith('=') and k == len(pz) - 1:
+            j = next((j for j in range(i + 1, len(toks)) if toks[j]
+                      and not righe[j].lstrip().startswith('<richiamo:')), None)
+            if j is None:
+                raise SystemExit(f'decisioni/{carta}: riga {d["riga"]}: la parola prosegue '
+                                 f'sulla carta seguente, e una decisione non la attraversa')
+            toks[j] = toks[j][1:]
+            toccate.add(j)
+    return [' '.join(toks[i]) if i in toccate else r for i, r in enumerate(righe)]
 
 def leggi_carte(sigla, radice, letture=False):
     """{carta: testo}. Con letture=True il testo porta le decisioni di lettura
-    dell'editore: e il testo da normalizzare, non piu quello attestato."""
+    dell'editore, protette: e il testo da dare a normalizza(), non piu quello
+    attestato; libera() lo rende leggibile."""
     st = json.load(open(os.path.join(radice, 'norma', f'{sigla}-struttura.json'), encoding='utf-8'))
     dec = carica_letture(sigla, radice) if letture else {}
     fuori = {}
@@ -317,7 +368,7 @@ def testo_B(percorso):
 # ---------------------------------------------------------------- impara
 def impara(sigla, radice, percorso_B):
     ordine, carte = leggi_carte(sigla, radice, letture=True)
-    a = ' '.join(carte[c] for c in ordine).split()
+    a = libera(' '.join(carte[c] for c in ordine)).split()
     b = testo_B(percorso_B).split()
     lex = dict(VUOTO, testimone=sigla)
     for k, v in SEME.items():

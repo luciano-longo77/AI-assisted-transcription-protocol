@@ -94,8 +94,8 @@ def scelta(orig, reso, abbrev):
     o, r = orig[len(pre):len(orig) - len(post) or None], reso
     if post and r.endswith(post):
         r = r[:len(r) - len(post)]
-    else:
-        post = ''
+    else:                       # segno diverso: resta dentro le due letture
+        o, post = orig[len(pre):], ''
     if not o or not r:
         return f'<choice><orig>{orig}</orig><reg>{reso}</reg></choice>'
     coppia = ('abbr', 'expan') if o in abbrev else ('orig', 'reg')

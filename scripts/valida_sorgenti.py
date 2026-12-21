@@ -175,32 +175,53 @@ def intestazioni(radice, T, e):
         elif livello not in testa:
             e.avviso(dove, f'non dichiara in apertura il livello {livello}')
 
+REGIME = ('id', 'data', 'decisione', 'motivazione')
+
 def decisioni(radice, T, e, ordine):
+    """decisioni/<T>/<carta>.json: una decisione o una lista. Nota genetica (riga,
+    dopo_parola, nota) o decisione di lettura (riga, parola, forma, reg).
+    decisioni/<T>/regime.json: le decisioni che valgono per tutto il testimone."""
     for p in sorted(glob.glob(os.path.join(radice, 'decisioni', T, '*.json'))):
         nome = os.path.basename(p)[:-5]
         dove = f'decisioni/{T}/{nome}.json'
+        voci = json.load(open(p, encoding='utf-8'))
+        voci = voci if isinstance(voci, list) else [voci]
+        if nome == 'regime':
+            visti = set()
+            for d in voci:
+                mancano = [c for c in REGIME if not d.get(c)]
+                if mancano:
+                    e.errore(dove, f'decisione di regime senza i campi {", ".join(mancano)}')
+                if d.get('id') in visti:
+                    e.errore(dove, f'identificativo ripetuto: {d.get("id")}')
+                visti.add(d.get('id'))
+            continue
         if nome not in ordine:
             e.errore(dove, f'{nome} non e una carta in ordine')
-        d = json.load(open(p, encoding='utf-8'))
-        if 'reg' not in d:                             # nota genetica
-            for campo in ('riga', 'dopo_parola'):
-                if campo not in d:
-                    e.errore(dove, f'manca il campo {campo}')
-            continue
-        mancano = [c for c in ('riga', 'parola', 'forma', 'reg') if c not in d]
-        if mancano:                                    # decisione di lettura
-            e.errore(dove, f'decisione di lettura senza i campi {", ".join(mancano)}')
-            continue
-        if len(d['reg'].split()) != 1:
-            e.errore(dove, f'la lezione {d["reg"]!r} non e una parola sola')
         f = os.path.join(radice, 'carte', T, f'{nome}.txt')
         righe = open(f, encoding='utf-8').read().split('\n') if os.path.exists(f) else []
-        i, k = d['riga'] - 1, d['parola'] - 1
-        pz = righe[i].split() if 0 <= i < len(righe) else []
-        trovata = pz[k] if 0 <= k < len(pz) else None
-        if trovata != d['forma']:
-            e.errore(dove, f'riga {d["riga"]}, parola {d["parola"]}: attesa {d["forma"]!r}, '
-                           f'trovata {trovata!r}')
+        ancore = set()
+        for d in voci:
+            if 'reg' not in d:                         # nota genetica
+                for campo in ('riga', 'dopo_parola'):
+                    if campo not in d:
+                        e.errore(dove, f'manca il campo {campo}')
+                continue
+            mancano = [c for c in ('riga', 'parola', 'forma', 'reg') if c not in d]
+            if mancano:                                # decisione di lettura
+                e.errore(dove, f'decisione di lettura senza i campi {", ".join(mancano)}')
+                continue
+            if len(d['reg'].split()) != 1 or '=' in d['reg']:
+                e.errore(dove, f'la lezione {d["reg"]!r} non e una parola sola')
+            if (d['riga'], d['parola']) in ancore:
+                e.errore(dove, f'riga {d["riga"]}, parola {d["parola"]}: due decisioni sullo stesso luogo')
+            ancore.add((d['riga'], d['parola']))
+            i, k = d['riga'] - 1, d['parola'] - 1
+            pz = righe[i].split() if 0 <= i < len(righe) else []
+            trovata = pz[k] if 0 <= k < len(pz) else None
+            if trovata != d['forma']:
+                e.errore(dove, f'riga {d["riga"]}, parola {d["parola"]}: attesa {d["forma"]!r}, '
+                               f'trovata {trovata!r}')
 
 # ---------------------------------------------------------------- livello B
 NON_DELEGABILE = re.compile(r'NON\s+DELEGABILE')
@@ -220,7 +241,8 @@ def livello_B(radice, T, e, st):
     """Il B validato e la sorgente da cui il lessico impara: va controllato come una sorgente.
 
     Copre tutte le carte di `ordine` e nell ordine; non porta casi NON DELEGABILE
-    non sciolti; il motore lo riproduce senza errori ciechi. Le passate lasciate
+    non sciolti; il motore, con le decisioni di lettura, lo riproduce parola per
+    parola e segno per segno. Le passate lasciate
     nella cartella senza provenienza sono segnalate.
     """
     cartella = os.path.join(radice, 'carte', T, 'livello-B')
@@ -278,12 +300,20 @@ def livello_B(radice, T, e, st):
         e.avviso(dove, 'confronto col motore non eseguito: la copertura e incompleta')
         return
     try:
-        _, atteso, uguali, _, _, ciechi = motore(radice).confronta_validato(T, radice, p)
+        _, atteso, uguali, residuo, _, ciechi = motore(radice).confronta_validato(T, radice, p)
     except SystemExit as x:
         e.errore(dove, f'il motore non si avvia: {x}')
         return
-    for o, r, _ in ciechi:
-        e.errore(dove, f'errore cieco del motore: reso {o!r}, atteso {r!r}')
+    # l edizione deve coincidere con il testo convalidato parola per parola e
+    # segno per segno: ogni luogo che la norma non decide e una decisione di
+    # lettura in decisioni/<T>/, e una differenza qui ferma la generazione
+    cieco = {(o, r) for o, r, _ in ciechi}
+    for o, r in residuo:
+        if (o, r) in cieco:
+            e.errore(dove, f'errore cieco del motore: reso {o!r}, atteso {r!r}')
+        else:
+            e.errore(dove, f'il motore diverge dal testo convalidato: reso {o!r}, '
+                     f'atteso {r!r}: registra una decisione di lettura')
 
 def main():
     ap = argparse.ArgumentParser(description='controlla le sorgenti prima dei generatori')

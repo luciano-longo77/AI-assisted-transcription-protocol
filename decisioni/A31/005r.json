@@ -1,0 +1,42 @@
+[
+ {
+  "riga": 1,
+  "parola": 3,
+  "forma": "fondare,",
+  "reg": "fondare",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «fondare,»."
+ },
+ {
+  "riga": 1,
+  "parola": 6,
+  "forma": "Casa",
+  "reg": "casa",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Casa»."
+ },
+ {
+  "riga": 7,
+  "parola": 3,
+  "forma": "Communione",
+  "reg": "communione,",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «communione»."
+ },
+ {
+  "riga": 8,
+  "parola": 2,
+  "forma": "uita,",
+  "reg": "vita,",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Vita,»."
+ },
+ {
+  "riga": 13,
+  "parola": 2,
+  "forma": "Sacramenti",
+  "reg": "sacramenti,",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «sacramenti»."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "riga": 1,
+  "parola": 1,
+  "forma": "Benedetto,",
+  "reg": "benedetto,",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Benedetto,»."
+ },
+ {
+  "riga": 4,
+  "parola": 1,
+  "forma": "ne",
+  "reg": "né",
+  "classe": "N6",
+  "nota": "N6, accento: la lezione del testo B convalidato; il motore rende «ne»."
+ },
+ {
+  "riga": 6,
+  "parola": 4,
+  "forma": "uita",
+  "reg": "vita",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Vita»."
+ },
+ {
+  "riga": 13,
+  "parola": 6,
+  "forma": "se",
+  "reg": "sé",
+  "classe": "N6",
+  "nota": "N6, accento: la lezione del testo B convalidato; il motore rende «se»."
+ }
+]

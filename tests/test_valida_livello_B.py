@@ -99,7 +99,7 @@ class DecisioniDiLettura(unittest.TestCase):
     def test_vale_per_il_luogo_solo(self):
         self.decidi()
         _, deciso = self.nz.leggi_carte('T1', self.dir, letture=True)
-        self.assertEqual(deciso['001r'], 'si ritirò in Camera il ritiro della madre')
+        self.assertEqual(self.nz.libera(deciso['001r']), 'si ritirò in Camera il ritiro della madre')
 
     def test_attestato_intatto(self):
         self.decidi()
@@ -127,6 +127,45 @@ class DecisioniDiLettura(unittest.TestCase):
         self.assertEqual(self.errori_decisioni(), [])
         self.assertEqual(self.nz.carica_letture('T1', self.dir), {})
 
+    def test_lista_di_decisioni_sulla_stessa_riga(self):
+        json.dump([{'riga': 1, 'parola': 2, 'forma': 'ritiro', 'reg': 'ritirò', 'nota': 'n'},
+                   {'riga': 1, 'parola': 4, 'forma': 'Camera', 'reg': 'camera,', 'nota': 'n'},
+                   {'riga': 1, 'dopo_parola': 1, 'nota': 'genetica'}],
+                  open(os.path.join(self.dir, 'decisioni', 'T1', '001r.json'), 'w', encoding='utf-8'))
+        self.assertEqual(self.errori_decisioni(), [])
+        _, deciso = self.nz.leggi_carte('T1', self.dir, letture=True)
+        self.assertEqual(self.nz.libera(deciso['001r']), 'si ritirò in camera, il ritiro della madre')
+
+    def test_due_decisioni_stesso_luogo(self):
+        json.dump([{'riga': 1, 'parola': 2, 'forma': 'ritiro', 'reg': 'ritirò', 'nota': 'n'},
+                   {'riga': 1, 'parola': 2, 'forma': 'ritiro', 'reg': 'ritiro,', 'nota': 'n'}],
+                  open(os.path.join(self.dir, 'decisioni', 'T1', '001r.json'), 'w', encoding='utf-8'))
+        self.assertTrue(any('stesso luogo' in x for x in self.errori_decisioni()))
+
+    def test_parola_spezzata(self):
+        """La decisione si ancora alla prima parte, uguale compreso; la continuazione cade."""
+        open(os.path.join(self.dir, 'carte', 'T1', '001r.txt'), 'w', encoding='utf-8').write(
+            'la santa Vergi=\nne e martire\n<richiamo: altro>\n')
+        self.decidi(riga=1, parola=3, forma='Vergi=', reg='vergine')
+        self.assertEqual(self.errori_decisioni(), [])
+        _, deciso = self.nz.leggi_carte('T1', self.dir, letture=True)
+        self.assertEqual(self.nz.libera(deciso['001r']), 'la santa vergine e martire')
+
+    def test_lezione_con_uguale_rifiutata(self):
+        self.decidi(reg='ritirò=')
+        self.assertTrue(any('parola sola' in x for x in self.errori_decisioni()))
+
+    def test_regime(self):
+        p = os.path.join(self.dir, 'decisioni', 'T1', 'regime.json')
+        voce = {'id': 'R1', 'data': '2026-12-21', 'decisione': 'd', 'motivazione': 'm'}
+        json.dump([voce], open(p, 'w', encoding='utf-8'))
+        self.assertEqual(self.errori_decisioni(), [])
+        json.dump([voce, dict(voce, motivazione='')], open(p, 'w', encoding='utf-8'))
+        err = self.errori_decisioni()
+        self.assertTrue(any('motivazione' in x for x in err))
+        self.assertTrue(any('ripetuto' in x for x in err))
+        self.assertEqual(self.nz.carica_letture('T1', self.dir), {})
+
 
 class Repository(unittest.TestCase):
 
@@ -140,7 +179,7 @@ class Repository(unittest.TestCase):
         """Una parola cambiata nel B validato e un errore cieco del motore, e il controllo lo vede."""
         tmp = tempfile.mkdtemp()
         try:
-            for d in ('carte', 'norma', 'scripts'):
+            for d in ('carte', 'decisioni', 'norma', 'scripts'):
                 shutil.copytree(os.path.join(RADICE, d), os.path.join(tmp, d))
             p = os.path.join(tmp, 'carte', 'A31', 'livello-B', os.path.basename(VALIDATO))
             t = open(p, encoding='utf-8').read()
@@ -151,8 +190,34 @@ class Repository(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
-if __name__ == '__main__':
-    unittest.main()
+    def copia(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        for d in ('carte', 'decisioni', 'norma', 'scripts'):
+            shutil.copytree(os.path.join(RADICE, d), os.path.join(tmp, d))
+        return tmp
+
+    def test_un_segno_diverso_ferma(self):
+        """Un segno solo di differenza fra motore e testo convalidato e un errore,
+        anche quando e punteggiatura (N9), che prima passava come dichiarata."""
+        tmp = self.copia()
+        p = os.path.join(tmp, 'carte', 'A31', 'livello-B', os.path.basename(VALIDATO))
+        t = open(p, encoding='utf-8').read()
+        self.assertIn('Riata della', t)
+        open(p, 'w', encoding='utf-8').write(t.replace('Riata della', 'Riata, della', 1))
+        self.assertTrue(any('diverge dal testo convalidato' in x for x in errori(tmp, 'A31')[0]))
+
+    def test_decisione_tolta_ferma(self):
+        """Senza la decisione di lettura il motore torna alla sua resa, e il controllo lo vede."""
+        tmp = self.copia()
+        os.remove(os.path.join(tmp, 'decisioni', 'A31', '008r.json'))
+        self.assertTrue(any("'ritiro'" in x for x in errori(tmp, 'A31')[0]))
+
+    def test_edizione_coincide_col_validato(self):
+        """L interpretativa generata e il testo convalidato: stesse parole, stessi segni."""
+        nz = script('normalizza')
+        md = os.path.join(RADICE, 'data', 'trascrizioni', 'A31_interpretativa.md')
+        self.assertEqual(nz.testo_B(md), nz.testo_B(VALIDATO))
 
     def test_ritiro_deciso_a_c_8r(self):
         """«ritirò» viene da decisioni/A31/008r.json, non dal lessico: il TEI porta le due letture."""
@@ -160,3 +225,12 @@ if __name__ == '__main__':
         self.assertNotIn('ritiro', json.dumps(lex, ensure_ascii=False))
         tei = open(os.path.join(RADICE, 'tei', 'A31_interpretativa.xml'), encoding='utf-8').read()
         self.assertIn('<choice><orig>ritiro</orig><reg>ritirò</reg></choice>', tei)
+
+    def test_orig_tiene_il_segno(self):
+        """Dove la decisione cambia il segno (Giesù: diventa Giesù.), orig resta la sorgente."""
+        tei = open(os.path.join(RADICE, 'tei', 'A31_interpretativa.xml'), encoding='utf-8').read()
+        self.assertIn('<choice><orig>Giesù:</orig><reg>Giesù.</reg></choice>', tei)
+
+
+if __name__ == '__main__':
+    unittest.main()

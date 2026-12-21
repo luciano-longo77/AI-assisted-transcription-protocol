@@ -50,13 +50,23 @@ def testo_validato(radice, testimone, facciata):
         t = t[:-1] + r if t.endswith('=') else (t + ' ' + r).strip()
     return ' '.join(t.split())
 
-def bozza_per_carta(testo):
-    """{segnatura: testo corrente}, dai marcatori // (c. Nr) della bozza."""
+def bozza_per_carta(testo, facciate=()):
+    """{segnatura: testo corrente}, dai marcatori // (c. Nr) della bozza.
+
+    Una passata cieca non conosce la segnatura e scrive // (c. ?): le carte senza
+    segnatura prendono, nell ordine, quelle che il .json dichiara in `facciate` e
+    che la bozza non nomina. Il testo prima del primo marcatore, se c e, e una
+    carta di cui la fonte non ha emesso il marcatore."""
     pezzi = re.split(r'//\s*\(c\.\s*([^)]*)\)', testo)
+    voci = [(None, pezzi[0])] if pezzi[0].strip() else []
+    voci += [(pezzi[i].strip(), pezzi[i + 1]) for i in range(1, len(pezzi), 2)]
+    nominate = {s for s, _ in voci if s not in (None, '?')}
+    libere = iter(sigla_di(f) for f in facciate if sigla_di(f) not in nominate)
     fuori = {}
-    for i in range(1, len(pezzi), 2):
-        sigla = pezzi[i].strip()
-        t = re.sub(r'<richiamo:[^>]*>', ' ', pezzi[i + 1])
+    for sigla, t in voci:
+        if sigla in (None, '?'):
+            sigla = next(libere, '?')
+        t = re.sub(r'<richiamo:[^>]*>', ' ', t)
         t = re.sub(r'\s*=\s*/\s*', '=', t)
         t = re.sub(r'(?<=\w)=(?=\w)', '', t).replace('/', ' ')
         fuori[sigla] = ' '.join(t.split())
@@ -122,7 +132,8 @@ def main():
     for cartella in cartelle:
         for m in sorted(glob.glob(os.path.join(cartella, '*.json'))):
             meta = json.load(open(m, encoding='utf-8'))
-            pezzi = bozza_per_carta(open(m[:-5] + '.txt', encoding='utf-8').read())
+            pezzi = bozza_per_carta(open(m[:-5] + '.txt', encoding='utf-8').read(),
+                                    meta.get('facciate', []))
             tot = Counter()
             perse = []
             for f in meta.get('facciate', []):

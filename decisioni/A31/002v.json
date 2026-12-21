@@ -1,0 +1,26 @@
+[
+ {
+  "riga": 6,
+  "parola": 6,
+  "forma": "uita,",
+  "reg": "vita,",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Vita,»."
+ },
+ {
+  "riga": 8,
+  "parola": 4,
+  "forma": "Croce.",
+  "reg": "Croce",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «Croce.»."
+ },
+ {
+  "riga": 12,
+  "parola": 5,
+  "forma": "uita",
+  "reg": "vita",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Vita»."
+ }
+]

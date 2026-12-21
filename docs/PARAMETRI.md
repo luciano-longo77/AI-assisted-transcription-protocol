@@ -84,7 +84,7 @@ l'idioletto del testimone, e il contesto non elimina il meccanismo, ne cambia il
 
 ## Modelli confrontati
 
-Gemini e Claude, ai livelli A (diplomatico) e B (interpretativo), con gli stessi prompt incapsulati come skill/Gem versionate, identiche a ogni esecuzione. Versioni correnti: **Prompt A v1.9, Prompt B v2.5**, sotto il **protocollo v1.3**. Il pilota di novembre è stato eseguito sotto **Prompt A v1.4 e Prompt B v2.1**, superate dalle correzioni che il pilota stesso ha prodotto; le due coppie sono registrate distintamente nel foglio PARAMETRI del log (`Skill` e `Skill (correnti nel repo)`). La versione del prompt è **tenuta costante** dentro una stessa applicazione, così che l'unica differenza fra le esecuzioni confrontate sia il modello: il prompt è la variabile controllata dell'esperimento, il modello la variabile indipendente.
+Gemini e Claude, ai livelli A (diplomatico) e B (interpretativo), con gli stessi prompt incapsulati come skill/Gem versionate, identiche a ogni esecuzione. Versioni correnti: **Prompt A v1.9, Prompt B v2.6**, sotto il **protocollo v1.3**. Il lotto 2 è stato eseguito sotto Prompt B v2.5; la v2.6, alla chiusura del lotto, corregge solo l'esempio del confine di c. 6v (riga 182), che stampava *Exaudilla Dio* `/ (c. 6v)` *Benedetto* contro N4 e N8, e le passate copiavano. Il pilota di novembre è stato eseguito sotto **Prompt A v1.4 e Prompt B v2.1**, superate dalle correzioni che il pilota stesso ha prodotto; le due coppie sono registrate distintamente nel foglio PARAMETRI del log (`Skill` e `Skill (correnti nel repo)`). La versione del prompt è **tenuta costante** dentro una stessa applicazione, così che l'unica differenza fra le esecuzioni confrontate sia il modello: il prompt è la variabile controllata dell'esperimento, il modello la variabile indipendente.
 
 **Dal lotto 2 le fonti sono tre al livello A e due al livello B.** Alle due sessioni cieche per modello
 si aggiunge la **sessione primaria a contesto esteso**, che ha in memoria il protocollo, le norme
@@ -190,6 +190,14 @@ in sei righe su trentasei.
   violazioni erano presenti nel file il 2026-12-11 e sono state rimosse lo stesso giorno: attestazioni
   delle cc. 5v-6r fra i dati del profilo, e due letture delle cc. 6v e 7v prese dalle passate cieche del
   lotto 2.
+- **Il lessico sta fermo come il profilo, e per la stessa ragione.** `norma/A31-lessico.json` ha per il
+  livello B il ruolo che il profilo ha per il livello A: è ciò che il motore sa del testimone prima di
+  leggere il lotto. Un lessico che impari dalle facciate del lotto in corso misura se stesso. La versione
+  che vale per tutto il lotto 3 è quella imparata alla chiusura del lotto 2 sulle venti facciate,
+  frontespizio-c. 10r (sha256
+  `57cd56cd527329850dde1e4584fe3f12bbd19bfcd58ecd99da2dc5744e6824cd`); si reimpara alla chiusura del lotto, non durante.
+  Dentro il lotto i luoghi che la norma non decide da sola diventano decisioni di lettura in
+  `decisioni/A31/`, ancorate alla riga e alla parola, e non entrano nel lessico.
 - **Il lotto 2 è la ri-validazione prescritta da V3** sotto Prompt A v1.7 e Prompt B v2.3: è la sola prova
   che le correzioni emerse dal lotto 1 abbiano prodotto l'effetto.
 
@@ -367,3 +375,20 @@ lotto aperto e dichiarati come tali.
 
 Con il testo B validato fino a c. 10r, il livello B raggiunge la facciata del livello A. Per la regola
 del 2026-12-11 il testo delle `cc. 5v-10r` entra nell'edizione con il lotto.
+
+**Lotto 2: accuratezza al livello A, accanto a D (2026-12-21).** `scripts/accuratezza.py` sulle unità
+`img012-016`, ogni bozza contro le carte validate, 1011 parole e 6214 caratteri per passata. CER e WER
+sono pesati sui caratteri e sulle parole di tutte le passate della fonte; D è quella del verdetto di M4.
+
+| fonte | passate | CER | WER | intoccabili conservate | D |
+|---|---|---|---|---|---|
+| Gemini | 2 | 1,08% (0,97 · 1,19) | 5,19% (4,65 · 5,74) | 18 su 22 | 76,7 |
+| Claude | 2 | 1,16% (1,11 · 1,21) | 5,98% (5,93 · 6,03) | 12 su 22 | 64,4 |
+| primaria | 1 | 0,90% | 4,25% | 11 su 11 | 38,8 |
+
+Nessuna fonte ammoderna di sua iniziativa: zero forme ammodernate in tutte e cinque le passate. Le due
+grandezze ordinano Gemini e Claude in modo opposto: Gemini legge meglio per caratteri e per parole, e
+costa di più all'editore. È la ragione per cui vanno lette accanto: CER e WER contano quanto la fonte ha
+letto male, D quanto lavoro editoriale resta. La sessione primaria è prima per tutte le misure. Le passate cieche portano `// (c. ?)`, perché la fonte non
+conosce la segnatura: prima di questa misura `accuratezza.py` non le riconosceva, e misurava la sola
+primaria; ora le carte senza segnatura prendono, nell'ordine, quelle dichiarate nel `.json` della bozza.

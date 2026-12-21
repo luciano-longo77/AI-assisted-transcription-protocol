@@ -1,0 +1,42 @@
+[
+ {
+  "riga": 3,
+  "parola": 4,
+  "forma": "compagnia",
+  "reg": "compagnia",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Compagnia»."
+ },
+ {
+  "riga": 4,
+  "parola": 2,
+  "forma": "Santa,",
+  "reg": "santa,",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Santa,»."
+ },
+ {
+  "riga": 10,
+  "parola": 6,
+  "forma": "La",
+  "reg": "la",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «La»."
+ },
+ {
+  "riga": 14,
+  "parola": 6,
+  "forma": "La",
+  "reg": "la",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «La»."
+ },
+ {
+  "riga": 17,
+  "parola": 4,
+  "forma": "La",
+  "reg": "la",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «La»."
+ }
+]

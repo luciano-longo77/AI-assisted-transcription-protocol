@@ -2,6 +2,7 @@
 
 ## Indice
 
+- [0.22.0-da-fare-del-lotto-2 · 2026-12-21](#0220-da-fare-del-lotto-2---2026-12-21)
 - [0.21.0-chiusura-lotto-2 · 2026-12-21](#0210-chiusura-lotto-2---2026-12-21)
 - [0.20.0-lotto-2-livello-B · 2026-12-14](#0200-lotto-2-livello-b---2026-12-14)
 - [0.19.0-lotto-2-livello-A · 2026-12-14](#0190-lotto-2-livello-a---2026-12-14)
@@ -30,6 +31,55 @@
 - [0.3.0-protocolloA · 2026-08-25](#030-protocolloa---2026-08-25)
 - [0.2.0-rodaggio · 2026-08-25](#020-rodaggio---2026-08-25)
 - [0.1.0-setup · 2026-08](#010-setup---2026-08)
+
+---
+## [0.22.0-da-fare-del-lotto-2] - 2026-12-21
+Svuota il «Da fare» di 0.21.0. Da qui l'edizione interpretativa coincide con il testo B convalidato, frontespizio-c. 10r, parola per parola e segno per segno, e la generazione si ferma se non coincide.
+
+### Aggiunto
+- **Le quattro decisioni di regime, `decisioni/A31/regime.json`.** Ciascuna ha identificativo, data, decisione, motivazione, esempi e fonte:
+  - R1, si scioglie la contrazione, non il siglum: `S.` resta;
+  - R2, il segno `=` nel richiamo appartiene al richiamo e cade con esso;
+  - R3, della parola vergata due volte sul confine di carta resta quella del corpo scritto, e il marcatore di carta la precede;
+  - R4, nella collazione del livello B vale il criterio N9, e le virgole di struttura restano fuori.
+
+  `valida_sorgenti.py` controlla che ogni decisione di regime abbia i campi richiesti e un identificativo non ripetuto.
+- **59 decisioni di lettura in 17 carte**, ancorate alla riga e alla parola come `008r.json`: 33 di maiuscola (N8), 22 di punteggiatura (N9), 4 di accento (N6). Sono i luoghi in cui il testo convalidato decide ciò che la norma non decide da sola. Ogni decisione porta la classe e una nota che dice che cosa il motore renderebbe senza di lei. Alla prima stesura erano 67, con quella di c. 8r; ne sono state tolte 8, che il motore, con le altre al loro posto, rende già da sé. Un file di carta può portare una lista, e mescolare decisioni di lettura e note genetiche (`001r.json`, `frontespizio.json`).
+- **Il riscontro fra l'edizione e il testo convalidato**, in due punti:
+  - `valida_sorgenti.py`, il primo passo del workflow, fallisce a ogni differenza fra il motore e `B-validato-20-facciate.md`, e non più solo sugli errori ciechi: una differenza dichiarata, di punteggiatura o di maiuscola, è ora un errore, e la sua cura è una decisione di lettura;
+  - un passo nuovo del workflow confronta l'interpretativa generata con il testo convalidato, spogliati allo stesso modo, e ferma la generazione su una parola o un segno di differenza.
+- **Test.** Il riscontro ha i suoi test: un segno cambiato nel testo convalidato ferma il controllo, e così una decisione tolta. Altri test coprono le decisioni (in lista, sulla stessa riga, sulla parola spezzata, la lezione con l'uguale rifiutata), il regime, i confini di carta, la parola protetta, l'impronta del lessico e `accuratezza.py`. Il test di «ritirò», scritto per errore dopo `unittest.main()`, non girava: ora gira.
+
+### Corretto
+- **`normalizza.py --carta` perdeva un confine di carta su 19, non due**, come diceva 0.21.0. Le espressioni del lessico si applicano al testo intero, con il marcatore di confine dentro. A c. 1v-2r l'espressione `3° Vin cenzo,` si applicava attraverso il marcatore, e la resa `terzo Vincenzo,` lo cancellava, così che `--carta` e `--scrivi` attribuivano il testo alla carta sbagliata. Ora ogni pezzo dell'espressione tiene il suo numero di parole, e il confine resta dove sta. Il test nuovo fallisce sul codice vecchio: ci sono 19 pezzi per 20 carte, e `3° Vin cenzo,` resta tutto su una carta.
+- **La parola decisa entra nel motore protetta.** Prima una decisione di lettura passava per le nove classi come ogni altra parola, e N8 poteva riportare la maiuscola che la decisione aveva tolto. Ora la lezione decisa è codificata fuori dall'alfabeto (`proteggi`), nessuna classe la tocca, e `libera` la restituisce; il suo segno governa la maiuscola della parola seguente. Una decisione si può ancorare anche alla prima parte di una parola spezzata, uguale compreso (`Vergi=` a c. 4v), e la continuazione cade; non attraversa un confine di carta.
+- **`genera_edizione.py`: la lettura `orig` perdeva il segno** quando la lezione regolarizzata ne porta un altro: `Giesù:` deciso `Giesù.` dava `<orig>Giesù</orig>`, e il riscontro orig↔sorgente del workflow falliva. Ora il segno sta dentro le due letture.
+- **`genera.py`: più note genetiche sulla stessa riga** si inseriscono da destra, senza spostarsi a vicenda.
+- **`accuratezza.py` misurava solo la sessione primaria.** Le passate cieche scrivono `// (c. ?)`, perché la fonte non conosce la segnatura, e una di esse non ha emesso il primo marcatore. Ora le carte senza segnatura prendono, nell'ordine, quelle dichiarate nel `.json` della bozza.
+- **`norma/A31-md-testa-B.md`: «frontespizio-c. 10r»** nell'indice e nell'intestazione del testo, al posto di «frontespizio-c. 5r».
+
+### Cambiato
+- **Prompt B v2.6.** La riga 182, § 2 6°, dà come risultato del livello B *Esaudilla Dio* `/ (c. 6v)` *benedetto*: N4 sulla x, N8 sull'aggettivo. La v2.5 stampava *Exaudilla Dio* `/ (c. 6v)` *Benedetto*, e le passate copiavano l'esempio invece di applicare la regola (0.20.0, Note). Il resto del prompt non cambia. La skill `trascrizione-interpretativa` è rigenerata con `genera_skill.py`; `docs/PARAMETRI.md` e la riga `Skill (correnti nel repo)` di `data/PARAMETRI.csv` dichiarano B v2.6, e che il lotto 2 è stato eseguito sotto v2.5.
+- **Il congelamento del lessico, in `docs/PARAMETRI.md`, accanto al profilo.** La versione di `norma/A31-lessico.json` imparata sulle venti facciate vale per tutto il lotto 3, con la sua impronta sha256, e cambia solo alla chiusura del lotto. Dentro il lotto i luoghi nuovi diventano decisioni di lettura. Un test confronta l'impronta dichiarata con il file.
+- **Il profilo del testimone, `profili/BCP-2-Qq-A-31.md`, sulle venti facciate.** I dati vengono solo dal repository: dalle carte di `carte/A31/`, dal testo convalidato e dal lessico. Il profilo dà:
+  - gli accenti, tutti gravi, 158 su 1952 parole;
+  - la maiuscola dopo il punto, 34 contro 17;
+  - il sistema abbreviativo sotto R1;
+  - i 19 richiami, con il caso nuovo di `do=` + `<richiamo: man=>` + `domandaro`;
+  - le oscillazioni `Ferrero`/`Ferrera`, `Giou.`/`Giouanne`, `Laurea`/`Lauria`, `perficione`/`perfettione`, `Virginità`/`Verginità`, `Luigi`/`Luiggi`.
+
+  `Giesù` resta solo nel frontespizio, 3 occorrenze contro 8 di `Gesù`. L'ultimo richiamo non classificato è ora `hauen=`.
+
+### Misurato
+- **CER e WER del lotto 2 al livello A, accanto a D**, in `docs/PARAMETRI.md`:
+  - Gemini: CER 1,08%, WER 5,19%, D 76,7;
+  - Claude: CER 1,16%, WER 5,98%, D 64,4;
+  - primaria: CER 0,90%, WER 4,25%, D 38,8.
+
+  Nessuna forma ammodernata in nessuna passata. Gemini legge meglio di Claude per caratteri e per parole, e costa di più all'editore.
+
+### Da fare
+- **Il `teiHeader` del livello B, `norma/A31-teiHeader-B.xml`, dichiara ancora «frontespizio-c. 5r», «10 facciate» e «protocollo v1.2»**. Ha anche la provenienza del solo lotto 1, e la porta nel titolo, nel `respStmt`, nel `summary` e nell'`editorialDecl` di `tei/A31_interpretativa.xml`. Va allineato al lotto 2, come la testata del markdown.
 
 ---
 ## [0.21.0-chiusura-lotto-2] - 2026-12-21

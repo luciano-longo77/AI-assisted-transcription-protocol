@@ -1,0 +1,42 @@
+[
+ {
+  "riga": 4,
+  "parola": 5,
+  "forma": "nostra",
+  "reg": "nostra",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Nostra»."
+ },
+ {
+  "riga": 8,
+  "parola": 5,
+  "forma": "Abbadessa.",
+  "reg": "abbadessa,",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «abbadessa.»."
+ },
+ {
+  "riga": 17,
+  "parola": 3,
+  "forma": "nostra",
+  "reg": "nostra",
+  "classe": "N8",
+  "nota": "N8, maiuscola: la lezione del testo B convalidato; il motore rende «Nostra»."
+ },
+ {
+  "riga": 17,
+  "parola": 5,
+  "forma": "1576.",
+  "reg": "1576,",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «1576.»."
+ },
+ {
+  "riga": 18,
+  "parola": 6,
+  "forma": "42.",
+  "reg": "42,",
+  "classe": "N9",
+  "nota": "N9, punteggiatura: la lezione del testo B convalidato; il motore rende «42.»."
+ }
+]
